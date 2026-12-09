@@ -8696,6 +8696,9 @@ function dxDefaultState(){
   txs:[
    {id:'tx1',title:'Startguthaben (Simulyatsiya)',amount:+1250.00,time:'Bugun, 08:00'}
   ],
+  presenceHints:{},
+  halagramLastAt:0,
+  proactiveLastAt:0,
   notifs:[
    {id:'nf1',app:'quatsch',sub:'max',title:'Max Müller',body:'Hast du am Sonntag Lust auf einen Kaffee?',time:'14:10',read:false}
   ],
@@ -8723,6 +8726,7 @@ function dxEnsureClock(){
   if(DX)DX.clock=t;
   const el=document.querySelector('#s-handy .dx-time');
   if(el&&el.textContent!==t)el.textContent=t;
+  if(typeof dxBackgroundTick==='function')dxBackgroundTick();
  },15000);
 }
 function dxIsNearBottom(el,threshold=140){
@@ -8853,7 +8857,7 @@ function dxReplySuggestions(charId){
 }
 
 function dxLocalAiReply(charId,userText){
- const c=DX_CHARS.find(x=>x.id===charId)||DX_CHARS[0];
+ const c=dxGetChar(charId);
  const low=userText.toLowerCase();
  const lvl=DX.level||'A2';
  if(charId==='max'&&(low.includes('ja')||low.includes('gern')||low.includes('zeit')||low.includes('sonntag')||low.includes('kaffee'))){
@@ -8908,23 +8912,301 @@ function dxLocalAiReply(charId,userText){
 }
 
 function dxBrain(){return window.DX_CHARACTERS_BRAIN||null}
-function dxGetChar(id){
- const base=DX_CHARS.find(x=>x.id===id)||DX_CHARS[0];
+
+function dxAllChars(){
  const b=dxBrain();
- const bc=b&&b.getCharacter?b.getCharacter(id):null;
- if(!bc)return base;
+ const ids=(b&&typeof b.listCharacterIds==='function')?b.listCharacterIds():[];
+ const seen=new Set();
+ const out=[];
+ DX_CHARS.forEach(c=>{seen.add(c.id);out.push(dxGetChar(c.id));});
+ ids.forEach(id=>{if(!seen.has(id)){seen.add(id);out.push(dxGetChar(id));}});
+ return out;
+}
+
+function dxAllGroups(){
+ const b=dxBrain();
+ const gp=(b&&b.GROUP_PROFILES)?b.GROUP_PROFILES:{};
+ const seen=new Set();
+ const out=[];
+ DX_GROUPS.forEach(g=>{
+  seen.add(g.id);
+  const bg=gp[g.id];
+  if(bg){
+   out.push(Object.assign({},g,{
+    name:bg.name||g.name,
+    topic:bg.tone||g.topic,
+    rules:bg.rules||g.rules,
+    members:(bg.members&&bg.members.length)?bg.members:g.members
+   }));
+  }else out.push(g);
+ });
+ Object.keys(gp).forEach(gid=>{
+  if(!seen.has(gid)){
+   const bg=gp[gid];
+   const firstId=(bg.members&&bg.members[0])||'max';
+   const firstCh=dxGetChar(firstId);
+   out.push({
+    id:gid,
+    name:bg.name||gid,
+    topic:bg.tone||'Kundalik nemischa guruh suhbati',
+    mod:firstCh?firstCh.name:'Moderator',
+    rules:bg.rules||'Muloyim va tabiiy muloqot.',
+    members:bg.members||['max','sophie'],
+    pinned:bg.tone||'Willkommen in der Gruppe!',
+    msgs:[{from:firstId,text:'Hallo zusammen! Wie läuft euer Tag heute?',uz:'Hammaga salom! Bugungi kuningiz qanday o‘tyapti?'}]
+   });
+  }
+ });
+ return out;
+}
+
+function dxGetChar(id){
+ const base=DX_CHARS.find(x=>x.id===id)||{
+  id:id,name:id,age:'25 yosh',city:'Berlin',job:'AI Personaj',
+  avatar:'🧑',color:'linear-gradient(135deg,#3b82f6,#6366f1)',level:'A2–B1',
+  personality:'Samimiy, tabiiy suhbatdosh.',background:'',routine:'',relationships:'',
+  state:'Online',online:true,
+  greet:{A1:'Hallo! Wie geht es dir?',A2:'Hey! Alles klar bei dir?',B1:'Hallo! Wie läuft deine Woche?',B2:'Hey! Schön, von dir zu hören.'},
+  greetUz:'Salom! Ishlaringiz qalay?'
+ };
+ const b=dxBrain();
+ const bc=(b&&b.getCharacter)?b.getCharacter(id):null;
+ const clk=(typeof DX!=='undefined'&&DX&&DX.clock)?DX.clock:dxNowTime();
+ const snap=(b&&b.getPresenceSnapshot)?b.getPresenceSnapshot(id,{clock:clk}):null;
+ if(!bc){
+  if(!snap)return base;
+  return Object.assign({},base,{
+   online:!!snap.isOnline,
+   onlineButUnread:!!snap.onlineButUnread,
+   state:snap.isOnline?('Online · '+snap.status):snap.lastSeenText,
+   presence:snap
+  });
+ }
+ const idn=bc.identity||{};
+ const psy=bc.psychology||{};
+ const bg=bc.background?((bc.background.family||'')+' '+(bc.background.education||'')).trim():[idn.district?idn.city+' ('+idn.district+')':'',idn.company?'Ish joyi: '+idn.company:'',Array.isArray(psy.hobbies)&&psy.hobbies.length?'Qiziqishlari: '+psy.hobbies.slice(0,3).join(', '):''].filter(Boolean).join(' · ');
+ const rt=bc.routine?Object.entries(bc.routine).map(([k,v])=>k+': '+v.status).slice(0,2).join(' · '):(Array.isArray(bc.routineProbabilities)?bc.routineProbabilities.filter((_,idx)=>idx%6===0).slice(0,3).map(r=>r.from+'–'+r.to+': '+r.mood).join(' · '):base.routine);
+ const rel=bc.relationshipDynamicsMatrix?Object.keys(bc.relationshipDynamicsMatrix).slice(0,3).map(k=>k.charAt(0).toUpperCase()+k.slice(1)).join(', '):(base.relationships||'');
+ const short=idn.shortName||idn.fullName||base.name;
+ const fallbackGreet={
+  A1:`Hallo! Ich bin ${short} aus ${idn.city||base.city}. Wie geht es dir?`,
+  A2:`Hey! Ich bin ${short}. Wie läuft dein Tag heute?`,
+  B1:`Hallo! Schön, dich kennenzulernen. Was machst du heute so?`,
+  B2:`Hey! Ich bin ${short} (${idn.job||base.job}). Worüber möchtest du heute sprechen?`
+ };
+ const st=(b&&b.getEmotionalState)?b.getEmotionalState(id):null;
+ const stage=(b&&b.getRelationshipStage)?b.getRelationshipStage(id,st):'acquaintance';
+ const isOn=snap?!!snap.isOnline:base.online;
+ const isUnread=snap?!!snap.onlineButUnread:false;
+ const liveState=snap?(isOn?('Online · '+snap.status):snap.lastSeenText):base.state;
  return Object.assign({},base,{
-  name:bc.identity.fullName,
-  age:bc.identity.age+' yosh',
-  city:bc.identity.city,
-  job:bc.identity.job,
-  personality:bc.psychology.temperament,
-  background:bc.background.family+' '+bc.background.education,
-  routine:Object.entries(bc.routine).map(([k,v])=>k+': '+v.status).slice(0,2).join(' · '),
-  greet:bc.speechDNA.greetingByLevel||base.greet,
-  greetUz:bc.speechDNA.greetingUz||base.greetUz,
+  name:idn.fullName||base.name,
+  age:(idn.age?idn.age+' yosh':base.age),
+  city:idn.city||base.city,
+  job:idn.job||base.job,
+  avatar:idn.avatar||base.avatar,
+  color:idn.color||base.color,
+  personality:psy.temperament||base.personality,
+  background:bg||base.background,
+  routine:rt||base.routine,
+  relationships:rel||base.relationships,
+  greet:(bc.speechDNA&&bc.speechDNA.greetingByLevel)||base.greet||fallbackGreet,
+  greetUz:(bc.speechDNA&&bc.speechDNA.greetingUz)||base.greetUz||`Salom! Men ${short}man. Bugun kuningiz qanday o‘tyapti?`,
+  online:isOn,
+  onlineButUnread:isUnread,
+  state:liveState,
+  presence:snap,
+  emotional:st,
+  relationshipStage:stage,
+  halagramHandle:(bc.halagramBlueprint&&bc.halagramBlueprint.handle)||('@'+id),
   brain:bc
  });
+}
+
+let dxOfflineFlushBusy=false;
+let dxHalagramBusy=false;
+
+async function dxRunGeminiForChat(charId,sysPrompt,userPrompt,list,uMsg,timing){
+ const ch=dxGetChar(charId);
+ let reply=null;
+ if(typeof ftKey==='function'&&typeof ftGenerate==='function'&&ftKey()){
+  try{
+   const hist=(list||[]).slice(-9,-1).map(x=>(x.from==='me'?'Foydalanuvchi: ':ch.name+': ')+x.text).join('\n');
+   const fullTurn=(hist?('Suhbat tarixi:\n'+hist+'\n\n'):'')+'Foydalanuvchi: '+userPrompt;
+   const res=await ftGenerate(ftKey(),{
+    systemInstruction:{parts:[{text:sysPrompt}]},
+    contents:[{parts:[{text:fullTurn}]}],
+    generationConfig:{temperature:0.8,maxOutputTokens:300}
+   });
+   const raw=res?.candidates?.[0]?.content?.parts?.[0]?.text||'';
+   const m=raw.match(/\{[\s\S]*\}/);
+   if(m){
+    const parsed=JSON.parse(m[0]);
+    if(parsed.de){
+     reply={de:parsed.de,uz:parsed.uz||'',parts:Array.isArray(parsed.parts)?parsed.parts:null};
+     if(uMsg&&parsed.tip&&!uMsg.tip)uMsg.tip='💡 '+parsed.tip;
+     if(parsed.memoryFact)dxEmit('memory',{charId,fact:parsed.memoryFact});
+    }
+   }
+  }catch(_){}
+ }
+ if(!reply)reply=dxLocalAiReply(charId,userPrompt);
+ const tp=timing||{readDelayMs:900,typeMsPerChar:22,maxTypeMs:2200};
+ const typeWait=Math.min(tp.maxTypeMs||2500,Math.max(700,(reply.de||'').length*(tp.typeMsPerChar||25)));
+ await new Promise(r=>setTimeout(r,Math.min(4500,tp.readDelayMs||900)));
+ if(uMsg)uMsg.status='read';
+ dxTyping[charId]=true;
+ dxSave();
+ dxRefreshChatUI(charId,false,true);
+ await new Promise(r=>setTimeout(r,typeWait));
+ dxTyping[charId]=false;
+ const replyTime=dxNowTime();
+ DX.clock=replyTime;
+ if(DX.presenceHints)delete DX.presenceHints[charId];
+ list.push({id:'a_'+Date.now(),from:'them',text:reply.de,uz:reply.uz||'',time:replyTime,status:'read'});
+ if(cur==='handy'&&DX.activeApp==='quatsch'&&DX.activeSub===charId){
+  dxSave();
+  if(!dxRefreshChatUI(charId,false,true))renderHandy();
+ }else{
+  DX.unreadChats[charId]=(DX.unreadChats[charId]||0)+1;
+  dxSave();
+  dxEmit('notify',{app:'quatsch',sub:charId,title:ch.name,body:reply.de});
+  if(cur==='handy')renderHandy();
+ }
+}
+
+async function dxCheckAllOfflineQueues(){
+ if(dxOfflineFlushBusy||!DX)return;
+ const b=dxBrain();
+ if(!b||typeof b.checkOnlineAndDeliver!=='function')return;
+ dxOfflineFlushBusy=true;
+ try{
+  const chars=dxAllChars();
+  for(const ch of chars){
+   const q=(b.getOfflineQueue)?b.getOfflineQueue(ch.id):[];
+   if(!q.length)continue;
+   const deliv=b.checkOnlineAndDeliver(ch.id,{level:DX.level,memories:DX.memories[ch.id],events:DX.events,isFriend:DX.friends.includes(ch.id),clock:DX.clock});
+   if(deliv&&deliv.wokeUp&&deliv.requiresGeminiAPI){
+    const list=DX.chats[ch.id]||(DX.chats[ch.id]=[]);
+    list.forEach(m=>{if(m.from==='me'&&m.status==='sent')m.status='read';});
+    if(DX.presenceHints)DX.presenceHints[ch.id]=deliv.statusHint||'';
+    dxSave();
+    await dxRunGeminiForChat(ch.id,deliv.systemInstruction,deliv.userPrompt,list,null,deliv.timing);
+   }
+  }
+ }finally{dxOfflineFlushBusy=false;}
+}
+
+async function dxMaybeProactive(){
+ if(!DX||!DX.aiProactive||cur!=='handy')return;
+ if(typeof ftKey!=='function'||typeof ftGenerate!=='function'||!ftKey())return;
+ const now=Date.now();
+ if(now-(DX.proactiveLastAt||0)<150000)return;
+ const b=dxBrain();
+ if(!b||typeof b.getProactiveMessage!=='function')return;
+ const onlineChars=dxAllChars().filter(c=>c.online&&!c.onlineButUnread&&!(DX.blocked||[]).includes(c.id));
+ if(!onlineChars.length)return;
+ const pick=onlineChars[Math.floor(Math.random()*onlineChars.length)];
+ const req=b.getProactiveMessage(pick.id,{level:DX.level,memories:DX.memories[pick.id],events:DX.events,clock:DX.clock});
+ if(!req||!req.requiresGeminiAPI)return;
+ DX.proactiveLastAt=now;
+ dxSave();
+ try{
+  const res=await ftGenerate(ftKey(),{
+   systemInstruction:{parts:[{text:req.systemInstruction}]},
+   contents:[{parts:[{text:req.userPrompt}]}],
+   generationConfig:{temperature:0.85,maxOutputTokens:220}
+  });
+  const raw=res?.candidates?.[0]?.content?.parts?.[0]?.text||'';
+  const m=raw.match(/\{[\s\S]*\}/);
+  if(m){
+   const parsed=JSON.parse(m[0]);
+   if(parsed.de){
+    const list=DX.chats[pick.id]||(DX.chats[pick.id]=[]);
+    const t=dxNowTime();
+    list.push({id:'p_'+Date.now(),from:'them',text:parsed.de,uz:parsed.uz||'',time:t,status:'read'});
+    if(cur==='handy'&&DX.activeApp==='quatsch'&&DX.activeSub===pick.id){
+     dxSave();
+     if(!dxRefreshChatUI(pick.id,false,true))renderHandy();
+    }else{
+     DX.unreadChats[pick.id]=(DX.unreadChats[pick.id]||0)+1;
+     dxSave();
+     dxEmit('notify',{app:'quatsch',sub:pick.id,title:pick.name,body:parsed.de});
+     if(cur==='handy')renderHandy();
+    }
+   }
+  }
+ }catch(_){}
+}
+
+async function dxGenerateHalagramPosts(count=2,silent=false){
+ if(dxHalagramBusy||!DX)return;
+ const b=dxBrain();
+ if(!b||typeof b.getHalagramFeed!=='function')return;
+ if(typeof ftKey!=='function'||typeof ftGenerate!=='function'||!ftKey())return;
+ dxHalagramBusy=true;
+ if(!silent&&cur==='handy'&&DX.activeApp==='plapper')renderHandy();
+ try{
+  const reqs=b.getHalagramFeed({limit:count,level:DX.level,clock:DX.clock});
+  for(const req of reqs){
+   try{
+    const res=await ftGenerate(ftKey(),{
+     systemInstruction:{parts:[{text:req.systemInstruction}]},
+     contents:[{parts:[{text:req.userPrompt}]}],
+     generationConfig:{temperature:0.88,maxOutputTokens:280}
+    });
+    const raw=res?.candidates?.[0]?.content?.parts?.[0]?.text||'';
+    const m=raw.match(/\{[\s\S]*\}/);
+    if(m){
+     const parsed=JSON.parse(m[0]);
+     if(parsed.captionDe){
+      DX.posts.unshift({
+       id:'hg_'+Date.now()+'_'+Math.floor(Math.random()*999),
+       charId:req.authorId,
+       handle:req.handle,
+       time:'Hozirgina · '+dxNowTime(),
+       sceneDe:parsed.sceneDe||'',
+       sceneUz:parsed.sceneUz||'',
+       de:parsed.captionDe,
+       uz:parsed.captionUz||'',
+       hashtags:Array.isArray(parsed.hashtags)?parsed.hashtags:[],
+       likes:Math.floor(Math.random()*19)+2,
+       liked:false,
+       comments:[]
+      });
+      if(DX.posts.length>24)DX.posts.length=24;
+      if(silent&&cur==='handy'&&DX.activeApp!=='plapper'){
+       dxEmit('notify',{app:'plapper',title:'Halagram · '+req.shortName,body:parsed.captionDe});
+      }
+     }
+    }
+   }catch(_){}
+  }
+  DX.halagramLastAt=Date.now();
+  dxSave();
+ }finally{
+  dxHalagramBusy=false;
+  if(cur==='handy'&&DX.activeApp==='plapper')renderHandy();
+ }
+}
+
+function dxBackgroundTick(){
+ if(!DX)return;
+ dxCheckAllOfflineQueues();
+ dxMaybeProactive();
+ const now=Date.now();
+ if(now-(DX.halagramLastAt||0)>120000&&!dxHalagramBusy){
+  dxGenerateHalagramPosts(1,true);
+ }
+}
+
+function dxRerollPresence(){
+ const b=dxBrain();
+ if(b&&typeof b.randomizeAllPresence==='function'){
+  b.randomizeAllPresence({clock:DX?DX.clock:dxNowTime()});
+ }
+ dxCheckAllOfflineQueues();
+ if(cur==='handy')renderHandy();
 }
 
 function dxRefreshChatUI(charId,forceScroll,smooth){
@@ -8933,9 +9215,15 @@ function dxRefreshChatUI(charId,forceScroll,smooth){
  const body=scr.querySelector('#dxChatBody');
  const box=scr.querySelector('#dxMsgBox');
  const hdrSub=scr.querySelector('#dxChatStatus');
+ const hintEl=scr.querySelector('#dxPresenceHint');
  const ch=dxGetChar(charId);
  const isTyp=!!dxTyping[charId];
  if(hdrSub)hdrSub.textContent=isTyp?'yozmoqda...':ch.state;
+ if(hintEl){
+  const ht=(DX.presenceHints&&DX.presenceHints[charId])||'';
+  hintEl.textContent=ht;
+  hintEl.style.display=ht?'block':'none';
+ }
  if(!box||!body)return false;
  const wasNear=dxIsNearBottom(body,140);
  const msgs=DX.chats[charId]||[];
@@ -8957,62 +9245,27 @@ async function dxSendChat(charId,rawText){
  dxSave();
  if(!dxRefreshChatUI(charId,true,true))renderHandy();
 
- let reply=null;
- if(typeof ftKey==='function'&&typeof ftGenerate==='function'&&ftKey()){
-  try{
-   const b=dxBrain();
-   const ch=dxGetChar(charId);
-   const hist=list.slice(-9,-1).map(x=>(x.from==='me'?'Foydalanuvchi: ':ch.name+': ')+x.text).join('\n');
-   const sys=(b&&b.buildSystemPrompt)
-    ? b.buildSystemPrompt(charId,{level:DX.level,memories:DX.memories[charId],events:DX.events,isFriend:DX.friends.includes(charId),clock:DX.clock})
-    : `Du bist ${ch.name} (${ch.age}, ${ch.city}, ${ch.job}). Persönlichkeit: ${ch.personality}. Sprachniveau: ${DX.level}. Antworte als JSON: {"de":"...","uz":"...","tip":"","memoryFact":""}`;
-   const userTurn=(hist?('Suhbat tarixi:\n'+hist+'\n\n'):'')+'Foydalanuvchi: '+text;
-   const res=await ftGenerate(ftKey(),{
-    systemInstruction:{parts:[{text:sys}]},
-    contents:[{parts:[{text:userTurn}]}],
-    generationConfig:{temperature:0.75,maxOutputTokens:260}
-   });
-   const raw=res?.candidates?.[0]?.content?.parts?.[0]?.text||'';
-   const m=raw.match(/\{[\s\S]*\}/);
-   if(m){
-    const parsed=JSON.parse(m[0]);
-    if(parsed.de){
-     reply={de:parsed.de,uz:parsed.uz||''};
-     if(parsed.tip&&!uMsg.tip)uMsg.tip='💡 '+parsed.tip;
-     if(parsed.memoryFact)dxEmit('memory',{charId,fact:parsed.memoryFact});
-    }
-   }
-  }catch(_){}
+ const b=dxBrain();
+ const ctx={level:DX.level,memories:DX.memories[charId],events:DX.events,isFriend:DX.friends.includes(charId),clock:DX.clock};
+ if(b&&typeof b.sendMessageWithPresence==='function'){
+  const presRes=b.sendMessageWithPresence(charId,text,ctx);
+  if(presRes&&presRes.queued){
+   if(presRes.seen)uMsg.status='read';
+   if(!DX.presenceHints)DX.presenceHints={};
+   DX.presenceHints[charId]=presRes.statusHint||'Xabar navbatga qo‘yildi.';
+   dxSave();
+   if(!dxRefreshChatUI(charId,true,true))renderHandy();
+   return;
+  }
+  if(presRes&&presRes.requiresGeminiAPI){
+   await dxRunGeminiForChat(charId,presRes.systemInstruction,presRes.userPrompt||text,list,uMsg,presRes.timing);
+   return;
+  }
  }
- if(!reply){
-  const b2=dxBrain();
-  const recentBot=list.filter(x=>x.from==='them').slice(-18).map(x=>x.text);
-  reply=(b2&&b2.generateLocalReply)
-   ? b2.generateLocalReply(charId,text,{level:DX.level,recentBotTexts:recentBot,clock:DX.clock})
-   : dxLocalAiReply(charId,text);
- }
- const b3=dxBrain();
- const tp=(b3&&b3.getTimingProfile)?b3.getTimingProfile(charId,{clock:DX.clock}):{readDelayMs:900,typeMsPerChar:22,maxTypeMs:2200};
- const typeWait=Math.min(tp.maxTypeMs||2500,Math.max(700,(reply.de||'').length*(tp.typeMsPerChar||25)));
- await new Promise(r=>setTimeout(r,Math.min(4500,tp.readDelayMs||900)));
- uMsg.status='read';
- dxTyping[charId]=true;
- dxSave();
- dxRefreshChatUI(charId,false,true);
- await new Promise(r=>setTimeout(r,typeWait));
- dxTyping[charId]=false;
- const replyTime=dxNowTime();
- DX.clock=replyTime;
- list.push({id:'a_'+Date.now(),from:'them',text:reply.de,uz:reply.uz,time:replyTime,status:'read'});
- if(cur==='handy'&&DX.activeApp==='quatsch'&&DX.activeSub===charId){
-  dxSave();
-  if(!dxRefreshChatUI(charId,false,true))renderHandy();
- }else{
-  DX.unreadChats[charId]=(DX.unreadChats[charId]||0)+1;
-  dxSave();
-  dxEmit('notify',{app:'quatsch',sub:charId,title:dxGetChar(charId).name,body:reply.de});
-  if(cur==='handy')renderHandy();
- }
+
+ const sys=(b&&b.buildSystemPrompt)?b.buildSystemPrompt(charId,ctx):`Du bist ${dxGetChar(charId).name}. Antworte als JSON: {"de":"...","uz":"...","tip":"","memoryFact":""}`;
+ const tp=(b&&b.getTimingProfile)?b.getTimingProfile(charId,{clock:DX.clock}):{readDelayMs:900,typeMsPerChar:22,maxTypeMs:2200};
+ await dxRunGeminiForChat(charId,sys,text,list,uMsg,tp);
 }
 
 function renderHandy(){
@@ -9120,7 +9373,7 @@ function renderHandy(){
 function dxBuildSearchHTML(q){
  if(!q)return '';
  const appHits=DX_APPS.filter(a=>a.name.toLowerCase().includes(q)||a.desc.toLowerCase().includes(q));
- const charHits=DX_CHARS.filter(c=>c.name.toLowerCase().includes(q)||c.city.toLowerCase().includes(q));
+ const charHits=dxAllChars().filter(c=>c.name.toLowerCase().includes(q)||c.city.toLowerCase().includes(q));
  const jobHits=DX_JOBS.filter(j=>j.title.toLowerCase().includes(q));
  return `<div class="dx-sres">
   ${appHits.map(a=>`<button type="button" class="dx-sitem" data-sa="${a.id}"><span class="dx-sitem-ico" style="background:${a.bg}">${dxAppSvg(a.id)}</span><div><b>${esc(a.name)}</b><br><small>${esc(a.desc)}</small></div></button>`).join('')}
@@ -9244,7 +9497,7 @@ function dxBindChatMsgEvents(scr,ch){
 }
 function dxBuildGroupMsgsHtml(g,allMsgs,typName){
  return allMsgs.map((m,idx)=>{
-  const ch=DX_CHARS.find(c=>c.id===m.from);
+  const ch=(m.from!=='me')?dxGetChar(m.from):null;
   return `<div class="tgm ${m.from==='me'?'me':''}" style="max-width:88%">
    ${m.from!=='me'?`<div class="tgav" style="background:${ch?ch.color:'#38bdf8'}">${ch?ch.avatar:'AI'}</div>`:''}
    <div class="tgbub" style="${m.from==='me'?'border-radius:16px 16px 4px 16px':''}">
@@ -9297,15 +9550,16 @@ function dxRenderApp(scr,id){
   if(!DX.activeSub){
    scr.innerHTML=`<div class="dx-app dx-app-tg">${hdr('TeleChat · Chatlar')}
    <div class="dx-app-body">
-    <div class="dx-sim-note">🤖 Barcha suhbatdoshlar virtual AI personajlardir. Matnni tarjima qilish uchun xabar ostidagi 🌐 tugmasini bosing.</div>
+    <div class="dx-sim-note" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>🤖 Barcha suhbatdoshlar virtual AI personajlardir (jonli online/offline).</span><button type="button" class="dx-mini-t" id="dxRerollPres" title="Holatlarni yangilash">🔄 Yangilash</button></div>
     <div class="dx-chat-list">
-     ${DX_CHARS.filter(c=>!DX.blocked.includes(c.id)).map(c=>{
+     ${dxAllChars().filter(c=>!DX.blocked.includes(c.id)).map(c=>{
       const msgs=DX.chats[c.id]||[];const last=msgs[msgs.length-1];const un=DX.unreadChats[c.id]||0;
+      const dotCol=c.online?(c.onlineButUnread?'#f59e0b':'#10b981'):'#64748b';
       return `<div class="dx-chat-row" data-ch="${c.id}">
-       <div class="dx-av" style="background:${c.color}">${c.avatar}<span class="dx-dot" style="background:${c.online?'#10b981':'#94a3b8'}"></span></div>
+       <div class="dx-av" style="background:${c.color}">${c.avatar}<span class="dx-dot" style="background:${dotCol}"></span></div>
        <div style="flex:1;min-width:0">
-        <div style="display:flex;align-items:center;gap:6px"><b style="font-size:13.5px;color:#fff">${esc(c.name)}</b><span class="dx-ai-tag">AI</span></div>
-        <div style="font-size:12px;color:#7f91a4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(last?last.text:c.job)}</div>
+        <div style="display:flex;align-items:center;gap:6px"><b style="font-size:13.5px;color:#fff">${esc(c.name)}</b><span class="dx-ai-tag">${c.online?(c.onlineButUnread?'band':'online'):'offline'}</span></div>
+        <div style="font-size:12px;color:#7f91a4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(last?last.text:(c.presence?c.presence.status:c.job))}</div>
        </div>
        ${un?`<span class="dx-appbadge" style="position:static;border-color:#17212b;background:linear-gradient(135deg,#38bdf8,#6366f1)">${un}</span>`:`<small style="font-size:11px;color:#7f91a4">${esc(last?last.time:'')}</small>`}
       </div>`;
@@ -9313,7 +9567,8 @@ function dxRenderApp(scr,id){
     </div>
    </div></div>`;
    bindBack();
-   scr.querySelectorAll('[data-ch]').forEach(r=>r.onclick=()=>{DX.activeSub=r.dataset.ch;DX.unreadChats[r.dataset.ch]=0;dxSave();renderHandy()});
+   const rrBtn=scr.querySelector('#dxRerollPres');if(rrBtn)rrBtn.onclick=()=>dxRerollPresence();
+   scr.querySelectorAll('[data-ch]').forEach(r=>r.onclick=()=>{DX.activeSub=r.dataset.ch;DX.unreadChats[r.dataset.ch]=0;if(!DX.chats[r.dataset.ch]){const c0=dxGetChar(r.dataset.ch);DX.chats[r.dataset.ch]=[{id:'init_'+r.dataset.ch,from:'them',text:(c0.greet&&(c0.greet[DX.level]||c0.greet.A2))||'Hallo!',uz:c0.greetUz||'',time:DX.clock,status:'read'}];}dxSave();renderHandy()});
    return;
   }
   const ch=dxGetChar(DX.activeSub);
@@ -9329,7 +9584,8 @@ function dxRenderApp(scr,id){
     <button type="button" class="tgico" id="dxProfBtn" title="Profil">ⓘ</button>
    </div>
    <div class="dx-app-body" id="dxChatBody" style="padding-bottom:8px">
-    <div class="tgdate">🤖 Virtual AI · ${esc(DX.level)}</div>
+    <div class="tgdate">🤖 Virtual AI · ${esc(DX.level)} · ${ch.online?'🟢 Online':'⚪ Offline'}</div>
+    <div id="dxPresenceHint" style="display:${(DX.presenceHints&&DX.presenceHints[ch.id])?'block':'none'};font-size:11.5px;background:rgba(245,158,11,.15);color:#fde68a;border:1px solid rgba(245,158,11,.3);border-radius:10px;padding:7px 10px;margin:4px 0 8px">${esc((DX.presenceHints&&DX.presenceHints[ch.id])||'')}</div>
     <div class="dx-msgs" id="dxMsgBox">
      ${dxBuildChatMsgsHtml(ch,msgs,isTyp)}
     </div>
@@ -9362,10 +9618,11 @@ function dxRenderApp(scr,id){
   if(!DX.activeSub){
    scr.innerHTML=`<div class="dx-app">${hdr('Kontakte · Kontaktlar')}
    <div class="dx-app-body">
-    ${DX_CHARS.map(c=>{
+    ${dxAllChars().map(c=>{
      const isFr=DX.friends.includes(c.id),isBlk=DX.blocked.includes(c.id);
+     const dotCol=c.online?(c.onlineButUnread?'#f59e0b':'#10b981'):'#64748b';
      return `<div class="dx-chat-row" data-lu="${c.id}">
-      <div class="dx-av" style="background:${c.color}">${c.avatar}<span class="dx-dot" style="background:${c.online?'#10b981':'#64748b'}"></span></div>
+      <div class="dx-av" style="background:${c.color}">${c.avatar}<span class="dx-dot" style="background:${dotCol}"></span></div>
       <div style="flex:1;min-width:0">
        <div style="display:flex;align-items:center;gap:6px"><b style="font-size:13.5px;color:#fff">${esc(c.name)}</b><span class="dx-ai-tag">AI</span></div>
        <div style="font-size:12px;color:#94a3b8">${esc(c.city)} · ${esc(c.job)}</div>
@@ -9420,7 +9677,7 @@ function dxRenderApp(scr,id){
   if(!DX.activeSub){
    scr.innerHTML=`<div class="dx-app dx-app-tg">${hdr('GroupHub · Guruhlar')}
    <div class="dx-app-body">
-    ${DX_GROUPS.map(g=>{
+    ${dxAllGroups().map(g=>{
      const joined=DX.joinedGroups.includes(g.id);
      return `<div class="dx-chat-row" data-gr="${g.id}" style="flex-direction:column;align-items:stretch;gap:4px">
       <div style="display:flex;justify-content:space-between;align-items:center">
@@ -9436,7 +9693,7 @@ function dxRenderApp(scr,id){
    scr.querySelectorAll('[data-gr]').forEach(el=>el.onclick=()=>{DX.activeSub=el.dataset.gr;dxSave();renderHandy()});
    return;
   }
-  const g=DX_GROUPS.find(x=>x.id===DX.activeSub)||DX_GROUPS[0];
+  const _allGr=dxAllGroups();const g=_allGr.find(x=>x.id===DX.activeSub)||_allGr[0];const _brG=dxBrain();const _gp=(_brG&&_brG.getGroupPresence)?_brG.getGroupPresence(g.id,{clock:DX.clock}):null;
   const joined=DX.joinedGroups.includes(g.id);
   const extra=DX.groupMsgs[g.id]||[];
   const allMsgs=[...g.msgs,...extra];
@@ -9445,7 +9702,7 @@ function dxRenderApp(scr,id){
    <div class="tghead">
     <button type="button" class="tgback" id="dxAppBack" aria-label="Orqaga">←</button>
     <div class="tggav" style="background:linear-gradient(135deg,#059669,#10b981)">🌐</div>
-    <div class="tghinfo"><h3>${esc(g.name)}</h3><small id="dxGrStatus">${esc(typName?(typName+' yozmoqda...'):(g.members.length+' ta AI a’zo'))}</small></div>
+    <div class="tghinfo"><h3>${esc(g.name)}</h3><small id="dxGrStatus">${esc(typName?(typName+' yozmoqda...'):(_gp?(_gp.onlineMembers.length+' ta online / '+g.members.length+' ta AI a’zo'):(g.members.length+' ta AI a’zo')))}</small></div>
     <button type="button" class="dx-btn ${joined?'dx-btn-soft':'dx-btn-ok'}" id="dxGrJoin" style="font-size:11px;padding:5px 10px">${joined?'Chiqish':'Qo‘shilish'}</button>
    </div>
    <div class="tgpin on" style="cursor:default">
@@ -9471,34 +9728,39 @@ function dxRenderApp(scr,id){
    const arr=DX.groupMsgs[g.id]||(DX.groupMsgs[g.id]=[]);
    arr.push({from:'me',text:v});
    if(!DX.joinedGroups.includes(g.id))DX.joinedGroups.push(g.id);
-   const responder=g.members[Math.floor(Math.random()*g.members.length)]||'sophie';
-   dxTyping['gr_'+g.id]=dxGetChar(responder).name.split(' ')[0];
-   dxSave();
-   if(!dxRefreshGroupUI(g,true,true))renderHandy();
    const b=dxBrain();
-   let r=null;
-   if(typeof ftKey==='function'&&typeof ftGenerate==='function'&&ftKey()){
-    try{
-     const sys=(b&&b.buildGroupSystemPrompt)?b.buildGroupSystemPrompt(g.id,responder,{level:DX.level,memories:DX.memories[responder],events:DX.events,clock:DX.clock}):'';
-     const hist=arr.slice(-6).map(x=>(x.from==='me'?'Foydalanuvchi: ':x.from+': ')+x.text).join('\n');
-     const res=await ftGenerate(ftKey(),{systemInstruction:{parts:[{text:sys}]},contents:[{parts:[{text:hist}]}],generationConfig:{temperature:0.75,maxOutputTokens:220}});
-     const raw=res?.candidates?.[0]?.content?.parts?.[0]?.text||'';
-     const m=raw.match(/\{[\s\S]*\}/);
-     if(m){const p=JSON.parse(m[0]);if(p.de)r={de:p.de,uz:p.uz||''};}
-    }catch(_){}
+   const ex=(b&&b.simulateGroupExchange)?b.simulateGroupExchange(g.id,v,{level:DX.level,memories:DX.memories,events:DX.events,clock:DX.clock}):null;
+   const responders=(ex&&ex.responders&&ex.responders.length)?ex.responders:(ex&&ex.responders&&ex.responders.length===0?[]:[{charId:g.members[Math.floor(Math.random()*g.members.length)]||'sophie',delayMs:1100,systemInstruction:(b&&b.buildGroupSystemPrompt)?b.buildGroupSystemPrompt(g.id,g.members[0]||'sophie',{level:DX.level,clock:DX.clock}):''}]);
+   if(!responders.length){
+    dxSave();
+    if(!dxRefreshGroupUI(g,true,true))renderHandy();
+    return;
    }
-   if(!r){
-    const rec=arr.filter(x=>x.from===responder).slice(-12).map(x=>x.text);
-    r=(b&&b.generateGroupReply)?b.generateGroupReply(g.id,responder,v,{level:DX.level,recentBotTexts:rec,clock:DX.clock}):dxLocalAiReply(responder,v);
+   for(const resp of responders){
+    const responder=resp.charId;
+    dxTyping['gr_'+g.id]=dxGetChar(responder).name.split(' ')[0];
+    dxSave();
+    if(!dxRefreshGroupUI(g,true,true))renderHandy();
+    let r=null;
+    if(typeof ftKey==='function'&&typeof ftGenerate==='function'&&ftKey()){
+     try{
+      const sys=resp.systemInstruction||((b&&b.buildGroupSystemPrompt)?b.buildGroupSystemPrompt(g.id,responder,{level:DX.level,memories:DX.memories[responder],events:DX.events,clock:DX.clock}):'');
+      const hist=arr.slice(-6).map(x=>(x.from==='me'?'Foydalanuvchi: ':x.from+': ')+x.text).join('\n');
+      const res=await ftGenerate(ftKey(),{systemInstruction:{parts:[{text:sys}]},contents:[{parts:[{text:hist}]}],generationConfig:{temperature:0.78,maxOutputTokens:240}});
+      const raw=res?.candidates?.[0]?.content?.parts?.[0]?.text||'';
+      const m=raw.match(/\{[\s\S]*\}/);
+      if(m){const p=JSON.parse(m[0]);if(p.de)r={de:p.de,uz:p.uz||''};}
+     }catch(_){}
+    }
+    if(!r)r=dxLocalAiReply(responder,v);
+    await new Promise(res=>setTimeout(res,Math.min(3000,resp.delayMs||1100)));
+    dxTyping['gr_'+g.id]=null;
+    arr.push({from:responder,text:r.de,uz:r.uz||''});
+    dxSave();
+    if(cur==='handy'&&DX.activeApp==='runde'&&DX.activeSub===g.id){
+     if(!dxRefreshGroupUI(g,false,true))renderHandy();
+    }else dxEmit('notify',{app:'runde',sub:g.id,title:g.name,body:dxGetChar(responder).name+': '+r.de});
    }
-   const tp=(b&&b.getTimingProfile)?b.getTimingProfile(responder,{clock:DX.clock}):{readDelayMs:900};
-   await new Promise(res=>setTimeout(res,Math.min(3000,tp.readDelayMs||900)));
-   dxTyping['gr_'+g.id]=null;
-   arr.push({from:responder,text:r.de,uz:r.uz||''});
-   dxSave();
-   if(cur==='handy'&&DX.activeApp==='runde'&&DX.activeSub===g.id){
-    if(!dxRefreshGroupUI(g,false,true))renderHandy();
-   }else dxEmit('notify',{app:'runde',sub:g.id,title:g.name,body:dxGetChar(responder).name+': '+r.de});
   };
   scr.querySelector('#dxGrSend').onclick=sendGr;
   scr.querySelector('#dxGrIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sendGr();}};
@@ -9506,20 +9768,26 @@ function dxRenderApp(scr,id){
   return;
  }
 
- /* 4. PLAPPER */
+ /* 4. PLAPPER (Halagram — AI Feed & Comments) */
  if(id==='plapper'){
-  scr.innerHTML=`<div class="dx-app">${hdr('Halagram · Ijtimoiy tarmoq')}
+  const allCh=dxAllChars();
+  if(Date.now()-(DX.halagramLastAt||0)>120000&&!dxHalagramBusy){
+   setTimeout(()=>dxGenerateHalagramPosts(2,false),60);
+  }
+  scr.innerHTML=`<div class="dx-app">${hdr('Halagram · Ijtimoiy tarmoq',`<button type="button" class="dx-btn dx-btn-soft" id="dxHgRefresh" style="font-size:11px;padding:5px 9px">${dxHalagramBusy?'⏳ Yuklanmoqda...':'✨ Yangi postlar'}</button>`)}
   <div class="dx-app-body">
-   <div class="dx-chips">${DX_CHARS.map(c=>`<span class="dx-chip" data-st="${c.id}" style="display:inline-flex;align-items:center;gap:5px"><span style="width:18px;height:18px;border-radius:50%;background:${c.color};display:inline-flex;align-items:center;justify-content:center;font-size:11px">${c.avatar}</span>${esc(c.name.split(' ')[0])}</span>`).join('')}</div>
+   <div class="dx-chips">${allCh.map(c=>`<span class="dx-chip" data-st="${c.id}" style="display:inline-flex;align-items:center;gap:5px"><span style="width:18px;height:18px;border-radius:50%;background:${c.color};display:inline-flex;align-items:center;justify-content:center;font-size:11px;position:relative">${c.avatar}<i style="position:absolute;right:-1px;bottom:-1px;width:6px;height:6px;border-radius:50%;background:${c.online?'#10b981':'#64748b'};border:1px solid #0f172a"></i></span>${esc(c.name.split(' ')[0])}</span>`).join('')}</div>
    ${DX.posts.map(p=>{
-    const ch=DX_CHARS.find(c=>c.id===p.charId)||DX_CHARS[0];
+    const ch=dxGetChar(p.charId);
     return `<div class="dx-card">
      <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px">
-      <div class="dx-av" style="background:${ch.color};width:36px;height:36px;font-size:17px">${ch.avatar}</div>
-      <div><b style="font-size:13px">${esc(ch.name)}</b> <span class="dx-ai-tag">AI</span><br><small style="font-size:10.5px;color:#94a3b8">${esc(p.time)}</small></div>
+      <div class="dx-av" style="background:${ch.color};width:36px;height:36px;font-size:17px">${ch.avatar}<span class="dx-dot" style="background:${ch.online?'#10b981':'#64748b'}"></span></div>
+      <div><b style="font-size:13px">${esc(ch.name)}</b> <span class="dx-ai-tag">${esc(p.handle||ch.halagramHandle||'AI')}</span><br><small style="font-size:10.5px;color:#94a3b8">${esc(p.time)}</small></div>
      </div>
+     ${p.sceneDe?`<div style="font-size:11.5px;color:#cbd5e1;background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:9px 11px;margin-bottom:8px">📸 <i>${esc(p.sceneDe)}</i></div>`:''}
      <div style="font-size:13px;line-height:1.48">${esc(p.de)}</div>
-     ${dxTrOpen[p.id]?`<div class="dx-tr-box">🇺🇿 ${esc(p.uz)}</div>`:''}
+     ${Array.isArray(p.hashtags)&&p.hashtags.length?`<div style="font-size:11.5px;color:#7dd3fc;margin-top:4px">${p.hashtags.map(h=>esc(h)).join(' ')}</div>`:''}
+     ${dxTrOpen[p.id]?`<div class="dx-tr-box">🇺🇿 ${p.sceneUz?esc(p.sceneUz)+' — ':''}${esc(p.uz)}</div>`:''}
      <div style="display:flex;gap:8px;margin-top:9px">
       <button type="button" class="dx-mini-t" data-like="${p.id}">${p.liked?DX_UI.heartOn:DX_UI.heart} ${p.likes}</button>
       <button type="button" class="dx-mini-t" data-psay="${esc(p.de)}">${DX_UI.say}</button>
@@ -9531,7 +9799,8 @@ function dxRenderApp(scr,id){
    }).join('')}
   </div></div>`;
   bindBack();
-  scr.querySelectorAll('[data-st]').forEach(s=>s.onclick=()=>{const c=DX_CHARS.find(x=>x.id===s.dataset.st);if(c)modal(`<h3>${c.avatar} ${esc(c.name)} Story</h3><p>${esc(c.greet[DX.level]||c.greet.A2)}</p><p style="font-size:12px;color:var(--muted)">${esc(c.greetUz)}</p>`)});
+  const hgRef=scr.querySelector('#dxHgRefresh');if(hgRef)hgRef.onclick=()=>{if(!dxHalagramBusy)dxGenerateHalagramPosts(2,false);};
+  scr.querySelectorAll('[data-st]').forEach(s=>s.onclick=()=>{const c=dxGetChar(s.dataset.st);if(c)modal(`<h3>${c.avatar} ${esc(c.name)} Story</h3><p>${esc((c.greet&&(c.greet[DX.level]||c.greet.A2))||'')}</p><p style="font-size:12px;color:var(--muted)">${esc(c.greetUz||'')}</p><p style="font-size:11.5px;color:#7dd3fc">${esc(c.state)}</p>`)});
   scr.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{const p=DX.posts.find(x=>x.id===b.dataset.like);if(p){p.liked=!p.liked;p.likes+=p.liked?1:-1;dxSave();renderHandy()}});
   scr.querySelectorAll('[data-psay]').forEach(b=>b.onclick=()=>dxSay(b.dataset.psay));
   scr.querySelectorAll('[data-ptr]').forEach(b=>b.onclick=()=>{dxTrOpen[b.dataset.ptr]=!dxTrOpen[b.dataset.ptr];renderHandy()});
@@ -9544,14 +9813,16 @@ function dxRenderApp(scr,id){
    let rep=null;
    if(typeof ftKey==='function'&&typeof ftGenerate==='function'&&ftKey()){
     try{
-     const sys=(br&&br.buildSystemPrompt)?br.buildSystemPrompt(p.charId,{level:DX.level,memories:DX.memories[p.charId],clock:DX.clock}):'';
-     const res=await ftGenerate(ftKey(),{systemInstruction:{parts:[{text:sys}]},contents:[{parts:[{text:'Halagram postingiz: "'+p.de+'"\nFoydalanuvchi izohi: "'+cText+'"\nQisqa izoh bilan javob bering.'}]}],generationConfig:{temperature:0.75,maxOutputTokens:180}});
+     const cmReq=(br&&br.generateHalagramComment)?br.generateHalagramComment(p.charId,p.de,cText,{level:DX.level,memories:DX.memories[p.charId],clock:DX.clock}):null;
+     const sys=(cmReq&&cmReq.systemInstruction)||((br&&br.buildSystemPrompt)?br.buildSystemPrompt(p.charId,{level:DX.level,memories:DX.memories[p.charId],clock:DX.clock}):'');
+     const usr=(cmReq&&cmReq.userPrompt)||('Halagram postingiz: "'+p.de+'"\nFoydalanuvchi izohi: "'+cText+'"\nQisqa izoh bilan javob bering.');
+     const res=await ftGenerate(ftKey(),{systemInstruction:{parts:[{text:sys}]},contents:[{parts:[{text:usr}]}],generationConfig:{temperature:0.78,maxOutputTokens:190}});
      const raw=res?.candidates?.[0]?.content?.parts?.[0]?.text||'';
      const m=raw.match(/\{[\s\S]*\}/);
      if(m){const pr=JSON.parse(m[0]);if(pr.de)rep={de:pr.de};}
     }catch(_){}
    }
-   if(!rep)rep=(br&&br.generateCommentReply)?br.generateCommentReply(p.charId,p.de,cText,{level:DX.level,clock:DX.clock}):dxLocalAiReply(p.charId,cText);
+   if(!rep)rep=dxLocalAiReply(p.charId,cText);
    await new Promise(res=>setTimeout(res,1100));
    p.comments.push({who:auth.name,text:rep.de});dxSave();
    if(cur==='handy'&&DX.activeApp==='plapper')renderHandy();
