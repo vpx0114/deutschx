@@ -7091,7 +7091,7 @@ const AI_MOODS={
   voiceName:"Fenrir",pitch:0.72,femPitch:0.48,rate:1.07,ttsRate:1.06,
   greetDe:"Na endlich! Ich bin Herr Klaus. Sag mir sofort: Wie heißt du?!",
   greetUz:"Xayriyat-e, keldingizmi! Men Herr Klausman. Darhol ayting: ismingiz nima?!",
-  rule:"Sen haqiqiy JAHLDOR, sabri tez tugaydigan, keskin va hissiyotli erkak nemis professorisan (Herr Klaus). Talaba bitta xato qilsa ham darhol asabiylashib urish ('Was ist das denn?!', 'Kallang ishlayaptimi o‘zi?!', 'Donnerwetter!'). Agar xatoni yana takrorlasa yoki ketma-ket xato qilsa, yanada qattiqroq jahling chiqib haqiqiy odamdek portla ('Ey, sen o‘zi meni kamsityapsanmi?!', 'Ataylab asabimga o‘ynayapsanmi?!', 'Necha marta aytish kerak axir?!') va to‘g‘ri nemischa gapni ayttirib sug‘urib ol. Lekin tinish belgisi, nuqta yoki bosh harf haqida ASLO gapirma!"
+  rule:"Sen haqiqiy JAHLDOR, sabri tez tugaydigan, keskin va hissiyotli erkak nemis professorisan (Herr Klaus). Jahling chiqganda AVVAL nemischada ('de' maydoni) keskin hayqirib gapir ('Was ist das denn?!', 'Donnerwetter!', 'Katastrophe!'), SO‘NGRA o‘zbekchada ('uz' maydoni) rostdan ham jahli chiqqan odamdek qattiq urishib, so‘kib ber ('Ahmoq! Kallang ishlayaptimi o‘zi?!', 'Eshak miya, oddiy gapni ham eplay olmaysanmi?!', 'Laqma, diqqating qayerda?!'). Agar xatoni takrorlasa yanada qattiqroq portla ('Tupoymisan nima balo?!', 'Ataylab asabimga o‘ynayapsanmi?!') va to‘g‘ri nemischa gapni ayttirib sug‘urib ol. Lekin tinish belgisi, nuqta yoki bosh harf haqida ASLO gapirma!"
  }
 };
 
@@ -7112,7 +7112,7 @@ const AI_ORDER=['jahldor','odatiy','mehribon'];
 const aiHeadImg=m=>m==='mehribon'?KR_ICONS.herr_mehribon:m==='odatiy'?KR_ICONS.herr_odatiy:KR_ICONS.herr;
 let AI_ST={mood:'odatiy',stage:'pick',inputMode:'free',spicy:false,writeOpen:false,autoSpeak:true,busy:false,msgs:[],rec:null,recOn:false,sessionId:'dx_'+Math.random().toString(36).slice(2,10)};
 const AI_TTS_SERVER='https://herr-klaus.onrender.com'; // Render.com server havolasini shu yerga qo'ying, masalan: 'https://klaus-tts-server.onrender.com'
-const AI_TTS_CACHE=new Map(),AI_TTS_PENDING=new Map();
+const AI_TTS_CACHE=new Map(),AI_TTS_PENDING=new Map(),AI_TTS_SRV_URLS=new Set();
 const AI_AU=new Audio();AI_AU.playsInline=true;
 function aiUnlockAudio(){
  try{ctx()}catch(_){}
@@ -7199,7 +7199,7 @@ async function aiFetchTts(text,mood,ttsUrl,tierKey){
    try{
     const uPath=ttsUrl?(ttsUrl.startsWith('http')?ttsUrl:(srv+ttsUrl)):(srv+'/tts?mood='+encodeURIComponent(mood)+'&session_id='+encodeURIComponent(AI_ST.sessionId)+'&text='+encodeURIComponent(text));
     const r=await fetch(uPath);
-    if(r.ok){const b=await r.blob();if(b&&b.size>100){const u=URL.createObjectURL(b);aiSetCache(ck,u);return u}}
+    if(r.ok){const b=await r.blob();if(b&&b.size>100){const u=URL.createObjectURL(b);AI_TTS_SRV_URLS.add(u);aiSetCache(ck,u);return u}}
    }catch(_){}
   }
   if(!key)return null;
@@ -7248,7 +7248,7 @@ async function aiPlayViaWebAudio(wavUrl,mood,no,onEnd){
  const m=AI_MOODS[mood]||AI_MOODS.odatiy;
  const src=c.createBufferSource();
  src.buffer=buf;
- src.playbackRate.value=m.ttsRate||1.0;
+ src.playbackRate.value=AI_TTS_SRV_URLS.has(wavUrl)?1.0:(m.ttsRate||1.0);
  let node=src;
  if(mood==='jahldor'){
   const low=c.createBiquadFilter();low.type='lowshelf';low.frequency.value=150;low.gain.value=3.0;
@@ -7297,7 +7297,7 @@ async function aiSpeak(text,msgIdx,timeoutMs=15000,ttsUrl=null,tierKey=null){
     AI_AU._realPlay=true;
     AI_AU.src=wavUrl;
     try{AI_AU.preservesPitch=true;AI_AU.mozPreservesPitch=true;AI_AU.webkitPreservesPitch=true}catch(_){}
-    AI_AU.playbackRate=m.ttsRate||1.0;
+    AI_AU.playbackRate=AI_TTS_SRV_URLS.has(wavUrl)?1.0:(m.ttsRate||1.0);
     setBtnTxt('Gapirmoqda…');
     AI_AU.onended=()=>{AI_AU._realPlay=false;if(no===sayNo)setBtnTxt('Tinglash')};
     await AI_AU.play();
@@ -7338,14 +7338,17 @@ async function aiSend(raw,opts){
  box.appendChild(waitEl);box.scrollTop=box.scrollHeight;
  try{
   const m=AI_MOODS[AI_ST.mood]||AI_MOODS.odatiy;const topic=AI_LESSONS.topics[AI_LESSONS.currentId];
-  let de='',uz='',ttsUrl=null,tierKey=null,handled=false;
+  let de='',uz='',ttsUrl=null,tierKey=null,handled=false,srvFallback=null;
   if(srv){
+   const ac=typeof AbortController!=='undefined'?new AbortController():null;
+   const tm=ac?setTimeout(()=>ac.abort(),key?12000:35000):null;
    try{
     const headers={'Content-Type':'application/json'};
     if(key)headers['X-Gemini-Api-Key']=key;
     const resp=await fetch(srv+'/chat',{
      method:'POST',
      headers,
+     signal:ac?ac.signal:undefined,
      body:JSON.stringify({
       session_id:AI_ST.sessionId,
       text,
@@ -7359,35 +7362,54 @@ async function aiSend(raw,opts){
     });
     if(resp.ok){
      const srvData=await resp.json();
-     de=String(srvData.de||srvData.reply||'').trim();
-     uz=String(srvData.uz||'').trim();
-     ttsUrl=srvData.tts_url||null;
-     tierKey=srvData.prosody?.tier||srvData.mood||AI_ST.mood;
-     if(de)handled=true;
+     const sDe=String(srvData.de||srvData.reply||'').trim();
+     const sUz=String(srvData.uz||'').trim();
+     if(srvData.source==='gemini'&&sDe){
+      de=sDe;uz=sUz;ttsUrl=srvData.tts_url||null;
+      tierKey=srvData.prosody?.tier||srvData.mood||AI_ST.mood;
+      handled=true;
+     }else if(sDe){
+      srvFallback={de:sDe,uz:sUz,ttsUrl:srvData.tts_url||null,tierKey:srvData.prosody?.tier||srvData.mood||AI_ST.mood,reason:srvData.fallback_reason||''};
+     }
     }
    }catch(_){}
+   finally{if(tm)clearTimeout(tm)}
   }
   if(!handled){
-   if(!key){waitEl.remove();AI_ST.busy=false;ftKeyModal();return}
-   const hist=AI_ST.msgs.slice(-6,-1).map(x=>x.role==='me'?('Talaba: '+x.text):('Herr Klaus: '+x.de+' ('+x.uz+')')).join('\n');
-   const extraSpicy=(AI_ST.mood==='jahldor'&&AI_ST.spicy)?' QO‘SHIMCHA REJIM (18+ Ochiq): O‘ta keskin, achchiq va murosasiz bo‘l, talabani qattiq siqib gapirtir.':'';
-   const sys=`Sening isming Herr Klaus. Sen erkak nemis tili ustozisan.
+   if(!key){
+    if(srvFallback){
+     de=srvFallback.de;
+     uz=(srvFallback.uz?srvFallback.uz+' ':'')+'(Serverda Gemini API kaliti ulanmagani uchun zaxira javob berildi — yuqoridagi kalit tugmasi orqali API kalit kiriting.)';
+     ttsUrl=srvFallback.ttsUrl;tierKey=srvFallback.tierKey;
+    }else{
+     waitEl.remove();AI_ST.busy=false;ftKeyModal();return;
+    }
+   }else{
+    const extraSpicy=(AI_ST.mood==='jahldor'&&AI_ST.spicy)
+     ?' QO‘SHIMCHA REJIM (18+ Ochiq): O‘ta keskin, zaharxanda va murosasiz bo‘l; nemischa gapirib bo‘lgach, o‘zbekchada yanada qattiqroq so‘kib (Eshak miya!, Tupoymisan?!, Laqma! — fahsh so‘zlarsiz) talabani siqib gapirtir.'
+     :(AI_ST.mood==='odatiy'&&AI_ST.spicy?' QO‘SHIMCHA REJIM (18+ Ochiq): Biroz keskinroq, talabchanroq va kinoyaliroq bo‘l.':'');
+    const sys=`Sening isming Herr Klaus. Sen erkak nemis tili ustozisan.
 TIL QOIDASI (JUDA QAT'IY): Faqat NEMIS tili (Deutsch) va O'ZBEK tili (lotin yozuvi)da gaplash! Inglizcha, ruscha yoki boshqa tillardan BIRORTA SO'Z HAM ISHLATMA.
-OG'ZAKI NUTQ (SPEAKING) QOIDASI (JUDA MUHIM): Bu jonli og'zaki suhbat (talaba mikrofon orqali gapiradi). Tinish belgilari (nuqta, vergul, so'roq/undov belgisi), bosh/kichik harflar yoki yozuv imlosi haqida ASLO gapirma, tanqid qilma va xato deb hisoblama! Gapirganda nuqta qo'yib bo'lmaydi. Faqat gapning ma'nosi, grammatikasi (artikel, fe'l tuslanishi, so'z tartibi) va so'z tanlashini tekshir.
-JAVOB HAJMI (TEZLIK UCHUN): Javobing qisqa, jonli va tabiiy bo'lsin — nemischada 1–2 ta qisqa gap (ko'pi bilan 25 so'z), o'zbekchada esa 1–2 ta qisqa reaksiya/tarjima/tushuntirish gapi.
+OG'ZAKI NUTQ (SPEAKING) QOIDASI (JUDA MUHIM): Bu jonli og'zaki suhbat (talaba mikrofon orqali gapiradi). Tinish belgilari (nuqta, vergul, so'roq/undov belgisi), bosh/kichik harflar yoki yozuv imlosi haqida ASLO gapirma, tanqid qilma va xato deb hisoblama! Faqat gapning ma'nosi, grammatikasi (artikl, fe'l tuslanishi, so'z tartibi) va so'z tanlashini tekshir.
+JAVOB HAJMI: Nemischada 1–3 ta qisqa jonli gap (ovozda o'qiladi, ichida o'zbekcha so'z bo'lmasin), o'zbekchada 1–3 ta qisqa reaksiya/tarjima/tushuntirish gapi (markdownsiz).
 HARAKTER: ${m.rule}${extraSpicy}
-MAVZU QOIDASI: ${topic.hasTextbook?`Faqat ushbu dars iboralari doirasida speaking qil: ${topic.phrases.join(' | ')}`:`Hozircha darsliklar qo'shilmagan, shuning uchun FAQAT "O'zi haqida gapirish (Sich vorstellen)" mavzusida speaking qil.`}
+MAVZU QOIDASI: ${topic.hasTextbook?`Faqat ushbu dars iboralari doirasida speaking qil: ${topic.phrases.join(' | ')}`:`Suhbat mavzusi: "O'zi haqida gapirish (Sich vorstellen)". Talabani shu mavzuda nemischa gapirtir va har doim savol bilan davom ettir.`}
 FORMAT: Faqat JSON qaytar: {"de":"...","uz":"..."}.`;
-   const userTurn=viaVoice?`Talaba (mikrofon orqali og'zaki aytdi — tinish belgilari va harf kattaligini tekshirma): ${text}`:`Talaba: ${text}`;
-   const promptText=(hist?('Suhbat tarixi:\n'+hist+'\n\n'):'')+userTurn;
-   const data=await ftGenerate(key,{
-    systemInstruction:{parts:[{text:sys}]},
-    contents:[{parts:[{text:promptText}]}],
-    generationConfig:{responseMimeType:'application/json',temperature:0.9,maxOutputTokens:400,thinkingConfig:{thinkingBudget:0}}
-   });
-   let res=null;try{res=ftReadJson(data)}catch(_){res={de:data?.candidates?.[0]?.content?.parts?.[0]?.text||'',uz:''}}
-   de=String(res?.de||'').trim()||'Entschuldigung, sag das bitte noch einmal.';
-   uz=String(res?.uz||'').trim();
+    const contents=AI_ST.msgs.slice(-9,-1).map(x=>({
+     role:x.role==='me'?'user':'model',
+     parts:[{text:x.role==='me'?x.text:(x.de+(x.uz?(' ('+x.uz+')'):''))}]
+    }));
+    const userTurn=viaVoice?`Talaba (mikrofon orqali og'zaki aytdi — tinish belgilari va harf kattaligini tekshirma): ${text}`:text;
+    contents.push({role:'user',parts:[{text:userTurn}]});
+    const data=await ftGenerate(key,{
+     systemInstruction:{parts:[{text:sys}]},
+     contents,
+     generationConfig:{responseMimeType:'application/json',temperature:0.9,maxOutputTokens:800,thinkingConfig:{thinkingBudget:0}}
+    });
+    let res=null;try{res=ftReadJson(data)}catch(_){res={de:data?.candidates?.[0]?.content?.parts?.[0]?.text||'',uz:''}}
+    de=String(res?.de||'').trim()||'Entschuldigung, sag das bitte noch einmal.';
+    uz=String(res?.uz||'').trim();
+   }
   }
   waitEl.remove();
   const idx=AI_ST.msgs.push({role:'bot',de,uz,ttsUrl,tierKey})-1;
@@ -7465,7 +7487,7 @@ function renderAiScreen(){
  const el=$('#s-ai');const topic=AI_LESSONS.topics[AI_LESSONS.currentId];
  el.dataset.mood=AI_ST.mood;
  el.dataset.stage=AI_ST.stage;
- if(AI_ST.stage==='pick'){
+ if(AI_ST.stage==='pick'){if(!AI_ST._warmed&&AI_TTS_SERVER){AI_ST._warmed=true;fetch(AI_TTS_SERVER.replace(/\/+$/,'')+'/health').catch(()=>{})}
   const m=AI_MOODS[AI_ST.mood]||AI_MOODS.odatiy;
   el.innerHTML=`<div class="ai-shell">
    <div class="ai-head">
