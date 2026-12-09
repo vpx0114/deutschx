@@ -28,18 +28,18 @@ input,textarea,select{font-family:inherit}
 .screen.active{opacity:1;visibility:visible;pointer-events:auto;z-index:2}
 .screen.leaving{visibility:visible;pointer-events:none;z-index:1}
 .screen.anim-in-r,.screen.anim-out-l,.screen.anim-in-l,.screen.anim-out-r,.screen.anim-push-in,.screen.anim-push-out,.screen.anim-pop-in,.screen.anim-pop-out{will-change:transform,opacity;pointer-events:none!important}
-.screen.anim-in-r{animation:scrInR .24s cubic-bezier(.22,1,.36,1) both}
-.screen.anim-out-l{animation:scrOutL .22s cubic-bezier(.22,1,.36,1) both}
-.screen.anim-in-l{animation:scrInL .24s cubic-bezier(.22,1,.36,1) both}
-.screen.anim-out-r{animation:scrOutR .22s cubic-bezier(.22,1,.36,1) both}
+.screen.anim-in-r{animation:scrInR .18s cubic-bezier(.22,1,.36,1) both}
+.screen.anim-out-l{animation:scrOutL .16s cubic-bezier(.22,1,.36,1) both}
+.screen.anim-in-l{animation:scrInL .18s cubic-bezier(.22,1,.36,1) both}
+.screen.anim-out-r{animation:scrOutR .16s cubic-bezier(.22,1,.36,1) both}
 .screen.anim-push-in{animation:scrPushIn .32s cubic-bezier(.22,1,.36,1) both}
 .screen.anim-push-out{animation:scrPushOut .26s cubic-bezier(.22,1,.36,1) both}
 .screen.anim-pop-in{animation:scrPopIn .3s cubic-bezier(.22,1,.36,1) both}
 .screen.anim-pop-out{animation:scrPopOut .26s cubic-bezier(.22,1,.36,1) both}
-@keyframes scrInR{from{opacity:0;transform:translate3d(26px,0,0) scale(.99)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
-@keyframes scrOutL{from{opacity:1;transform:translate3d(0,0,0) scale(1)}to{opacity:0;transform:translate3d(-20px,0,0) scale(.99)}}
-@keyframes scrInL{from{opacity:0;transform:translate3d(-26px,0,0) scale(.99)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
-@keyframes scrOutR{from{opacity:1;transform:translate3d(0,0,0) scale(1)}to{opacity:0;transform:translate3d(20px,0,0) scale(.99)}}
+@keyframes scrInR{from{opacity:0;transform:translate3d(18px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes scrOutL{from{opacity:1;transform:translate3d(0,0,0)}to{opacity:0;transform:translate3d(-14px,0,0)}}
+@keyframes scrInL{from{opacity:0;transform:translate3d(-18px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes scrOutR{from{opacity:1;transform:translate3d(0,0,0)}to{opacity:0;transform:translate3d(14px,0,0)}}
 @keyframes scrPushIn{from{opacity:0;transform:translate3d(32px,0,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 @keyframes scrPushOut{from{opacity:1;transform:translate3d(0,0,0) scale(1)}to{opacity:0;transform:translate3d(-16px,0,0) scale(.975)}}
 @keyframes scrPopIn{from{opacity:0;transform:translate3d(-16px,0,0) scale(.975)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
@@ -793,11 +793,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display'
 /* ---------- 2. Willkommen-Seite ---------- */
 #s-home:not(#z){background:#070716;color:#fff;overflow-x:hidden;padding:5vh 20px 90px}
 #s-home .aur{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-#s-home .aur b{position:absolute;border-radius:50%;filter:blur(80px);opacity:.62;will-change:transform}
-#s-home .aur b:nth-child(1){width:56vmax;height:56vmax;left:-20vmax;top:-24vmax;background:#2f6bff;animation:ad1 22s ease-in-out infinite alternate}
-#s-home .aur b:nth-child(2){width:50vmax;height:50vmax;right:-18vmax;top:4vmax;background:#8b3dff;animation:ad2 27s ease-in-out infinite alternate}
-#s-home .aur b:nth-child(3){width:48vmax;height:48vmax;left:14vmax;bottom:-30vmax;background:#ff4fa3;opacity:.42;animation:ad3 25s ease-in-out infinite alternate}
-#s-home .aur b:nth-child(4){width:26vmax;height:26vmax;right:8vmax;bottom:-8vmax;background:#ff8a1f;opacity:.26;animation:ad1 31s ease-in-out infinite alternate-reverse}
+#s-home .aur b{position:absolute;border-radius:50%;opacity:.75;will-change:transform}
+#s-home .aur b:nth-child(1){width:64vmax;height:64vmax;left:-22vmax;top:-26vmax;background:radial-gradient(circle,rgba(47,107,255,.62) 0%,rgba(47,107,255,0) 70%);animation:ad1 22s ease-in-out infinite alternate}
+#s-home .aur b:nth-child(2){width:58vmax;height:58vmax;right:-20vmax;top:2vmax;background:radial-gradient(circle,rgba(139,61,255,.58) 0%,rgba(139,61,255,0) 70%);animation:ad2 27s ease-in-out infinite alternate}
+#s-home .aur b:nth-child(3){width:56vmax;height:56vmax;left:10vmax;bottom:-32vmax;background:radial-gradient(circle,rgba(255,79,163,.42) 0%,rgba(255,79,163,0) 70%);animation:ad3 25s ease-in-out infinite alternate}
+#s-home .aur b:nth-child(4){width:34vmax;height:34vmax;right:6vmax;bottom:-10vmax;background:radial-gradient(circle,rgba(255,138,31,.28) 0%,rgba(255,138,31,0) 70%);animation:ad1 31s ease-in-out infinite alternate-reverse}
 @keyframes ad1{to{transform:translate3d(9vmax,7vmax,0) scale(1.15)}}
 @keyframes ad2{to{transform:translate3d(-10vmax,8vmax,0) scale(.9)}}
 @keyframes ad3{to{transform:translate3d(8vmax,-9vmax,0) scale(1.2)}}
@@ -1575,7 +1575,7 @@ html body .hb1:not(#z) .arw,html body .b1t:not(#z):not(#y)::after{transform:none
 .subhead{display:flex;align-items:center;gap:12px;margin-bottom:20px}
 .subhead h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
 .subback{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
-.wipbox{margin:6vh auto 0;padding:34px 22px;border-radius:32px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px);text-align:center}
+.wipbox{margin:6vh auto 0;padding:34px 22px;border-radius:32px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);text-align:center}
 .wipbox h2{margin:18px 0 8px;font-size:26px;font-weight:800}
 .wipbox p{margin:0;color:rgba(255,255,255,.72);font-size:15px}
 .wipsvg{width:170px;height:170px;margin:0 auto;display:block}
@@ -1586,7 +1586,7 @@ html body .hb1:not(#z) .arw,html body .b1t:not(#z):not(#y)::after{transform:none
 .wip-spin{animation:wipSpin 14s linear infinite;transform-origin:132px 46px}
 .wip-pulse{animation:wipPulse 2.4s ease-in-out infinite;transform-origin:center}
 .morelist{display:flex;flex-direction:column;gap:12px;margin-top:8px}
-#s-more .morebtn{background:rgba(255,255,255,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);color:#fff;box-shadow:0 8px 24px -10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .25s var(--spring),background .25s}
+#s-more .morebtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;box-shadow:0 8px 24px -10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .25s var(--spring),background .25s}
 #s-more .morebtn:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
 .mico{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;flex:none;box-shadow:0 6px 14px -4px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
 .mico.bl{background:linear-gradient(135deg,#38bdf8,#2563eb)}
@@ -1735,7 +1735,7 @@ video.tgmedia{background:#000;max-height:240px;width:100%}
 .notifitem{padding:12px 14px;border-radius:16px;background:#f4f6fc;border:1px solid var(--line);font-size:14px;line-height:1.5;word-break:break-word}
 .notifitem h4{margin:0 0 4px;font-size:15px}
 .notifmeta{font-size:11.5px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;gap:8px}
-.hmstats{margin:0 14px 18px;padding:16px 8px 14px;border-radius:30px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:grid;grid-template-columns:repeat(5,1fr)}
+.hmstats{margin:0 14px 18px;padding:16px 8px 14px;border-radius:30px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:repeat(5,1fr)}
 .hmbar{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
 .hmbar b{font-size:14px}
 .hmbar span{position:relative;width:min(54px,72%);height:140px;border-radius:12px;background:rgba(6,6,24,.55);overflow:hidden}
@@ -1845,7 +1845,7 @@ body[data-screen=home] #menu{top:auto;bottom:100px;right:max(14px,calc(50% - 246
 }
 
 /* Smooth micro-polish */
-.screen.active:not(.anim-in-r):not(.anim-in-l) .krcard,.screen.active:not(.anim-in-r):not(.anim-in-l) .morebtn,.screen.active:not(.anim-in-r):not(.anim-in-l) .wipbox{animation:cardRise .28s cubic-bezier(.22,1,.36,1) both}
+/* cardRise disabled on tab switch to prevent post-transition jump */
 .screen.active .krcard:nth-child(2),.screen.active .morebtn:nth-child(2){animation-delay:.03s}
 .screen.active .krcard:nth-child(3),.screen.active .morebtn:nth-child(3){animation-delay:.06s}
 .screen.active .morebtn:nth-child(4){animation-delay:.09s}
@@ -1903,7 +1903,7 @@ body[data-theme="light"] .mr-sw:not(.on){background:rgba(99,102,241,.18);border-
 .mr-thpill.light span.s{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;box-shadow:0 2px 8px rgba(245,158,11,.5)}
 
 .ic.duo{width:1.18em;height:1.18em;vertical-align:-.18em}
-.hm-deco3d{width:128px;height:128px;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.hm-deco3d{width:128px;height:128px;object-fit:contain}
 .hmbig .deco{opacity:.92!important;right:6px!important;top:14px!important;transform:rotate(-8deg)!important}
 .pw-wrap{position:relative;display:block;width:100%}
 .pw-wrap input{padding-right:46px!important}
@@ -1948,7 +1948,7 @@ input[type="password"]::-ms-reveal,input[type="password"]::-ms-clear{display:non
 .kr-top h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;color:#fff}
 .kr-sheet{
   flex:1;background:rgba(255,255,255,.07);border-top:1px solid rgba(255,255,255,.15);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:rgba(255,255,255,.08);
   border-radius:36px 36px 0 0;padding:22px 16px 28px;box-shadow:0 -10px 36px rgba(0,0,0,.3);
 }
 .kr-sec-t{margin:0 0 14px;font-size:20px;font-weight:800;letter-spacing:-.015em;color:#f8fafc;padding-left:2px}
@@ -1966,7 +1966,7 @@ input[type="password"]::-ms-reveal,input[type="password"]::-ms-clear{display:non
 .kr-tile-txt b{display:block;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
 .kr-tile-txt small{display:block;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.88);margin-top:4px;line-height:1.3}
 .kr-tile-art{position:relative;z-index:2;align-self:flex-end;width:88px;height:84px;margin-top:2px;display:flex;align-items:flex-end;justify-content:flex-end;pointer-events:none}
-.kr-tile-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.kr-tile-art img{width:100%;height:100%;object-fit:contain}
 .kr-tile.c-blue1{background:radial-gradient(95% 95% at 85% 90%,#72d6ff 0,transparent 65%),linear-gradient(135deg,#07a6ff,#2563eb)}
 .kr-tile.c-purple{background:radial-gradient(95% 95% at 85% 90%,#c084fc 0,transparent 65%),linear-gradient(135deg,#7c3aed,#4f46e5)}
 .kr-tile.c-blue2{background:radial-gradient(95% 95% at 85% 90%,#63c8ff 0,transparent 65%),linear-gradient(135deg,#2563eb,#1e3a8a)}
@@ -1981,7 +1981,7 @@ input[type="password"]::-ms-reveal,input[type="password"]::-ms-clear{display:non
 .kr-sq:active{transform:scale(.96)}
 .kr-sq::after{content:"";position:absolute;right:-24px;bottom:-24px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16) 0%,transparent 70%);pointer-events:none}
 .kr-sq-art{width:82px;height:80px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
-.kr-sq-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.kr-sq-art img{width:100%;height:100%;object-fit:contain}
 .kr-sq b{position:relative;z-index:2;font-size:15.5px;font-weight:800;letter-spacing:-.01em}
 .kr-sq.c-ind{background:linear-gradient(135deg,#6366f1 0%,#4338ca 100%)}
 .kr-sq.c-gold{background:linear-gradient(135deg,#06b6d4 0%,#0284c7 100%)}
@@ -1994,7 +1994,7 @@ input[type="password"]::-ms-reveal,input[type="password"]::-ms-clear{display:non
 }
 .kr-sm:active{transform:scale(.95)}
 .kr-sm-art{width:62px;height:62px;display:flex;align-items:center;justify-content:center}
-.kr-sm-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.kr-sm-art img{width:100%;height:100%;object-fit:contain}
 .kr-sm b{font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 .kr-sm.c-green{background:linear-gradient(135deg,#10b981 0%,#059669 100%)}
 .kr-sm.c-slate{background:linear-gradient(135deg,#3b82f6 0%,#4f46e5 100%)}
@@ -2231,8 +2231,8 @@ body[data-theme="light"] #hmNav button.on{color:#fff}
 /* ---------- 0.6. LIQUID GLASS MAGNIFYING CAPSULE (#hmNav) ---------- */
 #hmNav{
   height:66px!important;padding:6px 8px!important;border-radius:999px!important;
-  background:rgba(22,33,48,.76)!important;
-  backdrop-filter:blur(24px) saturate(175%)!important;-webkit-backdrop-filter:blur(24px) saturate(175%)!important;
+  background:rgba(18,26,42,.94)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
   border:1px solid rgba(255,255,255,.24)!important;
   box-shadow:0 18px 42px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.28)!important;
   touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:visible!important;
@@ -3684,14 +3684,14 @@ function go(n){
    clearTimeout(outEl._at);
    outEl.classList.remove('active',..._SCR_ANIM);
    outEl.classList.add('leaving',outCls);
-   outEl._at=setTimeout(()=>outEl.classList.remove('leaving',outCls),230);
+   outEl._at=setTimeout(()=>outEl.classList.remove('leaving',outCls),170);
   }
   if(inEl){
    clearTimeout(inEl._at);
    inEl.classList.remove(..._SCR_ANIM);
    inEl.scrollTop=0;
    inEl.classList.add('active',inCls);
-   inEl._at=setTimeout(()=>inEl.classList.remove(inCls),260);
+   inEl._at=setTimeout(()=>inEl.classList.remove(inCls),190);
   }
  };
  if(didRender)requestAnimationFrame(startAnim);
@@ -3715,7 +3715,7 @@ async function getWarmMicStream(){
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no-mic');
  const st=await navigator.mediaDevices.getUserMedia({audio:true});
  _warmMicStream=st;
- try{localStorage.setItem('telc_mic_ok','1')}catch(_){}
+ try{localStorage.setItem('telc_mic_ok','1');if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.CloudStorage)Telegram.WebApp.CloudStorage.setItem('telc_mic_ok','1')}catch(_){}
  return st;
 }
 $('#miOn').innerHTML=I.mic;$('#miOff').innerHTML=I.micOff;
@@ -6990,43 +6990,43 @@ function renderKerakliScreen(){
    <div class="kr-grid2">
     <button type="button" class="kr-tile c-blue1 press" data-kr="handy">
      <div class="kr-tile-txt"><b>Handy</b><small>DeutschX virtual smartfon</small></div>
-     <div class="kr-tile-art"><img src="${KR_ICONS.handy}" alt="Handy"></div>
+     <div class="kr-tile-art"><img decoding="async" src="${KR_ICONS.handy}" alt="Handy"></div>
     </button>
     <button type="button" class="kr-tile c-purple press" data-kr="chat">
      <div class="kr-tile-txt"><b>Suhbatxona</b><small>Umumiy chat</small></div>
-     <div class="kr-tile-art"><img src="${KR_ICONS.robot}" alt=""></div>
+     <div class="kr-tile-art"><img decoding="async" src="${KR_ICONS.robot}" alt=""></div>
     </button>
     <button type="button" class="kr-tile c-blue2 press" data-kr="prufung">
      <div class="kr-tile-txt"><b>Imtihonlar</b><small>telc B1 test va mashq</small></div>
-     <div class="kr-tile-art"><img src="${KR_ICONS.swords}" alt=""></div>
+     <div class="kr-tile-art"><img decoding="async" src="${KR_ICONS.swords}" alt=""></div>
     </button>
     <button type="button" class="kr-tile c-brown press" data-kr="ai">
      <div class="kr-tile-txt"><b>Herr Klaus</b><small>AI ustoz bilan suhbat</small></div>
-     <div class="kr-tile-art"><img src="${KR_ICONS.herr}" alt=""></div>
+     <div class="kr-tile-art"><img decoding="async" src="${KR_ICONS.herr}" alt=""></div>
     </button>
    </div>
    <h3 class="kr-sec-t mt">Mashq va bo‘limlar</h3>
    <div class="kr-sq2">
     <button type="button" class="kr-sq c-ind press" data-kr="speak">
-     <div class="kr-sq-art"><img src="${KR_ICONS.headphone}" alt=""></div>
+     <div class="kr-sq-art"><img decoding="async" src="${KR_ICONS.headphone}" alt=""></div>
      <b>Speaking</b>
     </button>
     <button type="button" class="kr-sq c-gold press" data-kr="foto">
-     <div class="kr-sq-art"><img src="${KR_ICONS.media}" alt=""></div>
+     <div class="kr-sq-art"><img decoding="async" src="${KR_ICONS.media}" alt=""></div>
      <b>Foto-Wörter</b>
     </button>
    </div>
    <div class="kr-grid3">
     <button type="button" class="kr-sm c-green press" data-kr="list">
-     <div class="kr-sm-art"><img src="${KR_ICONS.clap}" alt=""></div>
+     <div class="kr-sm-art"><img decoding="async" src="${KR_ICONS.clap}" alt=""></div>
      <b>Sätze</b>
     </button>
     <button type="button" class="kr-sm c-slate press" data-kr="notif">
-     <div class="kr-sm-art"><img src="${KR_ICONS.bell}" alt=""></div>
+     <div class="kr-sm-art"><img decoding="async" src="${KR_ICONS.bell}" alt=""></div>
      <b>Xabarlar</b>
     </button>
     <button type="button" class="kr-sm c-amber press" data-kr="level">
-     <div class="kr-sm-art"><img src="${KR_ICONS.books}" alt=""></div>
+     <div class="kr-sm-art"><img decoding="async" src="${KR_ICONS.books}" alt=""></div>
      <b>Lesen</b>
     </button>
    </div>
@@ -7186,19 +7186,20 @@ async function aiFetchTts(text,mood,ttsUrl,tierKey){
  if(AI_TTS_PENDING.has(ck))return AI_TTS_PENDING.get(ck);
  const m=AI_MOODS[mood]||AI_MOODS.odatiy;
  const toneHint=mood==='jahldor'
-  ?'Sprich diesen deutschen Text als strenger, wütender, ungeduldiger männlicher Professor mit tiefer, rauer, scharfer Männerstimme und energischer Betonung:\n'
+  ?'Read this mixed Uzbek and German text using ONE consistent male voice (angry, impatient teacher Herr Klaus). Speak all Uzbek sentences with a 100% natural, native Uzbek accent (do NOT use a German or English accent on Uzbek words; pronounce o\', g\', sh, ch, q, x naturally in Uzbek). Speak only the German phrases with natural German pronunciation:\n\n'
   :mood==='mehribon'
-  ?'Sprich diesen deutschen Text als sehr herzlicher, geduldiger, freundlicher männlicher Lehrer mit warmer, ruhiger, tiefer Männerstimme:\n'
-  :'Sprich diesen deutschen Text als ruhiger, sachlicher männlicher Deutschlehrer mit klarer, normaler, tiefer Männerstimme:\n';
+  ?'Read this mixed Uzbek and German text using ONE consistent male voice (warm, patient, kind teacher Herr Klaus). Speak all Uzbek sentences with a 100% natural, native Uzbek accent (do NOT use a German or English accent on Uzbek words). Speak only the German phrases with natural German pronunciation:\n\n'
+  :'Read this mixed Uzbek and German text using ONE consistent male voice (calm, clear teacher Herr Klaus). Speak all Uzbek sentences with a 100% natural, native Uzbek accent (do NOT use a German or English accent on Uzbek words). Speak only the German phrases with natural German pronunciation:\n\n';
  const makeBody=vName=>({
   contents:[{parts:[{text:toneHint+text}]}],
   generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vName}}}}
  });
  const p=(async()=>{
-  if(srv){
+  const isBilingual=/\b(men|sen|siz|va|bilan|uchun|nima|qayer|edi|kerak|degan|deb|eshak|ahmoq|tupoy|kallang|o['‘]zi|salom|xayriyat)\b/i.test(text)||/[oʻgʻ]/i.test(text);
+  if(srv&&!(isBilingual&&key)){
    try{
-    const uPath=ttsUrl?(ttsUrl.startsWith('http')?ttsUrl:(srv+ttsUrl)):(srv+'/tts?mood='+encodeURIComponent(mood)+'&session_id='+encodeURIComponent(AI_ST.sessionId)+'&text='+encodeURIComponent(text));
-    const r=await fetch(uPath);
+    const uPath=ttsUrl?(ttsUrl.startsWith('http')?ttsUrl:(srv+ttsUrl)):(srv+'/tts?mood='+encodeURIComponent(mood)+'&session_id='+encodeURIComponent(AI_ST.sessionId)+'&bilingual='+(isBilingual?'true':'false')+'&text='+encodeURIComponent(text));
+    const r=await fetch(uPath,key?{headers:{'X-Gemini-Api-Key':key}}:undefined);
     if(r.ok){const b=await r.blob();if(b&&b.size>100){const u=URL.createObjectURL(b);AI_TTS_SRV_URLS.add(u);aiSetCache(ck,u);return u}}
    }catch(_){}
   }
@@ -7268,6 +7269,15 @@ async function aiPlayViaWebAudio(wavUrl,mood,no,onEnd){
  src.start(0);
  return true;
 }
+function aiBuildSpeakText(m){
+ if(!m)return '';
+ const de=(m.de||'').trim(),uz=(m.uz||'').trim();
+ if(!uz)return de;
+ if(!de)return uz;
+ const norm=s=>s.toLowerCase().replace(/[.!?«»"']/g,'').trim();
+ if(norm(uz).includes(norm(de)))return uz;
+ return de+' '+uz;
+}
 async function aiSpeak(text,msgIdx,timeoutMs=15000,ttsUrl=null,tierKey=null){
  if(!text)return;sayStop();
  const no=sayNo,mood=AI_ST.mood,m=AI_MOODS[mood]||AI_MOODS.odatiy;
@@ -7323,7 +7333,7 @@ function aiPaintMsgs(){
   if(m.role==='me')return `<div class="ai-msg me">${esc(m.text)}</div>`;
   return `<div class="ai-msg bot"><div class="ai-de">${esc(m.de||'')}</div>${m.uz?`<div class="ai-uz">${esc(m.uz)}</div>`:''}<div class="ai-msg-act"><button type="button" class="ai-saybtn press" data-aisay="${i}">${AI_SVG.vol} Tinglash</button></div></div>`;
  }).join('');
- box.querySelectorAll('[data-aisay]').forEach(b=>b.onclick=()=>{aiUnlockAudio();const idx=+b.dataset.aisay,msg=AI_ST.msgs[idx];if(msg&&msg.de)aiSpeak(msg.de,idx,15000,msg.ttsUrl||null,msg.tierKey||null)});
+ box.querySelectorAll('[data-aisay]').forEach(b=>b.onclick=()=>{aiUnlockAudio();const idx=+b.dataset.aisay,msg=AI_ST.msgs[idx];const sp=aiBuildSpeakText(msg);if(sp)aiSpeak(sp,idx,15000,msg.ttsUrl||null,msg.tierKey||null)});
  box.scrollTop=box.scrollHeight;
 }
 async function aiSend(raw,opts){
@@ -7414,7 +7424,7 @@ FORMAT: Faqat JSON qaytar: {"de":"...","uz":"..."}.`;
   waitEl.remove();
   const idx=AI_ST.msgs.push({role:'bot',de,uz,ttsUrl,tierKey})-1;
   aiPaintMsgs();
-  if(AI_ST.autoSpeak)aiSpeak(de,idx,15000,ttsUrl,tierKey);
+  if(AI_ST.autoSpeak){const sp=aiBuildSpeakText({de,uz});if(sp)aiSpeak(sp,idx,15000,ttsUrl,tierKey);}
  }catch(err){
   waitEl.remove();AI_ST.msgs.push({role:'bot',de:'Entschuldigung, es gibt ein Verbindungsproblem.',uz:'Xatolik: '+(err?.message||'API kalit yoki internetni tekshiring.')});aiPaintMsgs();
  }finally{AI_ST.busy=false}
@@ -7425,7 +7435,7 @@ function aiStartMic(){
  if(!SR){modal('<h3>Mikrofon</h3><p>Brauzeringizda ovozli kiritish qo‘llab-quvvatlanmaydi. Qalam tugmasi orqali yozishingiz mumkin.</p>',{cls:'sm'});return}
  if(AI_ST.recOn)return;
  const btn=$('#aiMic'),orb=$('#aiOrb'),lbl=$('#aiVlbl');
- sayStop();const rec=AI_ST.rec=new SR();rec.lang='de-DE';rec.interimResults=true;rec.maxAlternatives=1;
+ sayStop();const rec=AI_ST.rec=AI_ST.recObj||(AI_ST.recObj=new SR());rec.lang='de-DE';rec.interimResults=true;rec.maxAlternatives=1;
  AI_ST.recOn=true;if(btn)btn.classList.add('rec');if(orb)orb.classList.add('rec');if(lbl)lbl.textContent='Eshitilmoqda…';
  let sent=false,lastTxt='';
  const defLbl=()=>AI_ST.inputMode==='hold'?'Gapirish uchun bosib turing':'Gapirish uchun bosing';
@@ -7544,7 +7554,7 @@ function renderAiScreen(){
    $('#aiModeHint').textContent=AI_ST.inputMode==='free'?'U doim tinglab turadi.':'Gapirish uchun tugmani bosib turing.';
   });
   $('#aiSpicyBtn').onclick=()=>{AI_ST.spicy=!AI_ST.spicy;$('#aiSpicyBtn').classList.toggle('on',AI_ST.spicy)};
-  $('#aiStartBtn').onclick=()=>{aiUnlockAudio();aiResetBackendSession();AI_ST.stage='chat';AI_ST.writeOpen=false;aiInitMsgs(true);renderAiScreen();if(AI_ST.autoSpeak)aiSpeak((AI_MOODS[AI_ST.mood]||AI_MOODS.odatiy).greetDe,0,15000)};
+  $('#aiStartBtn').onclick=()=>{aiUnlockAudio();aiResetBackendSession();AI_ST.stage='chat';AI_ST.writeOpen=false;aiInitMsgs(true);renderAiScreen();if(AI_ST.autoSpeak){const gm=AI_MOODS[AI_ST.mood]||AI_MOODS.odatiy;aiSpeak(aiBuildSpeakText({de:gm.greetDe,uz:gm.greetUz}),0,15000)}};
   return true;
  }
  const m=AI_MOODS[AI_ST.mood]||AI_MOODS.odatiy;
@@ -7817,12 +7827,12 @@ function paintHome(force){
  ${carHTML}
  <div class="hmsheet"><i class="hmgrip"></i>
   <div class="hmgrid">${tile('level',I.book,'Lesen')}${tile('handy',HI.handy,'Handy')}${tile('foto',HI.cam,'Foto-Wörter')}</div>
-  <button class="hmbig" data-hm="prufung"><span class="deco"><img src="${KR_ICONS.trophy}" alt="" class="hm-deco3d"></span><span class="go">${I.right}</span><b class="t">Imtihon</b>
+  <button class="hmbig" data-hm="prufung"><span class="deco"><img decoding="async" src="${KR_ICONS.trophy}" alt="" class="hm-deco3d"></span><span class="go">${I.right}</span><b class="t">Imtihon</b>
    <span class="row"><span>Testlar:<em>${all.length}</em></span><span>O‘tildi:<em>${passed}</em></span><span>O‘tilmadi:<em>${tried.length-passed}</em></span></span></button>
   <button class="hmcard hmcard-dict" data-hm="words"><span class="go">${I.right}</span><b class="t">Mening lug‘atim</b>
    <span class="pillstat">${learnedWords} so‘z yodlandi · Jami ${words.length}</span></button>
   <div class="hmposts" data-hm="posts" role="button" tabindex="0" aria-label="Posts">
-   <span class="deco"><img src="${KR_ICONS.posts3d}" alt="" class="hm-deco3d"></span>
+   <span class="deco"><img decoding="async" src="${KR_ICONS.posts3d}" alt="" class="hm-deco3d"></span>
    <span class="go">${I.right}</span>
    <b class="t">Posts</b>
    <div class="hmposts-pill" id="hmPostsCard">
