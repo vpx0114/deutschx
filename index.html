@@ -7667,7 +7667,7 @@ function editProfileModal(){
     try{await fbUser.updateProfile({displayName:nm})}catch(e){}
     try{await FB.db.ref('users/'+ME.uid).update({name:nm.slice(0,60),photo:photo||null})}catch(e){}
    }
-   paintHome();closeModal(w);
+   paintHome();if(typeof renderMoreScreen==='function')renderMoreScreen();closeModal(w);
   }finally{
    saveBtn.disabled=false;
   }
@@ -7725,7 +7725,7 @@ function renderMoreScreen(){
  root.querySelector('#mCont').onclick=()=>contactModal();
  root.querySelector('#mAdm').onclick=()=>adminLogin();
  root.querySelector('#mProf').onclick=()=>profileModal();
- root._syncAll=()=>{syncS();syncM();syncNf();syncTh();const g=root.querySelector('#mGemSt');if(g)g.textContent=ftKey()?'Ulangan':'Kiritish'};
+ root._syncAll=()=>{syncS();syncM();syncNf();syncTh();const g=root.querySelector('#mGemSt');if(g)g.textContent=ftKey()?'Ulangan':'Kiritish';const nm=(ME&&ME.name)||'Mehmon',em=(ME&&ME.email)||'DeutschX talabasi',ph=ME&&ME.photo,av=root.querySelector('.mr-av'),ui=root.querySelector('.mr-uinfo');if(av)av.innerHTML=ph?`<img src="${esc(ph)}" alt="">`:esc(nm.trim().charAt(0).toUpperCase());if(ui)ui.innerHTML=`<b>${esc(nm)}</b><small>${esc(em)}</small>`};
  return true;
 }
 
@@ -8023,7 +8023,7 @@ function profileModal(){
    try{localStorage.setItem('telc_prof_'+ME.uid,JSON.stringify({name:ME.name,photo:ph}))}catch(err){}
    if(fbUser){try{await FB.db.ref('users/'+ME.uid).update({photo:ph})}catch(err){}}
    w.querySelector('#pfAv').innerHTML=`<img src="${esc(ph)}" alt="">`;
-   paintHome();snd.ok();
+   paintHome();if(typeof renderMoreScreen==='function')renderMoreScreen();snd.ok();
    if(msgEl){msgEl.textContent='Profil rasmi yangilandi!';msgEl.className='amsg s'}
   }catch(err){if(msgEl){msgEl.textContent='Rasmni yuklab bo‘lmadi.';msgEl.className='amsg e'}}
  };
@@ -8344,7 +8344,7 @@ async function enter(u){
  openApp({uid:u.uid,name,email:u.email,photo:(saved&&saved.photo)||u.photoURL||''});
  if(failed)modal(`<h3>Ma’lumot saqlanmadi</h3><p>Kirdingiz, lekin bazaga yozib bo‘lmadi. Internetni va Firebase «Rules» sozlamasini tekshiring.</p>`,{cls:'sm'});
 }
-function openApp(me){try{const lp=JSON.parse(localStorage.getItem('telc_prof_'+me.uid)||'null');if(lp){if(!me.photo&&lp.photo)me.photo=lp.photo;if(lp.name)me.name=lp.name}}catch(e){}ME=me;IS_ADMIN=false;if(FB&&FB.db&&FB.auth&&FB.auth.currentUser&&me.uid!=='demo'){FB.db.ref('admins/'+me.uid).once('value').then(sp=>{if(sp.val()===true)IS_ADMIN=true}).catch(()=>{})}swapProgress(me.uid);paintHome();startNotifWatcher();startChatWatcher();startAdsWatcher();startCloudSyncWatcher();auth$.hidden=true;$('#app').inert=false;box.innerHTML=''}
+function openApp(me){try{const lp=JSON.parse(localStorage.getItem('telc_prof_'+me.uid)||'null');if(lp){if(!me.photo&&lp.photo)me.photo=lp.photo;if(lp.name)me.name=lp.name}}catch(e){}ME=me;IS_ADMIN=false;if(FB&&FB.db&&FB.auth&&FB.auth.currentUser&&me.uid!=='demo'){FB.db.ref('admins/'+me.uid).once('value').then(sp=>{if(sp.val()===true)IS_ADMIN=true}).catch(()=>{})}swapProgress(me.uid);paintHome();if(typeof renderMoreScreen==='function')renderMoreScreen();startNotifWatcher();startChatWatcher();startAdsWatcher();startCloudSyncWatcher();auth$.hidden=true;$('#app').inert=false;box.innerHTML=''}
 function logout(){closeMenu();stopWatchers();if(typeof ft==='function'&&ft('.ftkey')){ft('.ftkey').value='';ftModels=null;ftKeyPaint()}if(FB)FB.auth.signOut();else{ME=null;auStart()}}
 function auStart(){
  if(!FIREBASE_CONFIG.apiKey||!FIREBASE_CONFIG.appId){
@@ -8373,7 +8373,7 @@ function auStart(){
  FB.auth.onAuthStateChanged(u=>{
   resolved=true;clearTimeout(authWait);
   if(!u){
-   const was=ME;ME=null;if(was){closeAllModals();if(typeof spStop==='function')spStop();endSession();go('home')}
+   const was=ME;ME=null;if(was){closeAllModals();if(typeof spStop==='function')spStop();endSession();if(typeof renderMoreScreen==='function')renderMoreScreen();go('home')}
    if(tgGoogleFlow&&!isTgMiniApp())tgGooglePromptScreen();
    else auForm();
    return;
