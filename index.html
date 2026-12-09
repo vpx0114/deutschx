@@ -2232,65 +2232,99 @@ body[data-theme="light"] #hmNav button.on{color:#fff}
 /* ---------- 0.6. LIQUID GLASS MAGNIFYING CAPSULE (#hmNav) ---------- */
 #hmNav{
   height:66px!important;padding:6px 8px!important;border-radius:999px!important;
-  background:rgba(22,33,48,.74)!important;
-  backdrop-filter:blur(22px) saturate(165%)!important;-webkit-backdrop-filter:blur(22px) saturate(165%)!important;
-  border:1px solid rgba(255,255,255,.2)!important;
-  box-shadow:0 18px 42px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.24)!important;
+  background:rgba(22,33,48,.76)!important;
+  backdrop-filter:blur(24px) saturate(175%)!important;-webkit-backdrop-filter:blur(24px) saturate(175%)!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.28)!important;
   touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:visible!important;
 }
 #hmNav .hmind{
   top:6px!important;bottom:6px!important;left:8px!important;width:calc((100% - 16px) / 4)!important;
   transition:transform .46s cubic-bezier(.22,1,.36,1)!important;
-  z-index:2!important;
+  z-index:4!important;pointer-events:none;
 }
 #hmNav.dragging .hmind{transition:none!important}
-#hmNav .hmind::before{
-  width:96%!important;height:100%!important;border-radius:999px!important;
-  background:rgba(10,24,40,.46)!important;
-  border:1px solid rgba(255,255,255,.12)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.2)!important;
-  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+#hmNav .hmind::before{display:none!important;content:none!important}
+#hmNav .hmind-lens{
+  position:relative;display:block;width:104%;height:100%;margin-left:-2%;
+  border-radius:999px;overflow:hidden;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 4px 14px rgba(0,0,0,.22);
   transform:scale(1);
-  transition:transform .32s cubic-bezier(.22,1,.36,1),background .25s,border-color .25s,box-shadow .25s!important;
+  transition:transform .32s cubic-bezier(.22,1,.36,1),background .24s,border-color .24s,box-shadow .24s;
 }
-#hmNav .hmind.flow::before,#hmNav.dragging .hmind::before{
-  animation:none!important;
-  transform:scale(1.16,1.25)!important;
+#hmNav .hmind-lens::after{
+  content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;opacity:0;
   background:
-    radial-gradient(120% 90% at 28% 20%,rgba(255,255,255,.42) 0%,rgba(255,255,255,.06) 46%,transparent 72%),
-    radial-gradient(100% 100% at 72% 85%,rgba(94,252,232,.22) 0%,transparent 62%),
-    rgba(255,255,255,.04)!important;
-  backdrop-filter:brightness(1.22) contrast(1.08) saturate(1.38)!important;
-  -webkit-backdrop-filter:brightness(1.22) contrast(1.08) saturate(1.38)!important;
-  border:1.5px solid rgba(255,255,255,.78)!important;
-  box-shadow:
-    inset 2.5px 0 5px rgba(94,252,232,.8),
-    inset -2.5px 0 5px rgba(244,114,182,.6),
-    inset 0 2px 4px rgba(255,255,255,.88),
-    inset 0 -2px 5px rgba(56,189,248,.68),
-    0 12px 28px rgba(0,0,0,.44)!important;
+    radial-gradient(120% 85% at 28% 16%,rgba(255,255,255,.46) 0%,rgba(255,255,255,.06) 46%,transparent 72%),
+    radial-gradient(95% 95% at 74% 88%,rgba(94,252,232,.24) 0%,transparent 62%);
+  transition:opacity .22s ease;
 }
+#hmNav .hmind-track{
+  position:absolute;inset:0;width:400%;height:100%;
+  display:grid;grid-template-columns:repeat(4,1fr);align-items:center;
+  transform:translate3d(calc(var(--idx,0) * -25%),0,0);
+  transition:transform .46s cubic-bezier(.22,1,.36,1),opacity .18s ease;
+  opacity:0;pointer-events:none;
+}
+#hmNav.dragging .hmind-track{transition:opacity .12s ease!important}
+#hmNav .hmind-item{
+  height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:11px;font-weight:700;color:#67f3ff;
+  filter:drop-shadow(0 0 8px rgba(94,252,232,.48));
+  transform:scale(1.08);
+}
+#hmNav .hmind-item .ic{width:22px;height:22px;color:#67f3ff}
+#hmNav .hmind.flow .hmind-lens,#hmNav.dragging .hmind-lens{
+  transform:scale(1.16,1.28);
+  background:rgba(16,32,50,.68);
+  backdrop-filter:blur(3px) brightness(1.2) contrast(1.1) saturate(1.42);
+  -webkit-backdrop-filter:blur(3px) brightness(1.2) contrast(1.1) saturate(1.42);
+  border:1.5px solid rgba(255,255,255,.82);
+  box-shadow:
+    inset 2.5px 0 5px rgba(94,252,232,.75),
+    inset -2.5px 0 5px rgba(244,114,182,.55),
+    inset 0 2px 4px rgba(255,255,255,.92),
+    inset 0 -2px 5px rgba(56,189,248,.68),
+    0 14px 30px rgba(0,0,0,.48),
+    0 0 0 1px rgba(0,0,0,.35);
+}
+#hmNav .hmind.flow .hmind-lens::after,#hmNav.dragging .hmind-lens::after{opacity:1}
+#hmNav .hmind.flow .hmind-track,#hmNav.dragging .hmind-track{opacity:1}
 #hmNav button{
   height:54px!important;gap:3px!important;font-size:11px!important;font-weight:700!important;
   color:rgba(255,255,255,.9)!important;z-index:1!important;
-  transition:color .22s ease,transform .28s cubic-bezier(.22,1,.36,1)!important;
+  transition:color .22s ease,transform .28s cubic-bezier(.22,1,.36,1),opacity .2s!important;
 }
 #hmNav button .ic{width:22px!important;height:22px!important;transition:transform .28s cubic-bezier(.22,1,.36,1),color .22s}
 #hmNav button.on{font-size:11px!important;gap:3px!important}
 #hmNav button.on,#hmNav button.on .ic{color:#5efce8!important;filter:drop-shadow(0 0 8px rgba(94,252,232,.38))}
 #hmNav button.on .ic{width:22px!important;height:22px!important;transform:scale(1.06)}
-#hmNav button.hm-zoom{transform:scale(1.18)!important;z-index:3!important}
-#hmNav button.hm-zoom,#hmNav button.hm-zoom .ic{color:#7efce8!important}
-body[data-theme="light"] #hmNav{background:rgba(255,255,255,.76)!important;border-color:rgba(99,102,241,.2)!important;box-shadow:0 16px 38px rgba(79,70,229,.2),inset 0 1px 0 rgba(255,255,255,.85)!important}
+#hmNav.dragging button.hm-zoom{opacity:.18!important}
+body[data-theme="light"] #hmNav{background:rgba(255,255,255,.8)!important;border-color:rgba(99,102,241,.22)!important;box-shadow:0 16px 38px rgba(79,70,229,.2),inset 0 1px 0 rgba(255,255,255,.88)!important}
 body[data-theme="light"] #hmNav button{color:#475569!important}
-body[data-theme="light"] #hmNav .hmind::before{background:rgba(37,99,235,.12)!important;border-color:rgba(37,99,235,.18)!important}
-body[data-theme="light"] #hmNav .hmind.flow::before,body[data-theme="light"] #hmNav.dragging .hmind::before{
-  background:radial-gradient(120% 90% at 28% 20%,rgba(255,255,255,.65) 0%,rgba(56,189,248,.1) 50%,transparent 75%)!important;
-  border-color:rgba(255,255,255,.92)!important;
-  backdrop-filter:brightness(1.12) contrast(1.06) saturate(1.25)!important;
-  -webkit-backdrop-filter:brightness(1.12) contrast(1.06) saturate(1.25)!important;
+body[data-theme="light"] #hmNav .hmind-lens{background:rgba(37,99,235,.1);border-color:rgba(37,99,235,.22)}
+body[data-theme="light"] #hmNav .hmind.flow .hmind-lens,body[data-theme="light"] #hmNav.dragging .hmind-lens{
+  background:rgba(255,255,255,.78);
+  border-color:rgba(255,255,255,.95);
+  box-shadow:
+    inset 2px 0 5px rgba(14,165,233,.45),
+    inset -2px 0 5px rgba(99,102,241,.35),
+    inset 0 2px 4px rgba(255,255,255,.96),
+    inset 0 -2px 5px rgba(56,189,248,.42),
+    0 14px 28px rgba(30,41,59,.24),
+    0 0 0 1px rgba(148,163,184,.35);
 }
+body[data-theme="light"] #hmNav .hmind-item,body[data-theme="light"] #hmNav .hmind-item .ic{color:#0284c7;filter:none}
 body[data-theme="light"] #hmNav button.on,body[data-theme="light"] #hmNav button.on .ic{color:#0284c7!important;filter:none}
+.api-guide{text-align:left;background:rgba(15,23,42,.055);border:1px solid rgba(15,23,42,.09);border-radius:14px;padding:11px 13px;margin:0 0 14px;font-size:12.5px;line-height:1.48;color:#334155}
+.api-guide b{display:block;font-size:13px;color:#0f172a;margin-bottom:6px}
+.api-guide ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.api-guide-det{text-align:left;margin:0 0 14px;background:rgba(15,23,42,.045);border:1px solid rgba(15,23,42,.08);border-radius:12px;padding:8px 12px;font-size:12.5px;color:#334155}
+.api-guide-det summary{cursor:pointer;font-weight:600;color:#0284c7;outline:none}
+.api-guide-det ol{margin:8px 0 2px;padding-left:18px;display:flex;flex-direction:column;gap:4px;line-height:1.45}
+.api-err{display:none;color:#dc2626;font-size:12.5px;font-weight:600;margin:-4px 0 10px}
 .ai-hbtn svg{width:19px;height:19px;display:block}
 .ai-saybtn svg{width:14px;height:14px;display:block}
 .ai-send svg{width:18px;height:18px;display:block}
@@ -3613,6 +3647,11 @@ function go(n){
  if(n==='kerakli')didRender=!!renderKerakliScreen();
  if(n==='ai')didRender=!!renderAiScreen();
  if(prev==='ai'&&n!=='ai'&&typeof aiStopAll==='function')aiStopAll();
+ if(n==='handy'&&typeof ftKey==='function'&&!ftKey()){
+  if(typeof snd!=='undefined'&&snd.err)snd.err();
+  ftKeyModal({forHandy:true,onSaved:()=>openHandy(false)});
+  return;
+ }
  if(n==='handy')didRender=!!renderHandy();
  if(prev==='handy'&&n!=='handy'&&typeof sayStop==='function')sayStop();
  if(n==='more')didRender=!!renderMoreScreen();
@@ -4775,10 +4814,34 @@ function ftOpenApiStudio(){
   window.open(url,'_blank','noopener');
  }
 }
-function ftKeyModal(){
- const w=modal(`<h3>Gemini API kalit</h3><p>Kalit faqat shu akkauntingiz va brauzeringizda saqlanadi, boshqa hisoblarga o‘tmaydi. Kalitingiz bo‘lmasa, «API olish» tugmasi orqali Google AI Studio’dan oling.</p><input id="gk" type="password" placeholder="AIza... (Gemini API kalitingiz)" autocomplete="off" autocapitalize="none" spellcheck="false"><div class="acts" style="flex-wrap:wrap"><button class="btn ghost press" id="gget" type="button">API olish ↗</button><button class="btn ghost press" id="gc" type="button">Bekor qilish</button><button class="btn go press" id="gs" type="button">Saqlash</button></div>`,{cls:'sm'});
- const inp=w.querySelector('#gk');inp.value=ftKey();
- const save=()=>{ftSetKey(inp.value);closeModal(w);snd.ok()};
+function ftKeyModal(opts){
+ opts=opts||{};
+ const forHandy=!!opts.forHandy;
+ const guideSteps=`<ol><li>Pastdagi <b>«API olish ↗»</b> tugmasini bosing — Google AI Studio ochiladi.</li><li>Google akkauntingiz bilan tizimga kiring.</li><li><b>«Create API key»</b> tugmasini bosing va yaratilgan kalitni (<code>AIza...</code>) nusxalang.</li><li>Nusxalangan kalitni pastdagi maydonga joylashtirib, saqlang.</li></ol>`;
+ const guideHtml=forHandy
+  ? `<div class="api-guide"><b>API olish bo‘yicha yo‘riqnoma:</b>${guideSteps}</div>`
+  : `<details class="api-guide-det"><summary>API olish bo‘yicha yo‘riqnoma</summary>${guideSteps}</details>`;
+ const title=forHandy?'Handy uchun API kalit kerak':'Gemini API kalit';
+ const desc=forHandy
+  ? 'Handy bo‘limiga kirish uchun avval Gemini API kalitingizni olishingiz va kiritishingiz kerak. Kalitsiz bu bo‘lim ochilmaydi.'
+  : 'Kalit faqat shu akkauntingiz va brauzeringizda saqlanadi, boshqa hisoblarga o‘tmaydi. Kalitingiz bo‘lmasa, «API olish» tugmasi orqali Google AI Studio’dan oling.';
+ const saveLbl=forHandy?'Saqlash va kirish':'Saqlash';
+ const w=modal(`<h3>${title}</h3><p>${desc}</p>${guideHtml}<input id="gk" type="password" placeholder="AIza... (Gemini API kalitingiz)" autocomplete="off" autocapitalize="none" spellcheck="false"><div class="api-err" id="gerr">Avval Gemini API kalitini kiriting!</div><div class="acts" style="flex-wrap:wrap"><button class="btn ghost press" id="gget" type="button">API olish ↗</button><button class="btn ghost press" id="gc" type="button">Bekor qilish</button><button class="btn go press" id="gs" type="button">${saveLbl}</button></div>`,{cls:'sm'});
+ const inp=w.querySelector('#gk'),err=w.querySelector('#gerr');
+ inp.value=ftKey();
+ const save=()=>{
+  const val=inp.value.trim();
+  if(forHandy&&!val){
+   err.style.display='block';
+   inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');
+   if(typeof snd!=='undefined'&&snd.err)snd.err();
+   inp.focus();
+   return;
+  }
+  ftSetKey(val);closeModal(w);if(typeof snd!=='undefined'&&snd.ok)snd.ok();
+  if(val&&typeof opts.onSaved==='function')setTimeout(()=>opts.onSaved(),120);
+ };
+ inp.addEventListener('input',()=>{if(err)err.style.display='none'});
  w.querySelector('#gget').onclick=ftOpenApiStudio;
  w.querySelector('#gc').onclick=()=>closeModal(w);w.querySelector('#gs').onclick=save;
  inp.addEventListener('keydown',e=>{if(e.key==='Enter')save()});setTimeout(()=>inp.focus(),300)}
@@ -7828,7 +7891,7 @@ function paintHome(force){
  }
  return true;
 }
-$('#hmNav').innerHTML=`<i class="hmind" id="hmInd" aria-hidden="true"></i><button class="on" data-hm="top" aria-label="Bosh sahifa">${NAV_ICONS.home}Asosiy</button><button data-hm="lessons">${NAV_ICONS.lessons}Darslar</button><button data-hm="kerakli">${NAV_ICONS.kerakli}Kerakli</button><button data-hm="more">${NAV_ICONS.more}Ko‘proq</button>`;
+$('#hmNav').innerHTML=`<i class="hmind" id="hmInd" aria-hidden="true"><span class="hmind-lens"><span class="hmind-track"><span class="hmind-item">${NAV_ICONS.home}Asosiy</span><span class="hmind-item">${NAV_ICONS.lessons}Darslar</span><span class="hmind-item">${NAV_ICONS.kerakli}Kerakli</span><span class="hmind-item">${NAV_ICONS.more}Ko‘proq</span></span></span></i><button class="on" data-hm="top" aria-label="Bosh sahifa">${NAV_ICONS.home}Asosiy</button><button data-hm="lessons">${NAV_ICONS.lessons}Darslar</button><button data-hm="kerakli">${NAV_ICONS.kerakli}Kerakli</button><button data-hm="more">${NAV_ICONS.more}Ko‘proq</button>`;
 function openSpeak(view,fromHome){SP.view=view;SP.sel=null;SP.fromHome=!!fromHome;renderSpeak();go('speak')}
 document.addEventListener('click',e=>{
  if(e.target.closest('#hmPostsCard'))return;
@@ -8644,6 +8707,11 @@ function dxShowPush(n){
 }
 
 function openHandy(fromHome){
+ if(typeof ftKey==='function'&&!ftKey()){
+  if(typeof snd!=='undefined'&&snd.err)snd.err();
+  ftKeyModal({forHandy:true,onSaved:()=>openHandy(fromHome)});
+  return;
+ }
  dxLoad();
  DX.fromHome=!!fromHome;
  dxSave();
