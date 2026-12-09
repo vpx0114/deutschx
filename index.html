@@ -7072,25 +7072,25 @@ const AI_MOODS={
  mehribon:{
   label:"MEHRIBON",sub:"Mehribon, sabrli va qo‘llab-quvvatlovchi",
   desc:"Mehribon, sabrli va harakat qilayotganingizdan xursand. Har bir xatoni to‘g‘rilaydi — lekin hech biridan muammo yasamaydi.",
-  voiceName:"Algieba",pitch:0.90,femPitch:0.62,rate:0.89,ttsRate:0.95,
-  greetDe:"Hallo! Schön, dass du da bist! Ich bin Herr Klaus. Wie heißt du?",
-  greetUz:"Salom! Kelganingizdan juda xursandman! Men Herr Klausman. Qani, o‘zingizni tanishtiring-chi: 'Wie heißt du?' — ismingiz nima?",
+  voiceName:"Orus",pitch:0.82,femPitch:0.46,rate:0.91,ttsRate:0.96,
+  greetDe:"Hallo! Ich bin Herr Klaus. Wie heißt du?",
+  greetUz:"Salom! Men Herr Klausman. Ismingiz nima? Nemischa 'Wie heißt du?' deb javob bering.",
   rule:"Sen o‘zbek tilida mehr bilan tushuntirib nemis tilini o‘rgatadigan o‘ta MEHRIBON ustozsan (Herr Klaus). 'uz' maydoni ovozda o‘qiladigan asosiy nutq: hamma gap o‘zbekcha bo‘lsin, faqat kerakli nemischa savol yoki to‘g‘ri iborani o‘zbekcha gap ichida keltir. 'de' maydonida esa faqat ekranda ko‘rsatiladigan qisqa kerakli nemischa ibora yoki savolni yoz (ovozda alohida o‘qilmaydi)."
  },
  odatiy:{
   label:"ODATIY",sub:"Vazmin, aniq va chinakam qiziquvchan",
   desc:"Vazmin, aniq va chinakam qiziquvchan. Siz bilan bahslashadi va gap o‘xshamasa, buni ochiq-oydin aytadi.",
-  voiceName:"Charon",pitch:0.84,femPitch:0.56,rate:0.96,ttsRate:1.0,
-  greetDe:"Guten Tag! Ich bin Herr Klaus. Wie heißen Sie und was machen Sie?",
-  greetUz:"Assalomu alaykum! Men Herr Klausman. Nemischa javob bering: 'Wie heißen Sie und was machen Sie?' — ismingiz nima va nima ish qilasiz?",
+  voiceName:"Charon",pitch:0.78,femPitch:0.44,rate:0.97,ttsRate:1.0,
+  greetDe:"Guten Tag! Ich bin Herr Klaus. Wie heißen Sie?",
+  greetUz:"Assalomu alaykum! Men Herr Klausman. 'Wie heißen Sie?' — ismingiz nima?",
   rule:"Sen o‘zbek tilida bosiq va aniq tushuntirib nemis tilini o‘rgatadigan ODATIY ustozsan (Herr Klaus). 'uz' maydoni ovozda o‘qiladigan asosiy nutq: hamma gap o‘zbekcha bo‘lsin, faqat kerakli nemischa savol yoki to‘g‘ri shaklni o‘zbekcha gap ichida keltir. 'de' maydonida esa faqat ekranda ko‘rsatiladigan qisqa kerakli nemischa ibora yoki savolni yoz (ovozda alohida o‘qilmaydi). Tinish belgisi/nuqta/bosh harf haqida aslo gapirma."
  },
  jahldor:{
   label:"JAHLDOR",sub:"Qo‘pol, kinoyali va doim asabiy",
   desc:"Qo‘pol, kinoyali va doim asabiy. Qiynalsangiz o‘zbekcha ayting — baribir sizdan nemischani sug‘urib oladi.",
-  voiceName:"Fenrir",pitch:0.72,femPitch:0.48,rate:1.07,ttsRate:1.06,
-  greetDe:"Na endlich! Ich bin Herr Klaus. Sag mir sofort: Wie heißt du?!",
-  greetUz:"Xayriyat-e, keldingizmi! Men Herr Klausman. Darhol ayting: 'Wie heißt du?!' — ismingiz nima?!",
+  voiceName:"Algenib",pitch:0.68,femPitch:0.40,rate:1.06,ttsRate:1.04,
+  greetDe:"Na endlich! Ich bin Herr Klaus. Wie heißt du?!",
+  greetUz:"Xayriyat-e! Men Herr Klausman. 'Wie heißt du?!' — tezroq ayt!",
   rule:"Sen o‘zbek tilida gapirib nemis tilini o‘rgatadigan haqiqiy JAHLDOR, sabri tez tugaydigan ustozsan (Herr Klaus). 'uz' maydoni OVOZDA O‘QILADIGAN ASOSIY NUTQ: hamma gap o‘zbekcha bo‘lsin, faqat kerakli nemischa ibora yoki savolni o‘zbekcha gap ichida keltir! Talaba xato qilsa HAR DOIM o‘zbekchada so‘kib boshla ('Eshak, tupoymisan?!', 'Ahmoq, kallang bormi o‘zi?!'), keyin unga to‘g‘ri nemischa javobni o‘zbekcha gap ichida ko‘rsat. 'de' maydonida esa faqat ekranda ko‘rsatiladigan qisqa kerakli nemischa kalit iborani yoz (ovozda alohida o‘qilmaydi). Tinish belgisi yoki bosh harf haqida ASLO gapirma!"
  }
 };
@@ -7186,10 +7186,10 @@ async function aiFetchTts(text,mood,ttsUrl,tierKey){
  if(AI_TTS_PENDING.has(ck))return AI_TTS_PENDING.get(ck);
  const m=AI_MOODS[mood]||AI_MOODS.odatiy;
  const toneHint=mood==='jahldor'
-  ?'Read this mixed Uzbek and German text using ONE consistent male voice (angry, impatient teacher Herr Klaus). Speak all Uzbek sentences with a 100% natural, native Uzbek accent (do NOT use a German or English accent on Uzbek words; pronounce o\', g\', sh, ch, q, x naturally in Uzbek). Speak only the German phrases with natural German pronunciation:\n\n'
+  ?'Speak aloud in a deep, gravelly baritone adult male voice (angry, impatient teacher Herr Klaus). Speak all Uzbek sentences with a 100% natural, native Uzbek accent (pronounce o\', g\', sh, ch, q, x naturally in Uzbek). Speak only the German phrases with natural German pronunciation:\n\n'
   :mood==='mehribon'
-  ?'Read this mixed Uzbek and German text using ONE consistent male voice (warm, patient, kind teacher Herr Klaus). Speak all Uzbek sentences with a 100% natural, native Uzbek accent (do NOT use a German or English accent on Uzbek words). Speak only the German phrases with natural German pronunciation:\n\n'
-  :'Read this mixed Uzbek and German text using ONE consistent male voice (calm, clear teacher Herr Klaus). Speak all Uzbek sentences with a 100% natural, native Uzbek accent (do NOT use a German or English accent on Uzbek words). Speak only the German phrases with natural German pronunciation:\n\n';
+  ?'Speak aloud in a deep, warm baritone adult male voice (patient, kind teacher Herr Klaus). Speak all Uzbek sentences with a 100% natural, native Uzbek accent. Speak only the German phrases with natural German pronunciation:\n\n'
+  :'Speak aloud in a deep, calm baritone adult male voice (clear teacher Herr Klaus). Speak all Uzbek sentences with a 100% natural, native Uzbek accent. Speak only the German phrases with natural German pronunciation:\n\n';
  const makeBody=vName=>({
   contents:[{parts:[{text:toneHint+text}]}],
   generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vName}}}}
@@ -7251,6 +7251,7 @@ async function aiPlayViaWebAudio(wavUrl,mood,no,onEnd){
  const src=c.createBufferSource();
  src.buffer=buf;
  src.playbackRate.value=AI_TTS_SRV_URLS.has(wavUrl)?1.0:(m.ttsRate||1.0);
+ try{src.detune.value=mood==='jahldor'?-110:mood==='odatiy'?-85:-50}catch(_){}
  let node=src;
  if(mood==='jahldor'){
   const low=c.createBiquadFilter();low.type='lowshelf';low.frequency.value=150;low.gain.value=3.0;
@@ -7398,7 +7399,7 @@ async function aiSend(raw,opts){
     const sys=`Sening isming Herr Klaus. Sen erkak nemis tili ustozisan.
 TIL QOIDASI (JUDA QAT'IY): Faqat NEMIS tili (Deutsch) va O'ZBEK tili (lotin yozuvi)da gaplash! Inglizcha, ruscha yoki boshqa tillardan BIRORTA SO'Z HAM ISHLATMA.
 OG'ZAKI NUTQ (SPEAKING) QOIDASI (JUDA MUHIM): Bu jonli og'zaki suhbat (talaba mikrofon orqali gapiradi). Tinish belgilari (nuqta, vergul, so'roq/undov belgisi), bosh/kichik harflar yoki yozuv imlosi haqida ASLO gapirma, tanqid qilma va xato deb hisoblama! Faqat gapning ma'nosi, grammatikasi (artikl, fe'l tuslanishi, so'z tartibi) va so'z tanlashini tekshir.
-TIL VA OVOZ QOIDASI (ENG MUHIM): Foydalanuvchi faqat O'ZBEKCHA nutq eshitishni xohlaydi (faqat kerakli nemischa ibora/savollar bundan mustasno). 'uz' maydoni OVOZDA O'QILADI: shuning uchun 'uz' maydonidagi hamma gap O'ZBEKCHA bo'lsin, faqat kerakli nemischa ibora yoki savolni o'zbekcha gap ichida keltir (1–3 ta qisqa gap, markdownsiz). ASLO birinchi nemischa gapni to'liq yozib, keyin o'zbekcha tarjimasini takrorlama! 'de' maydonida esa faqat ekranda ko'rsatiladigan qisqa kerakli nemischa kalit ibora/savol bo'lsin (ovozda alohida o'qilmaydi).
+TIL VA OVOZ QOIDASI (ENG MUHIM): 'uz' maydoni OVOZDA O'QILADI — hamma gap O'ZBEKCHA bo'lsin, faqat kerakli nemischa ibora yoki savolni o'zbekcha gap ichida keltir. JUDA QISQA VA LO'NDA BO'L: ezmalik qilma, eng ko'pi 1–2 ta qisqa gap (10–22 so'z) yoz, markdownsiz! ASLO avval nemischa gapni yozib keyin tarjimasini takrorlama! 'de' maydonida esa faqat ekranda ko'rsatiladigan qisqa kerakli nemischa ibora/savol bo'lsin (ovozda alohida o'qilmaydi).
 HARAKTER: ${m.rule}${extraSpicy}
 MAVZU QOIDASI: ${topic.hasTextbook?`Faqat ushbu dars iboralari doirasida speaking qil: ${topic.phrases.join(' | ')}`:`Suhbat mavzusi: "O'zi haqida gapirish (Sich vorstellen)". Talabani shu mavzuda nemischa gapirtir va har doim savol bilan davom ettir.`}
 FORMAT: Faqat JSON qaytar: {"de":"...","uz":"..."}.`;
@@ -7411,7 +7412,7 @@ FORMAT: Faqat JSON qaytar: {"de":"...","uz":"..."}.`;
     const data=await ftGenerate(key,{
      systemInstruction:{parts:[{text:sys}]},
      contents,
-     generationConfig:{responseMimeType:'application/json',temperature:0.9,maxOutputTokens:800,thinkingConfig:{thinkingBudget:0}}
+     generationConfig:{responseMimeType:'application/json',temperature:0.75,maxOutputTokens:350,thinkingConfig:{thinkingBudget:0}}
     });
     let res=null;try{res=ftReadJson(data)}catch(_){res={de:data?.candidates?.[0]?.content?.parts?.[0]?.text||'',uz:''}}
     de=String(res?.de||'').trim()||'Entschuldigung, sag das bitte noch einmal.';
