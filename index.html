@@ -4870,8 +4870,8 @@ function sayOnline(text,opts){
   const d=sayFrame.contentDocument;d.open();d.write('<meta name="referrer" content="no-referrer">');d.close()}
  const parts=String(text).match(/\S[\s\S]{0,179}(?=\s|$)|\S{1,180}/g)||[];
  const au=sayAu=sayFrame.contentDocument.createElement('audio');let i=0,failed=false;
- const shiftRate=(opts&&opts.maleShift)?(opts.mood==='jahldor'?0.81:opts.mood==='mehribon'?0.74:0.78):1.0;
- const applyShift=()=>{if(!(opts&&opts.maleShift))return;try{au.preservesPitch=false;au.mozPreservesPitch=false;au.webkitPreservesPitch=false;au.playbackRate=shiftRate}catch(_){}};
+ const shiftRate=(opts&&opts.rate)?opts.rate:1.05;
+ const applyShift=()=>{try{au.preservesPitch=true;au.mozPreservesPitch=true;au.webkitPreservesPitch=true;au.playbackRate=shiftRate}catch(_){}};
  applyShift();
  const fail=()=>{if(failed||no!==sayNo)return;failed=true;modal("<h3>Ovoz chiqmadi</h3><p>Internetni tekshiring yoki saytni Chrome brauzerida oching.</p>",{cls:"sm"})};
  const next=()=>{if(no!==sayNo||i>=parts.length)return;
@@ -7072,7 +7072,7 @@ const AI_MOODS={
  mehribon:{
   label:"MEHRIBON",sub:"Mehribon, sabrli va qo‘llab-quvvatlovchi",
   desc:"Mehribon, sabrli va harakat qilayotganingizdan xursand. Har bir xatoni to‘g‘rilaydi — lekin hech biridan muammo yasamaydi.",
-  voiceName:"Orus",pitch:0.82,femPitch:0.46,rate:0.91,ttsRate:0.96,
+  voiceName:"Orus",pitch:0.86,femPitch:0.74,rate:1.05,ttsRate:1.04,
   greetDe:"Hallo! Ich bin Herr Klaus. Wie heißt du?",
   greetUz:"Salom! Men Herr Klausman. Ismingiz nima? Nemischa 'Wie heißt du?' deb javob bering.",
   rule:"Sen o‘zbek tilida mehr bilan tushuntirib nemis tilini o‘rgatadigan o‘ta MEHRIBON ustozsan (Herr Klaus). 'uz' maydoni ovozda o‘qiladigan asosiy nutq: hamma gap o‘zbekcha bo‘lsin, faqat kerakli nemischa savol yoki to‘g‘ri iborani o‘zbekcha gap ichida keltir. 'de' maydonida esa faqat ekranda ko‘rsatiladigan qisqa kerakli nemischa ibora yoki savolni yoz (ovozda alohida o‘qilmaydi)."
@@ -7080,7 +7080,7 @@ const AI_MOODS={
  odatiy:{
   label:"ODATIY",sub:"Vazmin, aniq va chinakam qiziquvchan",
   desc:"Vazmin, aniq va chinakam qiziquvchan. Siz bilan bahslashadi va gap o‘xshamasa, buni ochiq-oydin aytadi.",
-  voiceName:"Charon",pitch:0.78,femPitch:0.44,rate:0.97,ttsRate:1.0,
+  voiceName:"Charon",pitch:0.82,femPitch:0.70,rate:1.08,ttsRate:1.06,
   greetDe:"Guten Tag! Ich bin Herr Klaus. Wie heißen Sie?",
   greetUz:"Assalomu alaykum! Men Herr Klausman. 'Wie heißen Sie?' — ismingiz nima?",
   rule:"Sen o‘zbek tilida bosiq va aniq tushuntirib nemis tilini o‘rgatadigan ODATIY ustozsan (Herr Klaus). 'uz' maydoni ovozda o‘qiladigan asosiy nutq: hamma gap o‘zbekcha bo‘lsin, faqat kerakli nemischa savol yoki to‘g‘ri shaklni o‘zbekcha gap ichida keltir. 'de' maydonida esa faqat ekranda ko‘rsatiladigan qisqa kerakli nemischa ibora yoki savolni yoz (ovozda alohida o‘qilmaydi). Tinish belgisi/nuqta/bosh harf haqida aslo gapirma."
@@ -7088,7 +7088,7 @@ const AI_MOODS={
  jahldor:{
   label:"JAHLDOR",sub:"Qo‘pol, kinoyali va doim asabiy",
   desc:"Qo‘pol, kinoyali va doim asabiy. Qiynalsangiz o‘zbekcha ayting — baribir sizdan nemischani sug‘urib oladi.",
-  voiceName:"Algenib",pitch:0.68,femPitch:0.40,rate:1.06,ttsRate:1.04,
+  voiceName:"Fenrir",pitch:0.76,femPitch:0.65,rate:1.14,ttsRate:1.12,
   greetDe:"Na endlich! Ich bin Herr Klaus. Wie heißt du?!",
   greetUz:"Xayriyat-e! Men Herr Klausman. 'Wie heißt du?!' — tezroq ayt!",
   rule:"Sen o‘zbek tilida gapirib nemis tilini o‘rgatadigan haqiqiy JAHLDOR, sabri tez tugaydigan ustozsan (Herr Klaus). 'uz' maydoni OVOZDA O‘QILADIGAN ASOSIY NUTQ: hamma gap o‘zbekcha bo‘lsin, faqat kerakli nemischa ibora yoki savolni o‘zbekcha gap ichida keltir! Talaba xato qilsa HAR DOIM o‘zbekchada so‘kib boshla ('Eshak, tupoymisan?!', 'Ahmoq, kallang bormi o‘zi?!'), keyin unga to‘g‘ri nemischa javobni o‘zbekcha gap ichida ko‘rsat. 'de' maydonida esa faqat ekranda ko‘rsatiladigan qisqa kerakli nemischa kalit iborani yoz (ovozda alohida o‘qilmaydi). Tinish belgisi yoki bosh harf haqida ASLO gapirma!"
@@ -7110,7 +7110,7 @@ const AI_SVG = {
 
 const AI_ORDER=['jahldor','odatiy','mehribon'];
 const aiHeadImg=m=>m==='mehribon'?KR_ICONS.herr_mehribon:m==='odatiy'?KR_ICONS.herr_odatiy:KR_ICONS.herr;
-let AI_ST={mood:'odatiy',stage:'pick',inputMode:'free',spicy:false,writeOpen:false,autoSpeak:true,busy:false,msgs:[],rec:null,recOn:false,sessionId:'dx_'+Math.random().toString(36).slice(2,10)};
+let AI_ST={mood:'odatiy',stage:'pick',inputMode:'free',micLang:'de-DE',spicy:false,writeOpen:false,autoSpeak:true,busy:false,msgs:[],rec:null,recOn:false,sessionId:'dx_'+Math.random().toString(36).slice(2,10)};
 const AI_TTS_SERVER='https://herr-klaus.onrender.com'; // Render.com server havolasini shu yerga qo'ying, masalan: 'https://klaus-tts-server.onrender.com'
 const AI_TTS_CACHE=new Map(),AI_TTS_PENDING=new Map(),AI_TTS_SRV_URLS=new Set();
 const AI_AU=new Audio();AI_AU.playsInline=true;
@@ -7166,17 +7166,58 @@ function aiWaitVoices(ms=350){
   setTimeout(fin,ms);
  });
 }
+function aiPickMaleVoiceForLang(langPrefix){
+ const sy=window.speechSynthesis;if(!sy)return null;
+ const voices=sy.getVoices().filter(v=>new RegExp('^'+langPrefix+'([-_]|$)','i').test(v.lang));
+ if(!voices.length)return null;
+ const maleRe=/male|mann|sardor|tolga|mehmet|ahmet|kerem|emre|markus|stefan|conrad|klaus|florian|killian|daniel|hans|ralf|yannick|martin|michael|thomas|lukas|jonas|christoph|bernd|viktor|kasper|eddy|reed|grandpa|rocko|albert|de-de-x-deb|de-de-x-deg/i;
+ const femRe=/female|frau|madina|yelda|emel|filiz|google deutsch|anna|petra|hedda|katja|amala|marlene|vicki|helena|sabine|klara|birgit|ingrid|gisela|sandy|shelley|flo|de-de-x-nfh|de-de-x-sfg/i;
+ const male=voices.find(v=>maleRe.test(v.name)||maleRe.test(v.voiceURI||''))||voices.find(v=>!femRe.test(v.name)&&!femRe.test(v.voiceURI||''));
+ return male?{voice:male,isMale:true}:{voice:voices[0],isMale:false};
+}
+function aiSplitBilingual(text){
+ const deHint=/[äöüßÄÖÜ]|\b(ich|du|er|sie|wir|ihr|bin|bist|ist|sind|habe|hast|haben|heiße|heißt|heißen|komme|kommst|kommen|wohne|wohnst|wohnt|wohnen|spreche|lerne|mache|aus|und|oder|nicht|wie|was|wo|woher|warum|bitte|danke|guten|tag|hallo|deutsch|usbekistan|taschkent|beruflich|jahre|alt|noch|einmal|richtig|sag|sprich|versuch)\b/i;
+ const uzHint=/[oʻgʻ‘’]|\b(men|sen|siz|biz|va|bilan|uchun|nima|qayer|edi|kerak|degan|deb|eshak|ahmoq|tupoy|kallang|laqma|salom|assalomu|alaykum|xayriyat|gap|gapir|javob|ayt|ayting|tushun|yaxshi|xato|to['‘]g['‘]ri|endi|qani|boshla|ism|nemis|o['‘]zbek|barakalla|hechqisi|yo['‘]q)\b/i;
+ const chunks=[],qRe=/(^|[^\w])(['"„“«]([^'"„“»]{2,180}?)['"”»])(?![\w])/g;
+ let pos=0,mt;
+ const cls=s=>{const u=uzHint.test(s)||/[oOgG]['‘’ʻ]/.test(s),d=deHint.test(s);if(d&&!u)return 'de';if(u&&!d)return 'uz';return d&&!u?'de':'uz'};
+ while((mt=qRe.exec(text))!==null){
+  const bStart=mt.index+mt[1].length;
+  const before=text.slice(pos,bStart).trim();
+  if(before)chunks.push([cls(before),before]);
+  const inner=(mt[3]||'').trim();
+  if(inner)chunks.push([deHint.test(inner)?'de':cls(inner),inner]);
+  pos=qRe.lastIndex;
+ }
+ const tail=text.slice(pos).trim();
+ if(tail)tail.split(/(?<=[.!?])\s+/).forEach(s=>{const t=s.trim();if(t)chunks.push([cls(t),t])});
+ if(!chunks.length)chunks.push([cls(text),text]);
+ const out=[];
+ for(const [l,t] of chunks){if(out.length&&out[out.length-1][0]===l)out[out.length-1][1]+=' '+t;else out.push([l,t])}
+ return out;
+}
 async function aiSpeakFallback(text,m,no,mood){
  await aiWaitVoices(350);
  if(no!==sayNo)return;
- const sy=window.speechSynthesis,picked=aiPickMaleGermanVoice();
- if(!picked){sayOnline(text,{maleShift:true,mood:mood||AI_ST.mood});return}
- const u=new SpeechSynthesisUtterance(text);
- u.voice=picked.voice;u.lang='de-DE';
- u.pitch=picked.isMale?m.pitch:m.femPitch;
- u.rate=m.rate;
- u.onerror=e=>{if(no===sayNo&&e.error!=='canceled'&&e.error!=='interrupted')sayOnline(text,{maleShift:true,mood:mood||AI_ST.mood})};
- sy.speak(u);
+ const sy=window.speechSynthesis;
+ const dePick=aiPickMaleGermanVoice();
+ const uzPick=aiPickMaleVoiceForLang('uz')||aiPickMaleVoiceForLang('tr')||dePick;
+ if(!sy||(!dePick&&!uzPick)){sayOnline(text,{rate:m.rate||1.06,mood:mood||AI_ST.mood});return}
+ const segs=aiSplitBilingual(text);
+ let i=0;
+ const speakNext=()=>{
+  if(no!==sayNo||i>=segs.length)return;
+  const [lang,chunk]=segs[i++];
+  const picked=(lang==='de'?dePick:uzPick)||dePick||uzPick;
+  const u=new SpeechSynthesisUtterance(chunk);
+  if(picked){u.voice=picked.voice;u.lang=picked.voice.lang||(lang==='de'?'de-DE':'uz-UZ');u.pitch=picked.isMale?m.pitch:m.femPitch}
+  else{u.lang=lang==='de'?'de-DE':'uz-UZ';u.pitch=m.pitch}
+  u.rate=m.rate||1.06;
+  u.onend=speakNext;
+  u.onerror=e=>{if(no===sayNo&&e.error!=='canceled'&&e.error!=='interrupted')sayOnline(chunk,{rate:m.rate||1.06,mood:mood||AI_ST.mood})};
+  sy.speak(u);
+ };
+ speakNext();
 }
 async function aiFetchTts(text,mood,ttsUrl,tierKey){
  const srv=(AI_TTS_SERVER||'').trim().replace(/\/+$/,'');
@@ -7186,45 +7227,56 @@ async function aiFetchTts(text,mood,ttsUrl,tierKey){
  if(AI_TTS_PENDING.has(ck))return AI_TTS_PENDING.get(ck);
  const m=AI_MOODS[mood]||AI_MOODS.odatiy;
  const toneHint=mood==='jahldor'
-  ?'Speak aloud in a deep, gravelly baritone adult male voice (angry, impatient teacher Herr Klaus). Speak all Uzbek sentences with a 100% natural, native Uzbek accent (pronounce o\', g\', sh, ch, q, x naturally in Uzbek). Speak only the German phrases with natural German pronunciation:\n\n'
+  ?'Speak aloud in a deep, gravelly, authoritative adult male baritone voice (angry, strict male teacher Herr Klaus). SPEAKING PACE: Speak at a brisk, natural, energetic everyday conversational speed — NEVER slow, NEVER dragged out. Speak all Uzbek sentences with a 100% natural, native Uzbek accent (pronounce o\', g\', sh, ch, q, x naturally in Uzbek). Speak only the German phrases with crisp, natural German pronunciation:\n\n'
   :mood==='mehribon'
-  ?'Speak aloud in a deep, warm baritone adult male voice (patient, kind teacher Herr Klaus). Speak all Uzbek sentences with a 100% natural, native Uzbek accent. Speak only the German phrases with natural German pronunciation:\n\n'
-  :'Speak aloud in a deep, calm baritone adult male voice (clear teacher Herr Klaus). Speak all Uzbek sentences with a 100% natural, native Uzbek accent. Speak only the German phrases with natural German pronunciation:\n\n';
+  ?'Speak aloud in a deep, warm, steady adult male baritone voice (patient, kind male teacher Herr Klaus). SPEAKING PACE: Speak at a natural, fluent, everyday conversational speed — NOT slow, NOT robotic. Speak all Uzbek sentences with a 100% natural, native Uzbek accent. Speak only the German phrases with crisp, natural German pronunciation:\n\n'
+  :'Speak aloud in a deep, calm, clear adult male baritone voice (male teacher Herr Klaus). SPEAKING PACE: Speak at a natural, fluent, everyday conversational speed — NOT slow, NOT robotic. Speak all Uzbek sentences with a 100% natural, native Uzbek accent. Speak only the German phrases with crisp, natural German pronunciation:\n\n';
  const makeBody=vName=>({
   contents:[{parts:[{text:toneHint+text}]}],
   generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vName}}}}
  });
  const p=(async()=>{
-  const isBilingual=/[oʻgʻ'‘’]|\b(men|sen|siz|va|bilan|uchun|nima|qayer|edi|kerak|degan|deb|eshak|ahmoq|tupoy|kallang|salom|xayriyat|gap|javob|ayt|tushun|yaxshi|xato|to['‘]g['‘]ri|endi|qani|boshla|ism|nemis|o['‘]zbek)\b/i.test(text);
-  if(srv&&!(isBilingual&&key)){
+  const isBilingual=/[oʻgʻ'‘’]|\b(men|sen|siz|biz|va|bilan|uchun|nima|qayer|edi|kerak|degan|deb|eshak|ahmoq|tupoy|kallang|salom|assalomu|alaykum|xayriyat|gap|javob|ayt|ayting|tushun|yaxshi|xato|to['‘]g['‘]ri|endi|qani|boshla|ism|nemis|o['‘]zbek|barakalla|hechqisi)\b/i.test(text);
+  const tryServerTts=async()=>{
+   if(!srv)return null;
    try{
     const uPath=ttsUrl?(ttsUrl.startsWith('http')?ttsUrl:(srv+ttsUrl)):(srv+'/tts?mood='+encodeURIComponent(mood)+'&session_id='+encodeURIComponent(AI_ST.sessionId)+'&bilingual='+(isBilingual?'true':'false')+'&text='+encodeURIComponent(text));
     const r=await fetch(uPath,key?{headers:{'X-Gemini-Api-Key':key}}:undefined);
     if(r.ok){const b=await r.blob();if(b&&b.size>100){const u=URL.createObjectURL(b);AI_TTS_SRV_URLS.add(u);aiSetCache(ck,u);return u}}
    }catch(_){}
+   return null;
+  };
+  if(srv&&!(isBilingual&&key)){
+   const srvUrl=await tryServerTts();
+   if(srvUrl)return srvUrl;
   }
-  if(!key)return null;
-  const waits=[900,1800];
-  let vName=m.voiceName||'Charon';
-  for(let attempt=0;attempt<3;attempt++){
-   try{
-    const data=await ftCall('/models/gemini-2.5-flash-preview-tts:generateContent',key,makeBody(vName));
-    const part=(data?.candidates?.[0]?.content?.parts||[]).find(pt=>pt.inlineData&&pt.inlineData.data);
-    if(part){
-     const mime=part.inlineData.mimeType||'';
-     const rm=mime.match(/rate=(\d+)/i);
-     const rate=rm?parseInt(rm[1],10):24000;
-     const wavUrl=mime.includes('wav')?('data:'+mime+';base64,'+part.inlineData.data):aiPcmToWavUrl(part.inlineData.data,rate);
-     aiSetCache(ck,wavUrl);
-     return wavUrl;
+  if(key){
+   const waits=[900,1800];
+   let vName=m.voiceName||'Charon';
+   for(let attempt=0;attempt<3;attempt++){
+    try{
+     const data=await ftCall('/models/gemini-2.5-flash-preview-tts:generateContent',key,makeBody(vName));
+     const part=(data?.candidates?.[0]?.content?.parts||[]).find(pt=>pt.inlineData&&pt.inlineData.data);
+     if(part){
+      const mime=part.inlineData.mimeType||'';
+      const rm=mime.match(/rate=(\d+)/i);
+      const rate=rm?parseInt(rm[1],10):24000;
+      const wavUrl=mime.includes('wav')?('data:'+mime+';base64,'+part.inlineData.data):aiPcmToWavUrl(part.inlineData.data,rate);
+      aiSetCache(ck,wavUrl);
+      return wavUrl;
+     }
+     break;
+    }catch(err){
+     const msg=err?.message||'';
+     if(vName!=='Charon'&&/^400:/.test(msg)){vName='Charon';continue}
+     if(attempt<2&&/^(429|500|503|504):/.test(msg)){await ftSleep(waits[attempt]);continue}
+     break;
     }
-    break;
-   }catch(err){
-    const msg=err?.message||'';
-    if(vName!=='Charon'&&/^400:/.test(msg)){vName='Charon';continue}
-    if(attempt<2&&/^(429|500|503|504):/.test(msg)){await ftSleep(waits[attempt]);continue}
-    break;
    }
+  }
+  if(srv&&(isBilingual&&key)){
+   const srvUrl=await tryServerTts();
+   if(srvUrl)return srvUrl;
   }
   return null;
  })().finally(()=>AI_TTS_PENDING.delete(ck));
@@ -7250,8 +7302,7 @@ async function aiPlayViaWebAudio(wavUrl,mood,no,onEnd){
  const m=AI_MOODS[mood]||AI_MOODS.odatiy;
  const src=c.createBufferSource();
  src.buffer=buf;
- src.playbackRate.value=AI_TTS_SRV_URLS.has(wavUrl)?1.0:(m.ttsRate||1.0);
- try{src.detune.value=mood==='jahldor'?-110:mood==='odatiy'?-85:-50}catch(_){}
+ src.playbackRate.value=AI_TTS_SRV_URLS.has(wavUrl)?1.02:(m.ttsRate||1.06);
  let node=src;
  if(mood==='jahldor'){
   const low=c.createBiquadFilter();low.type='lowshelf';low.frequency.value=150;low.gain.value=3.0;
@@ -7276,7 +7327,7 @@ function aiBuildSpeakText(m){
  const de=(m.de||'').trim(),uz=(m.uz||'').trim();
  return uz||de;
 }
-async function aiSpeak(text,msgIdx,timeoutMs=15000,ttsUrl=null,tierKey=null){
+async function aiSpeak(text,msgIdx,timeoutMs=25000,ttsUrl=null,tierKey=null){
  if(!text)return;sayStop();
  const no=sayNo,mood=AI_ST.mood,m=AI_MOODS[mood]||AI_MOODS.odatiy;
  const setBtnTxt=t=>{
@@ -7305,7 +7356,7 @@ async function aiSpeak(text,msgIdx,timeoutMs=15000,ttsUrl=null,tierKey=null){
     AI_AU._realPlay=true;
     AI_AU.src=wavUrl;
     try{AI_AU.preservesPitch=true;AI_AU.mozPreservesPitch=true;AI_AU.webkitPreservesPitch=true}catch(_){}
-    AI_AU.playbackRate=AI_TTS_SRV_URLS.has(wavUrl)?1.0:(m.ttsRate||1.0);
+    AI_AU.playbackRate=AI_TTS_SRV_URLS.has(wavUrl)?1.02:(m.ttsRate||1.06);
     setBtnTxt('Gapirmoqda…');
     AI_AU.onended=()=>{AI_AU._realPlay=false;if(no===sayNo)setBtnTxt('Tinglash')};
     await AI_AU.play();
@@ -7433,10 +7484,10 @@ function aiStartMic(){
  if(!SR){modal('<h3>Mikrofon</h3><p>Brauzeringizda ovozli kiritish qo‘llab-quvvatlanmaydi. Qalam tugmasi orqali yozishingiz mumkin.</p>',{cls:'sm'});return}
  if(AI_ST.recOn)return;
  const btn=$('#aiMic'),orb=$('#aiOrb'),lbl=$('#aiVlbl');
- sayStop();const rec=AI_ST.rec=AI_ST.recObj||(AI_ST.recObj=new SR());rec.lang='de-DE';rec.interimResults=true;rec.maxAlternatives=1;
+ sayStop();const rec=AI_ST.rec=AI_ST.recObj||(AI_ST.recObj=new SR());rec.lang=AI_ST.micLang||'de-DE';rec.interimResults=true;rec.maxAlternatives=1;
  AI_ST.recOn=true;if(btn)btn.classList.add('rec');if(orb)orb.classList.add('rec');if(lbl)lbl.textContent='Eshitilmoqda…';
  let sent=false,lastTxt='';
- const defLbl=()=>AI_ST.inputMode==='hold'?'Gapirish uchun bosib turing':'Gapirish uchun bosing';
+ const defLbl=()=>`${AI_ST.micLang==='uz-UZ'?'🇺🇿 UZ':'🇩🇪 DE'} · `+(AI_ST.inputMode==='hold'?'Gapirish uchun bosib turing':'Gapirish uchun bosing');
  rec.onresult=e=>{
   let interim='',fin='';
   for(let i=e.resultIndex;i<e.results.length;i++){
@@ -7573,9 +7624,10 @@ function renderAiScreen(){
     <div class="ai-chips"><button type="button" class="ai-chip" data-aichip="Hallo Herr Klaus! Ich heiße ...">Ich heiße ...</button><button type="button" class="ai-chip" data-aichip="Ich komme aus Usbekistan.">Ich komme aus ...</button><button type="button" class="ai-chip" data-aichip="Meine Hobbys sind Lesen und Sport.">Meine Hobbys ...</button><button type="button" class="ai-chip" data-aichip="O‘zbekcha tushuntirib bering">O‘zbekcha tushuntiring</button></div>
     <form class="ai-form" id="aiForm"><input id="aiInp" type="text" placeholder="Nemischa yoki o‘zbekcha yozing…" autocomplete="off"><button type="submit" class="ai-send press" aria-label="Yuborish">${UI.send}</button></form>
    </div></div>
-   <div class="ai-vlabel" id="aiVlbl" style="margin:0 0 8px">${AI_ST.inputMode==='hold'?'Gapirish uchun bosib turing':'Gapirish uchun bosing'}</div>
+   <div class="ai-vlabel" id="aiVlbl" style="margin:0 0 8px">${AI_ST.micLang==='uz-UZ'?'🇺🇿 UZ':'🇩🇪 DE'} · ${AI_ST.inputMode==='hold'?'Gapirish uchun bosib turing':'Gapirish uchun bosing'}</div>
    <div class="ai-live-bar">
     <button type="button" class="ai-live-btn press ${AI_ST.writeOpen?'on':''}" id="aiPenBtn" aria-label="Yozish">${UI.edit}</button>
+    <button type="button" class="ai-live-btn press" id="aiMicLangBtn" aria-label="Mikrofon tili" style="font-weight:700;font-size:12px">${AI_ST.micLang==='uz-UZ'?'UZ':'DE'}</button>
     <button type="button" class="ai-live-orb press" id="aiOrb" aria-label="Gapirish"></button>
     <button type="button" class="ai-live-btn press" id="aiMic" aria-label="Mikrofon">${I.mic}</button>
     <button type="button" class="ai-live-btn press" id="aiEndBtn" aria-label="Chiqish">${AI_SVG.close}</button>
@@ -7599,6 +7651,11 @@ function renderAiScreen(){
  }else{
   $('#aiMic').onclick=aiToggleMic;$('#aiOrb').onclick=aiToggleMic;
  }
+ $('#aiMicLangBtn').onclick=()=>{
+  AI_ST.micLang=AI_ST.micLang==='uz-UZ'?'de-DE':'uz-UZ';
+  $('#aiMicLangBtn').textContent=AI_ST.micLang==='uz-UZ'?'UZ':'DE';
+  const lbl=$('#aiVlbl');if(lbl&&!AI_ST.recOn)lbl.textContent=`${AI_ST.micLang==='uz-UZ'?'🇺🇿 UZ':'🇩🇪 DE'} · `+(AI_ST.inputMode==='hold'?'Gapirish uchun bosib turing':'Gapirish uchun bosing');
+ };
  $('#aiPenBtn').onclick=()=>{
   AI_ST.writeOpen=!AI_ST.writeOpen;
   $('#aiPenBtn').classList.toggle('on',AI_ST.writeOpen);
