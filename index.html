@@ -27,12 +27,11 @@ input,textarea,select{font-family:inherit}
 .screen:not(.active):not(.leaving), .screen:not(.active):not(.leaving) *{animation-play-state:paused!important}
 .screen.active{opacity:1;visibility:visible;pointer-events:auto;z-index:2}
 .screen.leaving{visibility:visible;pointer-events:none;z-index:1}
-.screen.anim-in-r,.screen.anim-out-l,.screen.anim-in-l,.screen.anim-out-r,.screen.anim-push-in,.screen.anim-push-out,.screen.anim-pop-in,.screen.anim-pop-out{will-change:transform,opacity}
-body.is-navigating .screen *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.screen.anim-in-r{animation:scrInR .3s cubic-bezier(.22,1,.36,1) both}
-.screen.anim-out-l{animation:scrOutL .25s cubic-bezier(.22,1,.36,1) both}
-.screen.anim-in-l{animation:scrInL .3s cubic-bezier(.22,1,.36,1) both}
-.screen.anim-out-r{animation:scrOutR .25s cubic-bezier(.22,1,.36,1) both}
+.screen.anim-in-r,.screen.anim-out-l,.screen.anim-in-l,.screen.anim-out-r,.screen.anim-push-in,.screen.anim-push-out,.screen.anim-pop-in,.screen.anim-pop-out{will-change:transform,opacity;pointer-events:none!important}
+.screen.anim-in-r{animation:scrInR .24s cubic-bezier(.22,1,.36,1) both}
+.screen.anim-out-l{animation:scrOutL .22s cubic-bezier(.22,1,.36,1) both}
+.screen.anim-in-l{animation:scrInL .24s cubic-bezier(.22,1,.36,1) both}
+.screen.anim-out-r{animation:scrOutR .22s cubic-bezier(.22,1,.36,1) both}
 .screen.anim-push-in{animation:scrPushIn .32s cubic-bezier(.22,1,.36,1) both}
 .screen.anim-push-out{animation:scrPushOut .26s cubic-bezier(.22,1,.36,1) both}
 .screen.anim-pop-in{animation:scrPopIn .3s cubic-bezier(.22,1,.36,1) both}
@@ -1846,7 +1845,7 @@ body[data-screen=home] #menu{top:auto;bottom:100px;right:max(14px,calc(50% - 246
 }
 
 /* Smooth micro-polish */
-.screen.active .krcard,.screen.active .morebtn,.screen.active .wipbox{animation:cardRise .36s cubic-bezier(.22,1,.36,1) both}
+.screen.active:not(.anim-in-r):not(.anim-in-l) .krcard,.screen.active:not(.anim-in-r):not(.anim-in-l) .morebtn,.screen.active:not(.anim-in-r):not(.anim-in-l) .wipbox{animation:cardRise .28s cubic-bezier(.22,1,.36,1) both}
 .screen.active .krcard:nth-child(2),.screen.active .morebtn:nth-child(2){animation-delay:.03s}
 .screen.active .krcard:nth-child(3),.screen.active .morebtn:nth-child(3){animation-delay:.06s}
 .screen.active .morebtn:nth-child(4){animation-delay:.09s}
@@ -2240,8 +2239,8 @@ body[data-theme="light"] #hmNav button.on{color:#fff}
 }
 #hmNav .hmind{
   top:6px!important;bottom:6px!important;left:8px!important;width:calc((100% - 16px) / 4)!important;
-  transition:transform .46s cubic-bezier(.22,1,.36,1)!important;
-  z-index:4!important;pointer-events:none;
+  transition:transform .32s cubic-bezier(.22,1,.36,1)!important;
+  z-index:4!important;pointer-events:none;will-change:transform;
 }
 #hmNav.dragging .hmind{transition:none!important}
 #hmNav .hmind::before{display:none!important;content:none!important}
@@ -2265,8 +2264,8 @@ body[data-theme="light"] #hmNav button.on{color:#fff}
   position:absolute;inset:0;width:400%;height:100%;
   display:grid;grid-template-columns:repeat(4,1fr);align-items:center;
   transform:translate3d(calc(var(--idx,0) * -25%),0,0);
-  transition:transform .46s cubic-bezier(.22,1,.36,1),opacity .18s ease;
-  opacity:0;pointer-events:none;
+  transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .16s ease;
+  opacity:0;pointer-events:none;will-change:transform,opacity;
 }
 #hmNav.dragging .hmind-track{transition:opacity .12s ease!important}
 #hmNav .hmind-item{
@@ -2277,18 +2276,13 @@ body[data-theme="light"] #hmNav button.on{color:#fff}
 }
 #hmNav .hmind-item .ic{width:22px;height:22px;color:#67f3ff}
 #hmNav .hmind.flow .hmind-lens,#hmNav.dragging .hmind-lens{
-  transform:scale(1.16,1.28);
-  background:rgba(16,32,50,.68);
-  backdrop-filter:blur(3px) brightness(1.2) contrast(1.1) saturate(1.42);
-  -webkit-backdrop-filter:blur(3px) brightness(1.2) contrast(1.1) saturate(1.42);
-  border:1.5px solid rgba(255,255,255,.82);
+  transform:scale(1.12,1.22);
+  background:rgba(16,32,50,.74);
+  border:1.5px solid rgba(255,255,255,.78);
   box-shadow:
-    inset 2.5px 0 5px rgba(94,252,232,.75),
-    inset -2.5px 0 5px rgba(244,114,182,.55),
-    inset 0 2px 4px rgba(255,255,255,.92),
-    inset 0 -2px 5px rgba(56,189,248,.68),
-    0 14px 30px rgba(0,0,0,.48),
-    0 0 0 1px rgba(0,0,0,.35);
+    inset 0 1.5px 3px rgba(255,255,255,.72),
+    inset 0 -2px 4px rgba(56,189,248,.5),
+    0 10px 22px rgba(0,0,0,.42);
 }
 #hmNav .hmind.flow .hmind-lens::after,#hmNav.dragging .hmind-lens::after{opacity:1}
 #hmNav .hmind.flow .hmind-track,#hmNav.dragging .hmind-track{opacity:1}
@@ -2811,8 +2805,12 @@ body[data-theme="light"] #hmNav button.on,body[data-theme="light"] #hmNav button
     0 0 0 1.5px rgba(148,163,184,.45),
     inset 0 0 0 2px rgba(0,0,0,.85);
   overflow:hidden;display:flex;flex-direction:column;
-  height:min(780px,calc(100vh - 86px));min-height:580px;
+  height:min(780px,calc(100vh - 86px));height:min(780px,calc(100dvh - 86px));
+  min-height:min(580px,calc(100vh - 86px));min-height:min(580px,calc(100dvh - 86px));
 }
+.dx-phone *{-webkit-tap-highlight-color:transparent}
+.dx-phone button,.dx-app-hdr,.tghead{user-select:none;-webkit-user-select:none}
+.dx-phone .tgbub,.dx-phone p,.dx-phone input,.dx-phone textarea{user-select:text;-webkit-user-select:text}
 
 /* Status Bar + Dynamic Island */
 .dx-status{
@@ -2908,11 +2906,12 @@ body[data-theme="light"] #hmNav button.on,body[data-theme="light"] #hmNav button
 
 /* Mini-App Common Layout (Raised 3D Aqua Liquid Glass) */
 .dx-app{
-  display:flex;flex-direction:column;min-height:100%;
+  display:flex;flex-direction:column;height:100%;overflow:hidden;
   background:linear-gradient(165deg,rgba(14,165,233,.18) 0%,rgba(2,132,199,.12) 45%,rgba(15,23,42,.56) 100%);
   backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);
   color:#f8fafc;animation:dxAppIn .22s cubic-bezier(.22,1,.36,1);
 }
+.dx-app.no-anim{animation:none}
 @keyframes dxAppIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 .dx-app-hdr{
   display:flex;align-items:center;gap:10px;padding:10px 14px;
@@ -2932,7 +2931,14 @@ body[data-theme="light"] #hmNav button.on,body[data-theme="light"] #hmNav button
 .dx-app-hdr h3{margin:0;font-size:15.5px;font-weight:800;flex:1;color:#f8fafc;display:flex;align-items:center;gap:8px;min-width:0;text-shadow:0 1px 4px rgba(0,0,0,.3)}
 .dx-hdr-ico{width:27px;height:27px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 10px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45)}
 .dx-hdr-ico svg{width:15px;height:15px}
-.dx-app-body{padding:12px 14px 20px;display:flex;flex-direction:column;gap:11px;flex:1}
+.dx-app-body{padding:12px 14px 20px;display:flex;flex-direction:column;gap:11px;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
+.dx-app-body::-webkit-scrollbar{display:none}
+.dx-typing-bub{display:inline-flex;align-items:center;gap:4px;padding:10px 14px!important;min-width:52px}
+.dx-typing-dots{display:inline-flex;align-items:center;gap:4px}
+.dx-typing-dots i{width:6px;height:6px;border-radius:50%;background:rgba(224,242,254,.85);display:block;animation:dxTypeDot 1.2s infinite ease-in-out}
+.dx-typing-dots i:nth-child(2){animation-delay:.18s}
+.dx-typing-dots i:nth-child(3){animation-delay:.36s}
+@keyframes dxTypeDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
 
 /* Raised 3D Aqua Glass Cards, Pills & Buttons */
 .dx-card{
@@ -3072,7 +3078,7 @@ body[data-theme="light"] #hmNav button.on,body[data-theme="light"] #hmNav button
 
 @media (max-width:500px){
   .dx-outer{padding:6px 6px 12px}
-  .dx-phone{border-radius:36px;border-width:5px;height:calc(100vh - 64px)}
+  .dx-phone{border-radius:36px;border-width:5px;height:calc(100vh - 64px);height:calc(100dvh - 64px);min-height:420px}
 }
 
 </style>
@@ -3586,15 +3592,13 @@ function syncHmNav(n){
    ind.classList.remove('flow');
    btns.forEach(b=>b.classList.remove('hm-zoom'));
    const lo=Math.min(prev,next),hi=Math.max(prev,next);
-   requestAnimationFrame(()=>{
-    ind.classList.add('flow');
-    btns.forEach((b,i)=>{if(i>=lo&&i<=hi)b.classList.add('hm-zoom')});
-    clearTimeout(ind._ft);
-    ind._ft=setTimeout(()=>{
-     ind.classList.remove('flow');
-     btns.forEach(b=>b.classList.remove('hm-zoom'));
-    },460);
-   });
+   ind.classList.add('flow');
+   btns.forEach((b,i)=>{if(i===lo||i===hi)b.classList.add('hm-zoom')});
+   clearTimeout(ind._ft);
+   ind._ft=setTimeout(()=>{
+    ind.classList.remove('flow');
+    btns.forEach(b=>b.classList.remove('hm-zoom'));
+   },320);
   }
   _hmNavIdx=next;
   nav.style.setProperty('--idx',next);
@@ -3671,10 +3675,8 @@ function go(n){
   outCls='anim-pop-out';
  }
  cur=n;
+ if(prev==='home'&&n!=='home'){clearInterval(AD_TIMER);clearInterval(POSTS_AD_TIMER);}
  document.body.dataset.screen=n;
- document.body.classList.add('is-navigating');
- clearTimeout(_navTimer);
- _navTimer=setTimeout(()=>document.body.classList.remove('is-navigating'),340);
  syncHmNav(n);
  closeMenu();
  const startAnim=()=>{
@@ -3682,14 +3684,14 @@ function go(n){
    clearTimeout(outEl._at);
    outEl.classList.remove('active',..._SCR_ANIM);
    outEl.classList.add('leaving',outCls);
-   outEl._at=setTimeout(()=>outEl.classList.remove('leaving',outCls),280);
+   outEl._at=setTimeout(()=>outEl.classList.remove('leaving',outCls),230);
   }
   if(inEl){
    clearTimeout(inEl._at);
    inEl.classList.remove(..._SCR_ANIM);
-   inEl.classList.add('active',inCls);
    inEl.scrollTop=0;
-   inEl._at=setTimeout(()=>inEl.classList.remove(inCls),340);
+   inEl.classList.add('active',inCls);
+   inEl._at=setTimeout(()=>inEl.classList.remove(inCls),260);
   }
  };
  if(didRender)requestAnimationFrame(startAnim);
@@ -7891,6 +7893,17 @@ function paintHome(force){
  }
  return true;
 }
+(function prewarmTabs(){
+ const run=()=>{
+  try{
+   if(typeof renderLessonsScreen==='function')renderLessonsScreen();
+   if(typeof renderKerakliScreen==='function')renderKerakliScreen();
+   if(typeof renderMoreScreen==='function')renderMoreScreen();
+  }catch(_){}
+ };
+ if(typeof requestIdleCallback==='function')requestIdleCallback(run,{timeout:1200});
+ else setTimeout(run,500);
+})();
 $('#hmNav').innerHTML=`<i class="hmind" id="hmInd" aria-hidden="true"><span class="hmind-lens"><span class="hmind-track"><span class="hmind-item">${NAV_ICONS.home}Asosiy</span><span class="hmind-item">${NAV_ICONS.lessons}Darslar</span><span class="hmind-item">${NAV_ICONS.kerakli}Kerakli</span><span class="hmind-item">${NAV_ICONS.more}Ko‘proq</span></span></span></i><button class="on" data-hm="top" aria-label="Bosh sahifa">${NAV_ICONS.home}Asosiy</button><button data-hm="lessons">${NAV_ICONS.lessons}Darslar</button><button data-hm="kerakli">${NAV_ICONS.kerakli}Kerakli</button><button data-hm="more">${NAV_ICONS.more}Ko‘proq</button>`;
 function openSpeak(view,fromHome){SP.view=view;SP.sel=null;SP.fromHome=!!fromHome;renderSpeak();go('speak')}
 document.addEventListener('click',e=>{
@@ -8653,6 +8666,37 @@ function dxDefaultState(){
 let DX=null;
 let dxPushTimer=null;
 let dxTrOpen={};
+let dxTyping={};
+let dxLastRoute='';
+let dxClockTimer=null;
+function dxNowTime(){
+ const d=new Date();
+ return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+function dxEnsureClock(){
+ if(dxClockTimer)return;
+ dxClockTimer=setInterval(()=>{
+  if(cur!=='handy')return;
+  const t=dxNowTime();
+  if(DX)DX.clock=t;
+  const el=document.querySelector('#s-handy .dx-time');
+  if(el&&el.textContent!==t)el.textContent=t;
+ },15000);
+}
+function dxIsNearBottom(el,threshold=140){
+ if(!el)return true;
+ return (el.scrollHeight - el.scrollTop - el.clientHeight) <= threshold;
+}
+function dxScrollBottom(el,smooth){
+ if(!el)return;
+ requestAnimationFrame(()=>{
+  if(smooth&&typeof el.scrollTo==='function'){
+   el.scrollTo({top:el.scrollHeight,behavior:'smooth'});
+  }else{
+   el.scrollTop=el.scrollHeight;
+  }
+ });
+}
 
 function dxLoad(){
  try{
@@ -8670,7 +8714,8 @@ function dxSay(txt){
 
 function dxEmit(type,payload){
  if(!DX)dxLoad();
- const now=DX.clock||'14:30';
+ const now=dxNowTime();
+ DX.clock=now;
  if(type==='notify'){
   const n={id:'nf_'+Date.now(),app:payload.app||'planbar',sub:payload.sub||null,title:payload.title,body:payload.body,time:now,read:false};
   DX.notifs.unshift(n);
@@ -8714,7 +8759,10 @@ function openHandy(fromHome){
  }
  dxLoad();
  DX.fromHome=!!fromHome;
+ DX.clock=dxNowTime();
+ dxEnsureClock();
  dxSave();
+ dxLastRoute='';
  renderHandy();
  go('handy');
 }
@@ -8837,15 +8885,35 @@ function dxGetChar(id){
  });
 }
 
+function dxRefreshChatUI(charId,forceScroll,smooth){
+ const scr=document.querySelector('#s-handy #dxScreen');
+ if(!scr||cur!=='handy'||DX.activeApp!=='quatsch'||DX.activeSub!==charId)return false;
+ const body=scr.querySelector('#dxChatBody');
+ const box=scr.querySelector('#dxMsgBox');
+ const hdrSub=scr.querySelector('#dxChatStatus');
+ const ch=dxGetChar(charId);
+ const isTyp=!!dxTyping[charId];
+ if(hdrSub)hdrSub.textContent=isTyp?'yozmoqda...':ch.state;
+ if(!box||!body)return false;
+ const wasNear=dxIsNearBottom(body,140);
+ const msgs=DX.chats[charId]||[];
+ box.innerHTML=dxBuildChatMsgsHtml(ch,msgs,isTyp);
+ dxBindChatMsgEvents(scr,ch);
+ if(forceScroll||wasNear)dxScrollBottom(body,smooth);
+ return true;
+}
+
 async function dxSendChat(charId,rawText){
  const text=rawText.trim();if(!text)return;
  const list=DX.chats[charId]||(DX.chats[charId]=[]);
  const localTip=dxGrammarTip(text);
- const uMsg={id:'u_'+Date.now(),from:'me',text,time:DX.clock,status:'read',tip:localTip};
+ const now=dxNowTime();
+ DX.clock=now;
+ const uMsg={id:'u_'+Date.now(),from:'me',text,time:now,status:'sent',tip:localTip};
  list.push(uMsg);
  DX.unreadChats[charId]=0;
  dxSave();
- renderHandy();
+ if(!dxRefreshChatUI(charId,true,true))renderHandy();
 
  let reply=null;
  if(typeof ftKey==='function'&&typeof ftGenerate==='function'&&ftKey()){
@@ -8886,108 +8954,150 @@ async function dxSendChat(charId,rawText){
  const typeWait=Math.min(tp.maxTypeMs||2500,Math.max(700,(reply.de||'').length*(tp.typeMsPerChar||25)));
  await new Promise(r=>setTimeout(r,Math.min(4500,tp.readDelayMs||900)));
  uMsg.status='read';
- await new Promise(r=>setTimeout(r,typeWait));
- list.push({id:'a_'+Date.now(),from:'them',text:reply.de,uz:reply.uz,time:DX.clock,status:'read'});
+ dxTyping[charId]=true;
  dxSave();
- if(cur==='handy'&&DX.activeApp==='quatsch'&&DX.activeSub===charId)renderHandy();
- else dxEmit('notify',{app:'quatsch',sub:charId,title:dxGetChar(charId).name,body:reply.de});
+ dxRefreshChatUI(charId,false,true);
+ await new Promise(r=>setTimeout(r,typeWait));
+ dxTyping[charId]=false;
+ const replyTime=dxNowTime();
+ DX.clock=replyTime;
+ list.push({id:'a_'+Date.now(),from:'them',text:reply.de,uz:reply.uz,time:replyTime,status:'read'});
+ if(cur==='handy'&&DX.activeApp==='quatsch'&&DX.activeSub===charId){
+  dxSave();
+  if(!dxRefreshChatUI(charId,false,true))renderHandy();
+ }else{
+  DX.unreadChats[charId]=(DX.unreadChats[charId]||0)+1;
+  dxSave();
+  dxEmit('notify',{app:'quatsch',sub:charId,title:dxGetChar(charId).name,body:reply.de});
+  if(cur==='handy')renderHandy();
+ }
 }
 
 function renderHandy(){
  if(!DX)dxLoad();
+ DX.clock=dxNowTime();
+ dxEnsureClock();
  const root=$('#s-handy');if(!root)return false;
  const unreadN=dxUnreadCount();
  const appsToShow=DX.showAllApps?DX_APPS:DX_APPS.slice(0,16);
  const dockApps=DX_APPS.filter(a=>a.dock);
+ const route=(DX.activeApp||'')+'::'+(DX.activeSub||'');
+ const sameRoute=(route===dxLastRoute);
+ const prevScr=root.querySelector('#dxScreen');
+ const prevBody=prevScr?prevScr.querySelector('.dx-app-body'):null;
+ const savedScroll=sameRoute?(prevBody?prevBody.scrollTop:(prevScr?prevScr.scrollTop:0)):0;
 
- root.innerHTML=`
- <div class="dx-outer">
-  <div class="dx-shell-bar">
-   <div class="dx-shell-left">
-    <button type="button" class="dx-icon-btn" id="dxExitBtn" aria-label="Orqaga">←</button>
-    <span class="dx-shell-title">DeutschX Handy</span>
-   </div>
-   <div class="dx-shell-badges">
-    <button type="button" class="dx-lvl-pill" id="dxLvlQuick">${esc(DX.level)}</button>
-    <button type="button" class="dx-icon-btn" id="dxNotifBtn" aria-label="Bildirishnomalar">
-     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-     ${unreadN?`<span class="dx-nbadge">${unreadN}</span>`:''}
-    </button>
-   </div>
-  </div>
-
-  <div class="dx-phone-wrap">
-   <div class="dx-hw-btn dx-hw-act"></div>
-   <div class="dx-hw-btn dx-hw-vup"></div>
-   <div class="dx-hw-btn dx-hw-vdn"></div>
-   <div class="dx-hw-btn dx-hw-pwr"></div>
-   <div class="dx-phone">
-    <div class="dx-status">
-     <span class="dx-time">${esc(DX.clock)}</span>
-     <div class="dx-island" aria-hidden="true">
-      <span class="dx-island-dot"></span>
-      <span class="dx-island-cam"></span>
-     </div>
-     <span class="dx-status-r">
-      <svg width="14" height="11" viewBox="0 0 16 12" fill="currentColor"><rect x="1" y="8" width="2.5" height="4" rx=".8"/><rect x="5" y="5.5" width="2.5" height="6.5" rx=".8"/><rect x="9" y="3" width="2.5" height="9" rx=".8"/><rect x="13" y="0.5" width="2.5" height="11.5" rx=".8"/></svg>
-      <svg width="14" height="11" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M2 6a16 16 0 0 1 20 0"/><path d="M5.5 10a10.5 10.5 0 0 1 13 0"/><path d="M9.5 14a5 5 0 0 1 5 0"/><circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg>
-      <svg width="22" height="11" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="3" width="16" height="7" rx="1.5" fill="#34d399"/><path d="M23.5 4.2v4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-     </span>
+ if(!root.querySelector('.dx-phone')){
+  root.innerHTML=`
+  <div class="dx-outer">
+   <div class="dx-shell-bar">
+    <div class="dx-shell-left">
+     <button type="button" class="dx-icon-btn" id="dxExitBtn" aria-label="Orqaga">←</button>
+     <span class="dx-shell-title">DeutschX Handy</span>
     </div>
-
-    <div class="dx-screen" id="dxScreen"></div>
-
-    ${!DX.activeApp?`
-    <div class="dx-dock">
-     ${dockApps.map(a=>{const b=dxAppBadge(a.id);return `<button type="button" class="dx-appbtn" data-open="${a.id}"><div class="dx-appico" style="background:${a.bg}">${dxAppSvg(a.id)}${b?`<span class="dx-appbadge">${b}</span>`:''}</div></button>`}).join('')}
-    </div>`:''}
-
-    <div class="dx-home-bar-wrap" id="dxHomeBar" title="Asosiy ekranga qaytish"><div class="dx-home-bar"></div></div>
+    <div class="dx-shell-badges">
+     <button type="button" class="dx-lvl-pill" id="dxLvlQuick">${esc(DX.level)}</button>
+     <button type="button" class="dx-icon-btn" id="dxNotifBtn" aria-label="Bildirishnomalar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <span class="dx-nbadge" id="dxNotifBadge" style="display:none"></span>
+     </button>
+    </div>
    </div>
-  </div>
- </div>`;
 
- root.querySelector('#dxExitBtn').onclick=()=>{go(DX.fromHome?'home':'kerakli')};
- root.querySelector('#dxLvlQuick').onclick=()=>{DX.activeApp='handyhirn';DX.activeSub=null;dxSave();renderHandy()};
- root.querySelector('#dxNotifBtn').onclick=()=>{DX.activeApp='__notifs';DX.activeSub=null;dxSave();renderHandy()};
- root.querySelector('#dxHomeBar').onclick=()=>{
-  if(DX.activeSub){DX.activeSub=null;dxSave();renderHandy();}
-  else if(DX.activeApp){DX.activeApp=null;dxSave();renderHandy();}
- };
- root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
-  DX.activeApp=b.dataset.open;DX.activeSub=null;dxSave();renderHandy();
- });
+   <div class="dx-phone-wrap">
+    <div class="dx-hw-btn dx-hw-act"></div>
+    <div class="dx-hw-btn dx-hw-vup"></div>
+    <div class="dx-hw-btn dx-hw-vdn"></div>
+    <div class="dx-hw-btn dx-hw-pwr"></div>
+    <div class="dx-phone">
+     <div class="dx-status">
+      <span class="dx-time">${esc(DX.clock)}</span>
+      <div class="dx-island" aria-hidden="true">
+       <span class="dx-island-dot"></span>
+       <span class="dx-island-cam"></span>
+      </div>
+      <span class="dx-status-r">
+       <svg width="14" height="11" viewBox="0 0 16 12" fill="currentColor"><rect x="1" y="8" width="2.5" height="4" rx=".8"/><rect x="5" y="5.5" width="2.5" height="6.5" rx=".8"/><rect x="9" y="3" width="2.5" height="9" rx=".8"/><rect x="13" y="0.5" width="2.5" height="11.5" rx=".8"/></svg>
+       <svg width="14" height="11" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M2 6a16 16 0 0 1 20 0"/><path d="M5.5 10a10.5 10.5 0 0 1 13 0"/><path d="M9.5 14a5 5 0 0 1 5 0"/><circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg>
+       <svg width="22" height="11" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="3" width="16" height="7" rx="1.5" fill="#34d399"/><path d="M23.5 4.2v4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+     </div>
+
+     <div class="dx-screen" id="dxScreen"></div>
+     <div class="dx-dock" id="dxDock"></div>
+     <div class="dx-home-bar-wrap" id="dxHomeBar" title="Asosiy ekranga qaytish"><div class="dx-home-bar"></div></div>
+    </div>
+   </div>
+  </div>`;
+
+  root.querySelector('#dxExitBtn').onclick=()=>{go(DX.fromHome?'home':'kerakli')};
+  root.querySelector('#dxLvlQuick').onclick=()=>{DX.activeApp='handyhirn';DX.activeSub=null;dxSave();renderHandy()};
+  root.querySelector('#dxNotifBtn').onclick=()=>{DX.activeApp='__notifs';DX.activeSub=null;dxSave();renderHandy()};
+  root.querySelector('#dxHomeBar').onclick=()=>{
+   if(DX.activeApp||DX.activeSub){DX.activeApp=null;DX.activeSub=null;dxSave();renderHandy();}
+  };
+ }
+
+ const lvlBtn=root.querySelector('#dxLvlQuick');
+ if(lvlBtn)lvlBtn.textContent=DX.level;
+ const timeEl=root.querySelector('.dx-time');
+ if(timeEl)timeEl.textContent=DX.clock;
+ const nBadge=root.querySelector('#dxNotifBadge');
+ if(nBadge){nBadge.style.display=unreadN?'flex':'none';nBadge.textContent=unreadN;}
+
+ const dock=root.querySelector('#dxDock');
+ if(dock){
+  if(!DX.activeApp){
+   dock.style.display='grid';
+   dock.innerHTML=dockApps.map(a=>{const b=dxAppBadge(a.id);return `<button type="button" class="dx-appbtn" data-open="${a.id}"><div class="dx-appico" style="background:${a.bg}">${dxAppSvg(a.id)}${b?`<span class="dx-appbadge">${b}</span>`:''}</div></button>`}).join('');
+   dock.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
+    DX.activeApp=b.dataset.open;DX.activeSub=null;dxSave();renderHandy();
+   });
+  }else{
+   dock.style.display='none';
+  }
+ }
 
  const scr=root.querySelector('#dxScreen');
+ scr.style.overflowY=DX.activeApp?'hidden':'auto';
  if(!DX.activeApp)dxRenderHome(scr,appsToShow);
  else if(DX.activeApp==='__notifs')dxRenderNotifs(scr);
  else dxRenderApp(scr,DX.activeApp);
+
+ if(sameRoute){
+  const appEl=scr.querySelector('.dx-app');
+  if(appEl)appEl.classList.add('no-anim');
+  const nextBody=scr.querySelector('.dx-app-body');
+  if(nextBody)nextBody.scrollTop=savedScroll;
+  else scr.scrollTop=savedScroll;
+ }
+ dxLastRoute=route;
  return true;
 }
 
+function dxBuildSearchHTML(q){
+ if(!q)return '';
+ const appHits=DX_APPS.filter(a=>a.name.toLowerCase().includes(q)||a.desc.toLowerCase().includes(q));
+ const charHits=DX_CHARS.filter(c=>c.name.toLowerCase().includes(q)||c.city.toLowerCase().includes(q));
+ const jobHits=DX_JOBS.filter(j=>j.title.toLowerCase().includes(q));
+ return `<div class="dx-sres">
+  ${appHits.map(a=>`<button type="button" class="dx-sitem" data-sa="${a.id}"><span class="dx-sitem-ico" style="background:${a.bg}">${dxAppSvg(a.id)}</span><div><b>${esc(a.name)}</b><br><small>${esc(a.desc)}</small></div></button>`).join('')}
+  ${charHits.map(c=>`<button type="button" class="dx-sitem" data-sc="${c.id}"><span class="dx-sitem-ico" style="background:${c.color};font-size:17px">${c.avatar}</span><div><b>${esc(c.name)}</b><br><small>${esc(c.city)} · ${esc(c.job)}</small></div></button>`).join('')}
+  ${jobHits.map(j=>`<button type="button" class="dx-sitem" data-sj="${j.id}"><span class="dx-sitem-ico" style="background:linear-gradient(135deg,#1d4ed8,#4338ca)">${dxAppSvg('jobjagd')}</span><div><b>${esc(j.title)}</b><br><small>${esc(j.co)}</small></div></button>`).join('')}
+  ${(!appHits.length&&!charHits.length&&!jobHits.length)?'<div style="padding:8px;font-size:12px;color:#94a3b8">Natija topilmadi</div>':''}
+ </div>`;
+}
 function dxRenderHome(scr,appsToShow){
  const q=(DX.search||'').trim().toLowerCase();
- let searchHTML='';
- if(q){
-  const appHits=DX_APPS.filter(a=>a.name.toLowerCase().includes(q)||a.desc.toLowerCase().includes(q));
-  const charHits=DX_CHARS.filter(c=>c.name.toLowerCase().includes(q)||c.city.toLowerCase().includes(q));
-  const jobHits=DX_JOBS.filter(j=>j.title.toLowerCase().includes(q));
-  searchHTML=`<div class="dx-sres">
-   ${appHits.map(a=>`<button type="button" class="dx-sitem" data-sa="${a.id}"><span class="dx-sitem-ico" style="background:${a.bg}">${dxAppSvg(a.id)}</span><div><b>${esc(a.name)}</b><br><small>${esc(a.desc)}</small></div></button>`).join('')}
-   ${charHits.map(c=>`<button type="button" class="dx-sitem" data-sc="${c.id}"><span class="dx-sitem-ico" style="background:${c.color};font-size:17px">${c.avatar}</span><div><b>${esc(c.name)}</b><br><small>${esc(c.city)} · ${esc(c.job)}</small></div></button>`).join('')}
-   ${jobHits.map(j=>`<button type="button" class="dx-sitem" data-sj="${j.id}"><span class="dx-sitem-ico" style="background:linear-gradient(135deg,#1d4ed8,#4338ca)">${dxAppSvg('jobjagd')}</span><div><b>${esc(j.title)}</b><br><small>${esc(j.co)}</small></div></button>`).join('')}
-   ${(!appHits.length&&!charHits.length&&!jobHits.length)?'<div style="padding:8px;font-size:12px;color:#94a3b8">Natija topilmadi</div>':''}
-  </div>`;
- }
  const nextEv=DX.events[0]||{title:'Hech narsa yo‘q',when:'Bo‘sh'};
  scr.innerHTML=`
  <div class="dx-home">
   <div class="dx-search">
    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
    <input type="text" id="dxSearchIn" placeholder="Ilova, kontakt, ish qidirish..." value="${esc(DX.search||'')}">
-   ${q?'<button type="button" id="dxSearchClr" style="border:none;background:none;cursor:pointer;font-weight:800;color:#fff">✕</button>':''}
+   <button type="button" id="dxSearchClr" style="border:none;background:none;cursor:pointer;font-weight:800;color:#fff;display:${q?'inline-block':'none'}">✕</button>
   </div>
-  ${searchHTML}
+  <div id="dxSearchResults">${dxBuildSearchHTML(q)}</div>
   <div class="dx-widgets">
    <div class="dx-wcard" data-w="planbar">
     <small><span style="display:inline-flex;width:13px;height:13px">${dxAppSvg('planbar')}</span> Calendy</small>
@@ -9013,15 +9123,26 @@ function dxRenderHome(scr,appsToShow){
   </div>
  </div>`;
 
+ const bindSearchHits=()=>{
+  const resEl=scr.querySelector('#dxSearchResults');if(!resEl)return;
+  resEl.querySelectorAll('[data-sa]').forEach(b=>b.onclick=()=>{DX.activeApp=b.dataset.sa;DX.search='';dxSave();renderHandy()});
+  resEl.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{DX.activeApp='quatsch';DX.activeSub=b.dataset.sc;DX.unreadChats[b.dataset.sc]=0;DX.search='';dxSave();renderHandy()});
+  resEl.querySelectorAll('[data-sj]').forEach(b=>b.onclick=()=>{DX.activeApp='jobjagd';DX.search='';dxSave();renderHandy()});
+ };
+ bindSearchHits();
  const si=scr.querySelector('#dxSearchIn');
- si.oninput=()=>{DX.search=si.value;renderHandy();const el=document.getElementById('dxSearchIn');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}};
- const clr=scr.querySelector('#dxSearchClr');if(clr)clr.onclick=()=>{DX.search='';renderHandy()};
+ const clr=scr.querySelector('#dxSearchClr');
+ si.oninput=()=>{
+  DX.search=si.value;
+  const qq=si.value.trim().toLowerCase();
+  if(clr)clr.style.display=qq?'inline-block':'none';
+  const resEl=scr.querySelector('#dxSearchResults');
+  if(resEl){resEl.innerHTML=dxBuildSearchHTML(qq);bindSearchHits();}
+ };
+ if(clr)clr.onclick=()=>{DX.search='';si.value='';clr.style.display='none';const resEl=scr.querySelector('#dxSearchResults');if(resEl)resEl.innerHTML='';si.focus();};
  scr.querySelector('#dxToggleApps').onclick=()=>{DX.showAllApps=!DX.showAllApps;dxSave();renderHandy()};
  scr.querySelectorAll('[data-w]').forEach(w=>w.onclick=()=>{DX.activeApp=w.dataset.w;dxSave();renderHandy()});
  scr.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{DX.activeApp=b.dataset.app;DX.activeSub=null;dxSave();renderHandy()});
- scr.querySelectorAll('[data-sa]').forEach(b=>b.onclick=()=>{DX.activeApp=b.dataset.sa;DX.search='';dxSave();renderHandy()});
- scr.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{DX.activeApp='quatsch';DX.activeSub=b.dataset.sc;DX.search='';dxSave();renderHandy()});
- scr.querySelectorAll('[data-sj]').forEach(b=>b.onclick=()=>{DX.activeApp='jobjagd';DX.search='';dxSave();renderHandy()});
 }
 
 function dxRenderNotifs(scr){
@@ -9050,6 +9171,80 @@ function dxRenderNotifs(scr){
  });
 }
 
+function dxBuildChatMsgsHtml(ch,msgs,isTyp){
+ return msgs.map(m=>`<div class="tgm ${m.from==='me'?'me':''}" style="max-width:88%">
+  ${m.from!=='me'?`<div class="tgav" style="background:${ch.color}">${ch.avatar}</div>`:''}
+  <div class="tgbub" style="${m.from==='me'?'border-radius:16px 16px 4px 16px':''}">
+   <div>${esc(m.text)}</div>
+   ${m.tip?`<div class="dx-tip-box">${esc(m.tip)}</div>`:''}
+   ${dxTrOpen[m.id]&&m.uz?`<div class="dx-tr-box">🇺🇿 ${esc(m.uz)}</div>`:''}
+   <div class="dx-msg-tools">
+    <button type="button" class="dx-mini-t" data-say="${esc(m.text)}">${DX_UI.say}</button>
+    ${m.uz?`<button type="button" class="dx-mini-t" data-tr="${m.id}">${DX_UI.globe} Tarjima</button>`:''}
+    ${m.invite&&!m.inviteDone?`<button type="button" class="dx-mini-t dx-acc-inv" data-inv="${m.id}" style="background:#10b981;color:#fff">📅 Calendy’ga qo‘shish</button>`:''}
+    <span style="margin-left:auto;font-size:10px;opacity:.72">${esc(m.time)} ${m.from==='me'?(m.status==='sent'?'✓':'✓✓'):''}</span>
+   </div>
+  </div>
+ </div>`).join('')+(isTyp?`<div class="tgm" style="max-width:88%"><div class="tgav" style="background:${ch.color}">${ch.avatar}</div><div class="tgbub dx-typing-bub"><span class="dx-typing-dots"><i></i><i></i><i></i></span></div></div>`:'');
+}
+function dxBindChatMsgEvents(scr,ch){
+ scr.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>dxSay(b.dataset.say));
+ scr.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{
+  dxTrOpen[b.dataset.tr]=!dxTrOpen[b.dataset.tr];
+  if(!dxRefreshChatUI(ch.id,false,false))renderHandy();
+ });
+ scr.querySelectorAll('.dx-acc-inv').forEach(b=>b.onclick=()=>{
+  const msgs=DX.chats[ch.id]||[];
+  const m=msgs.find(x=>x.id===b.dataset.inv);
+  if(m)m.inviteDone=true;
+  dxSendChat(ch.id,'Ja, sehr gern! Ich komme am Sonntag zum Café Rheingold.');
+ });
+}
+function dxBuildGroupMsgsHtml(g,allMsgs,typName){
+ return allMsgs.map((m,idx)=>{
+  const ch=DX_CHARS.find(c=>c.id===m.from);
+  return `<div class="tgm ${m.from==='me'?'me':''}" style="max-width:88%">
+   ${m.from!=='me'?`<div class="tgav" style="background:${ch?ch.color:'#38bdf8'}">${ch?ch.avatar:'AI'}</div>`:''}
+   <div class="tgbub" style="${m.from==='me'?'border-radius:16px 16px 4px 16px':''}">
+    ${m.from!=='me'?`<div style="font-size:10.5px;font-weight:800;color:#5eb5f7;margin-bottom:2px">${esc(ch?ch.name:m.from)} <span class="dx-ai-tag">AI</span></div>`:''}
+    <div>${esc(m.text)}</div>
+    ${dxTrOpen['gr_'+g.id+'_'+idx]&&m.uz?`<div class="dx-tr-box">🇺🇿 ${esc(m.uz)}</div>`:''}
+    <div class="dx-msg-tools"><button type="button" class="dx-mini-t" data-gsay="${esc(m.text)}">${DX_UI.say}</button>${m.uz?`<button type="button" class="dx-mini-t" data-gtr="gr_${g.id}_${idx}">${DX_UI.globe}</button>`:''}</div>
+   </div>
+  </div>`;
+ }).join('')+(typName?`<div class="tgm" style="max-width:88%"><div class="tgav" style="background:linear-gradient(135deg,#059669,#10b981)">🤖</div><div class="tgbub dx-typing-bub"><span class="dx-typing-dots"><i></i><i></i><i></i></span></div></div>`:'');
+}
+function dxBindGroupMsgEvents(scr,g){
+ scr.querySelectorAll('[data-gsay]').forEach(b=>b.onclick=()=>dxSay(b.dataset.gsay));
+ scr.querySelectorAll('[data-gtr]').forEach(b=>b.onclick=()=>{
+  dxTrOpen[b.dataset.gtr]=!dxTrOpen[b.dataset.gtr];
+  const body=scr.querySelector('#dxGrBody');
+  const box=scr.querySelector('#dxGrMsgBox');
+  if(body&&box){
+   const prevTop=body.scrollTop;
+   const allMsgs=[...g.msgs,...(DX.groupMsgs[g.id]||[])];
+   box.innerHTML=dxBuildGroupMsgsHtml(g,allMsgs,dxTyping['gr_'+g.id]);
+   dxBindGroupMsgEvents(scr,g);
+   body.scrollTop=prevTop;
+  }else renderHandy();
+ });
+}
+function dxRefreshGroupUI(g,forceScroll,smooth){
+ const scr=document.querySelector('#s-handy #dxScreen');
+ if(!scr||cur!=='handy'||DX.activeApp!=='runde'||DX.activeSub!==g.id)return false;
+ const body=scr.querySelector('#dxGrBody');
+ const box=scr.querySelector('#dxGrMsgBox');
+ const sub=scr.querySelector('#dxGrStatus');
+ const typName=dxTyping['gr_'+g.id]||null;
+ if(sub)sub.textContent=typName?(typName+' yozmoqda...'):(g.members.length+' ta AI a’zo');
+ if(!body||!box)return false;
+ const wasNear=dxIsNearBottom(body,140);
+ const allMsgs=[...g.msgs,...(DX.groupMsgs[g.id]||[])];
+ box.innerHTML=dxBuildGroupMsgsHtml(g,allMsgs,typName);
+ dxBindGroupMsgEvents(scr,g);
+ if(forceScroll||wasNear)dxScrollBottom(body,smooth);
+ return true;
+}
 function dxRenderApp(scr,id){
  const app=DX_APPS.find(a=>a.id===id)||{id,name:id,ico:'📱'};
  const hdr=(title,extra='')=>`<div class="dx-app-hdr"><button type="button" class="dx-back" id="dxAppBack">${DX_UI.back}</button><h3><span class="dx-hdr-ico" style="background:${app.bg||'linear-gradient(135deg,#38bdf8,#6366f1)'}">${dxAppSvg(app.id)}</span><span>${esc(title)}</span></h3>${extra}</div>`;
@@ -9079,34 +9274,22 @@ function dxRenderApp(scr,id){
    scr.querySelectorAll('[data-ch]').forEach(r=>r.onclick=()=>{DX.activeSub=r.dataset.ch;DX.unreadChats[r.dataset.ch]=0;dxSave();renderHandy()});
    return;
   }
-  const ch=DX_CHARS.find(c=>c.id===DX.activeSub)||DX_CHARS[0];
+  const ch=dxGetChar(DX.activeSub);
   const msgs=DX.chats[ch.id]||[];
   const sugs=dxReplySuggestions(ch.id);
+  const isTyp=!!dxTyping[ch.id];
   scr.innerHTML=`<div class="dx-app dx-app-tg">
-   <div class="tghead" style="position:sticky;top:0;z-index:10">
+   <div class="tghead">
     <button type="button" class="tgback" id="dxAppBack" aria-label="Orqaga">←</button>
     <div class="tggav" style="background:${ch.color}">${ch.avatar}</div>
-    <div class="tghinfo"><h3>${esc(ch.name)}</h3><small>${esc(ch.state)}</small></div>
+    <div class="tghinfo"><h3>${esc(ch.name)}</h3><small id="dxChatStatus">${esc(isTyp?'yozmoqda...':ch.state)}</small></div>
     <button type="button" class="tgico" id="dxCallBtn" title="Qo‘ng‘iroq">📞</button>
     <button type="button" class="tgico" id="dxProfBtn" title="Profil">ⓘ</button>
    </div>
-   <div class="dx-app-body" style="padding-bottom:6px">
+   <div class="dx-app-body" id="dxChatBody" style="padding-bottom:8px">
     <div class="tgdate">🤖 Virtual AI · ${esc(DX.level)}</div>
     <div class="dx-msgs" id="dxMsgBox">
-     ${msgs.map(m=>`<div class="tgm ${m.from==='me'?'me':''}" style="max-width:88%">
-      ${m.from!=='me'?`<div class="tgav" style="background:${ch.color}">${ch.avatar}</div>`:''}
-      <div class="tgbub" style="${m.from==='me'?'border-radius:16px 16px 4px 16px':''}">
-       <div>${esc(m.text)}</div>
-       ${m.tip?`<div class="dx-tip-box">${esc(m.tip)}</div>`:''}
-       ${dxTrOpen[m.id]&&m.uz?`<div class="dx-tr-box">🇺🇿 ${esc(m.uz)}</div>`:''}
-       <div class="dx-msg-tools">
-        <button type="button" class="dx-mini-t" data-say="${esc(m.text)}">${DX_UI.say}</button>
-        ${m.uz?`<button type="button" class="dx-mini-t" data-tr="${m.id}">${DX_UI.globe} Tarjima</button>`:''}
-        ${m.invite?`<button type="button" class="dx-mini-t" id="dxAcceptInv" style="background:#10b981;color:#fff">📅 Calendy’ga qo‘shish</button>`:''}
-        <span style="margin-left:auto;font-size:10px;opacity:.72">${esc(m.time)} ${m.from==='me'?'✓✓':''}</span>
-       </div>
-      </div>
-     </div>`).join('')}
+     ${dxBuildChatMsgsHtml(ch,msgs,isTyp)}
     </div>
     <div class="dx-suggests">${sugs.map(s=>`<button type="button" class="dx-sug" data-sug="${esc(s)}">${esc(s)}</button>`).join('')}</div>
    </div>
@@ -9122,15 +9305,13 @@ function dxRenderApp(scr,id){
    dxSay(ch.greet[DX.level]||ch.greet.A2);
    modal(`<h3>📞 ${esc(ch.name)} (Simulyatsiya qo‘ng‘iroq)</h3><p style="font-size:13px">🔊 „${esc(ch.greet[DX.level]||ch.greet.A2)}“</p><p style="font-size:12px;color:var(--muted)">Audio tinglab, chatda javob yozishingiz mumkin.</p>`);
   };
-  scr.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>dxSay(b.dataset.say));
-  scr.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{dxTrOpen[b.dataset.tr]=!dxTrOpen[b.dataset.tr];renderHandy()});
-  const acc=scr.querySelector('#dxAcceptInv');
-  if(acc)acc.onclick=()=>dxSendChat(ch.id,'Ja, sehr gern! Ich komme am Sonntag zum Café Rheingold.');
+  dxBindChatMsgEvents(scr,ch);
   scr.querySelectorAll('[data-sug]').forEach(b=>b.onclick=()=>dxSendChat(ch.id,b.dataset.sug));
   scr.querySelector('#dxMicSim').onclick=()=>dxSendChat(ch.id,sugs[0]);
-  const send=()=>{const inp=scr.querySelector('#dxChatIn');if(inp&&inp.value.trim())dxSendChat(ch.id,inp.value)};
+  const send=()=>{const inp=scr.querySelector('#dxChatIn');if(inp&&inp.value.trim()){const val=inp.value;inp.value='';inp.focus();dxSendChat(ch.id,val);}};
   scr.querySelector('#dxChatSend').onclick=send;
-  scr.querySelector('#dxChatIn').onkeydown=e=>{if(e.key==='Enter')send()};
+  scr.querySelector('#dxChatIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();send();}};
+  dxScrollBottom(scr.querySelector('#dxChatBody'),false);
   return;
  }
 
@@ -9217,31 +9398,21 @@ function dxRenderApp(scr,id){
   const joined=DX.joinedGroups.includes(g.id);
   const extra=DX.groupMsgs[g.id]||[];
   const allMsgs=[...g.msgs,...extra];
+  const typName=dxTyping['gr_'+g.id]||null;
   scr.innerHTML=`<div class="dx-app dx-app-tg">
-   <div class="tghead" style="position:sticky;top:0;z-index:10">
+   <div class="tghead">
     <button type="button" class="tgback" id="dxAppBack" aria-label="Orqaga">←</button>
     <div class="tggav" style="background:linear-gradient(135deg,#059669,#10b981)">🌐</div>
-    <div class="tghinfo"><h3>${esc(g.name)}</h3><small>${g.members.length} ta AI a’zo</small></div>
+    <div class="tghinfo"><h3>${esc(g.name)}</h3><small id="dxGrStatus">${esc(typName?(typName+' yozmoqda...'):(g.members.length+' ta AI a’zo'))}</small></div>
     <button type="button" class="dx-btn ${joined?'dx-btn-soft':'dx-btn-ok'}" id="dxGrJoin" style="font-size:11px;padding:5px 10px">${joined?'Chiqish':'Qo‘shilish'}</button>
    </div>
    <div class="tgpin on" style="cursor:default">
     <div class="tgpin-bar"></div>
     <div class="tgpin-tx"><b>📌 Pin · ${esc(g.rules)}</b><span>${esc(g.pinned)}</span></div>
    </div>
-   <div class="dx-app-body">
-    <div class="dx-msgs">
-     ${allMsgs.map((m,idx)=>{
-      const ch=DX_CHARS.find(c=>c.id===m.from);
-      return `<div class="tgm ${m.from==='me'?'me':''}" style="max-width:88%">
-       ${m.from!=='me'?`<div class="tgav" style="background:${ch?ch.color:'#38bdf8'}">${ch?ch.avatar:'AI'}</div>`:''}
-       <div class="tgbub" style="${m.from==='me'?'border-radius:16px 16px 4px 16px':''}">
-        ${m.from!=='me'?`<div style="font-size:10.5px;font-weight:800;color:#5eb5f7;margin-bottom:2px">${esc(ch?ch.name:m.from)} <span class="dx-ai-tag">AI</span></div>`:''}
-        <div>${esc(m.text)}</div>
-        ${dxTrOpen['gr_'+idx]&&m.uz?`<div class="dx-tr-box">🇺🇿 ${esc(m.uz)}</div>`:''}
-        <div class="dx-msg-tools"><button type="button" class="dx-mini-t" data-gsay="${esc(m.text)}">${DX_UI.say}</button>${m.uz?`<button type="button" class="dx-mini-t" data-gtr="gr_${idx}">${DX_UI.globe}</button>`:''}</div>
-       </div>
-      </div>`;
-     }).join('')}
+   <div class="dx-app-body" id="dxGrBody">
+    <div class="dx-msgs" id="dxGrMsgBox">
+     ${dxBuildGroupMsgsHtml(g,allMsgs,typName)}
     </div>
    </div>
    <div class="dx-tgform">
@@ -9251,15 +9422,17 @@ function dxRenderApp(scr,id){
   </div>`;
   bindBack();
   scr.querySelector('#dxGrJoin').onclick=()=>{if(joined)DX.joinedGroups=DX.joinedGroups.filter(x=>x!==g.id);else DX.joinedGroups.push(g.id);dxSave();renderHandy()};
-  scr.querySelectorAll('[data-gsay]').forEach(b=>b.onclick=()=>dxSay(b.dataset.gsay));
-  scr.querySelectorAll('[data-gtr]').forEach(b=>b.onclick=()=>{dxTrOpen[b.dataset.gtr]=!dxTrOpen[b.dataset.gtr];renderHandy()});
+  dxBindGroupMsgEvents(scr,g);
   const sendGr=async()=>{
-   const inp=scr.querySelector('#dxGrIn');const v=inp.value.trim();if(!v)return;
+   const inp=scr.querySelector('#dxGrIn');const v=inp?inp.value.trim():'';if(!v)return;
+   inp.value='';inp.focus();
    const arr=DX.groupMsgs[g.id]||(DX.groupMsgs[g.id]=[]);
    arr.push({from:'me',text:v});
-   if(!joined)DX.joinedGroups.push(g.id);
-   dxSave();renderHandy();
+   if(!DX.joinedGroups.includes(g.id))DX.joinedGroups.push(g.id);
    const responder=g.members[Math.floor(Math.random()*g.members.length)]||'sophie';
+   dxTyping['gr_'+g.id]=dxGetChar(responder).name.split(' ')[0];
+   dxSave();
+   if(!dxRefreshGroupUI(g,true,true))renderHandy();
    const b=dxBrain();
    let r=null;
    if(typeof ftKey==='function'&&typeof ftGenerate==='function'&&ftKey()){
@@ -9278,13 +9451,16 @@ function dxRenderApp(scr,id){
    }
    const tp=(b&&b.getTimingProfile)?b.getTimingProfile(responder,{clock:DX.clock}):{readDelayMs:900};
    await new Promise(res=>setTimeout(res,Math.min(3000,tp.readDelayMs||900)));
+   dxTyping['gr_'+g.id]=null;
    arr.push({from:responder,text:r.de,uz:r.uz||''});
    dxSave();
-   if(cur==='handy'&&DX.activeApp==='runde'&&DX.activeSub===g.id)renderHandy();
-   else dxEmit('notify',{app:'runde',sub:g.id,title:g.name,body:dxGetChar(responder).name+': '+r.de});
+   if(cur==='handy'&&DX.activeApp==='runde'&&DX.activeSub===g.id){
+    if(!dxRefreshGroupUI(g,false,true))renderHandy();
+   }else dxEmit('notify',{app:'runde',sub:g.id,title:g.name,body:dxGetChar(responder).name+': '+r.de});
   };
   scr.querySelector('#dxGrSend').onclick=sendGr;
-  scr.querySelector('#dxGrIn').onkeydown=e=>{if(e.key==='Enter')sendGr()};
+  scr.querySelector('#dxGrIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sendGr();}};
+  dxScrollBottom(scr.querySelector('#dxGrBody'),false);
   return;
  }
 
@@ -9317,8 +9493,8 @@ function dxRenderApp(scr,id){
   scr.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{const p=DX.posts.find(x=>x.id===b.dataset.like);if(p){p.liked=!p.liked;p.likes+=p.liked?1:-1;dxSave();renderHandy()}});
   scr.querySelectorAll('[data-psay]').forEach(b=>b.onclick=()=>dxSay(b.dataset.psay));
   scr.querySelectorAll('[data-ptr]').forEach(b=>b.onclick=()=>{dxTrOpen[b.dataset.ptr]=!dxTrOpen[b.dataset.ptr];renderHandy()});
-  scr.querySelectorAll('[data-pcm]').forEach(b=>b.onclick=async()=>{
-   const pid=b.dataset.pcm;const inp=scr.querySelector(`[data-pin="${pid}"]`);
+  const submitComment=async(pid)=>{
+   const inp=scr.querySelector(`[data-pin="${pid}"]`);
    const cText=inp?inp.value.trim():'';if(!cText)return;
    const p=DX.posts.find(x=>x.id===pid);if(!p)return;
    p.comments.push({who:'Siz',text:cText});dxSave();renderHandy();
@@ -9337,7 +9513,9 @@ function dxRenderApp(scr,id){
    await new Promise(res=>setTimeout(res,1100));
    p.comments.push({who:auth.name,text:rep.de});dxSave();
    if(cur==='handy'&&DX.activeApp==='plapper')renderHandy();
-  });
+  };
+  scr.querySelectorAll('[data-pcm]').forEach(b=>b.onclick=()=>submitComment(b.dataset.pcm));
+  scr.querySelectorAll('[data-pin]').forEach(inp=>inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submitComment(inp.dataset.pin);}});
   return;
  }
 
@@ -9632,11 +9810,13 @@ function dxRenderApp(scr,id){
    </div>`).join('')}
   </div></div>`;
   bindBack();
-  scr.querySelector('#dxEvAdd').onclick=()=>{
+  const addEv=()=>{
    const v=scr.querySelector('#dxEvIn').value.trim();if(!v)return;
    dxEmit('event',{title:v,when:'Morgen, 10:00',where:'Virtual',src:'Calendy'});
    renderHandy();
   };
+  scr.querySelector('#dxEvAdd').onclick=addEv;
+  scr.querySelector('#dxEvIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addEv();}};
   return;
  }
 
