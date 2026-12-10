@@ -7281,7 +7281,7 @@ const AI_ORDER=['jahldor','odatiy','mehribon'];
 const aiHeadImg=m=>m==='mehribon'?KR_ICONS.herr_mehribon:m==='odatiy'?KR_ICONS.herr_odatiy:KR_ICONS.herr;
 let AI_ST={mood:'odatiy',stage:'pick',inputMode:'free',spicy:false,writeOpen:false,autoSpeak:true,busy:false,msgs:[],rec:null,recOn:false,sessionId:'dx_'+Math.random().toString(36).slice(2,10)};
 
-const AI_TTS_SERVER='https://klaus.vpx0114.workers.dev';
+const AI_TTS_SERVER='https://klaus-x-kappa.vercel.app';
 function aiGetTtsServer(){
  const raw=(localStorage.getItem('klaus_tts_server')||AI_TTS_SERVER||'').trim().replace(/\/+$/,'');
  if(!raw||raw.includes('YOUR-SUBDOMAIN')||raw.includes('herr-klaus.onrender.com'))return '';
@@ -7522,9 +7522,9 @@ async function aiFetchTts(text,mood,ttsUrl,tierKey){
  return p;
 }
 function aiPrewarmGreet(mood,delay=0){
+ if(!aiGetTtsServer())return;
  const m=AI_MOODS[mood];if(!m)return;
  const txt=aiBuildSpeakText({de:m.greetDe,uz:m.greetUz});if(!txt)return;
- if(!ftKey()&&!aiGetTtsServer())return;
  clearTimeout(aiPrewarmTimer);
  if(delay<=0){aiFetchTts(txt,mood);return}
  aiPrewarmTimer=setTimeout(()=>aiFetchTts(txt,mood),delay);
@@ -7604,7 +7604,10 @@ async function aiSpeak(text,msgIdx,timeoutMs=15000,ttsUrl=null,tierKey=null){
   }
  }
  setBtnTxt('Tinglash');
- aiSpeakFallback(text,m,no,mood);
+ // O'zbekcha matnni nemischa harflab o'qimaslik uchun zaxirada faqat nemischa qism o'qiladi
+ const msgObj=msgIdx!=null?AI_ST.msgs[msgIdx]:null;
+ const deOnly=(msgObj&&msgObj.de)?msgObj.de:'';
+ if(deOnly)aiSpeakFallback(deOnly,m,no,mood);
 }
 function aiStopAll(){sayStop();if(AI_ST.rec&&AI_ST.recOn){try{AI_ST.rec.stop()}catch(e){}}AI_ST.recOn=false}
 function aiResetBackendSession(){
