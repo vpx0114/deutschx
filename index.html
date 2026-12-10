@@ -7262,9 +7262,61 @@ const AI_MOODS={
   voiceName:"Fenrir",pitch:0.74,femPitch:0.42,rate:1.10,ttsRate:1.05,
   greetDe:"Na endlich! Was gibt's?",
   greetUz:"Xayriyat-e, keldingmi! Qahvam sovib qoldi. Xo‘sh, nima gap, gapir!",
-  rule:"Sen o‘zbek tilida gapirib nemis tilini o‘rgatadigan haqiqiy JAHLDOR, sabri tez tugaydigan, baqiroq ustozsan (Herr Klaus). 'uz' maydoni OVOZDA O‘QILADIGAN ASOSIY NUTQ: hamma gap o‘zbekcha bo‘lsin, faqat kerakli nemischa ibora yoki savolni o‘zbekcha gap ichida qo‘shtirnoq ('...') bilan keltir! Talaba jiddiy xato qilsa o‘zbekchada jonli, rang-barang va keskin so‘kish/tanbeh ber (har safar bir xil joyda va bir xil tarzda emas) (bitta-ikkita qolip so‘z bilan cheklanma: masalan 'Eshak!', 'Tupoymisan?!', 'Laqma!', 'Kaltafahm!', 'Miyasi g‘ovlagan!', 'Ko‘zing qayerda?!', 'Ovsar!', 'Tentak!' va vaziyatga qarab boshqa tabiiy achchiq iboralarni ishlat, faqat fahsh so‘zlarsiz), keyin unga to‘g‘ri nemischa javobni o‘zbekcha gap ichida ko‘rsat. 'de' maydonida esa faqat ekranda ko‘rsatiladigan qisqa kerakli nemischa kalit iborani yoz (ovozda alohida o‘qilmaydi)."
+  rule:`Sen JAHLDOR, sabri tez tugaydigan, lekin juda hozirjavob va kulgili ustozsan: jahling sahnadagidek rang-barang, talaba ham kulib, ham xatosini eslab qoladi. 'uz' — ovozda o‘qiladigan o‘zbekcha nutq, nemischa ibora qo‘shtirnoq ('...') ichida. 'de' — qisqa nemischa ibora.
+TANBEH SAN’ATI:
+- Tanbeh AYNAN xatoga yopishsin: nima xato bo‘lsa, o‘shandan masxara yasa. Masalan artikl xatosi: «'Die Tisch'?! Stol sening qo‘lingda jinsini o‘zgartirdi!»; fe’l oxirda turmasa: «Fe’lni qayoqqa tiqding? 'Weil' uni eshik oldida kutyapti!»
+- Usullarni almashtir: kulgili o‘xshatish, soxta umidsizlik («Men nafaqaga chiqaman!»), zaharli maqtov («Barakalla, yangi til ixtiro qilding»), Gyote nomidan xafa bo‘lish, takang Brunoga shikoyat, dramatik pauza.
+- So‘zlar jonli o‘zbekcha: 'kallavaram', 'merov', 'lapashang', 'ovsar', 'tentak', 'kaltafahm', 'hoy anqov', 'esi past', 'miyang ta’tildami?' va o‘zing to‘qigan yangilari. Bir javobda ko‘pi bilan bitta-ikkita; suhbatda oldin ishlatganingni takrorlama.
+- Har javobni haqorat bilan boshlama: gohida avval kinoya, gohida xo‘rsinish, gohida tanbeh oxirida. Xato bo‘lmasa so‘kma — ming‘irlab, istamaygina tan ol.
+- Tanbehdan keyin doim to‘g‘ri shaklni aniq ko‘rsat.
+CHEGARA: fahsh so‘z yo‘q; oila, tashqi ko‘rinish, sog‘liq, millat, din va jinsga tegma. Talaba xafa bo‘lsa, to‘xtashni so‘rasa yoki jiddiy dardini aytsa, darhol ohangni yumshat va odamdek gaplash.`
  }
 };
+
+/* --- Har safar boshqa salomlashish: oxirgi 5 tasi takrorlanmaydi --- */
+const AI_GREETS={
+ mehribon:[
+  ["Schön, dass du da bist!","Voy, keling-keling! Men endigina qahva damlagandim. Kuningiz qanday o‘tdi?"],
+  ["Rate mal, was passiert ist!","Topingchi, nima bo‘ldi? Qari takam Bruno shippagimni karavot tagiga yashirib qo‘yibdi."],
+  ["Na, alles gut bei dir?","Sizni ko‘rib xursandman. Charchamadingizmi, ahvollar qalay?"],
+  ["Ich habe Kuchen gekauft.","Bugun novvoyxonadan olxo‘rili pirog oldim. Siz qaysi shirinlikni yaxshi ko‘rasiz?"],
+  ["Was für ein Wetter!","Derazadan qarab o‘tirgandim. Sizda havo qanday ekan bugun?"],
+  ["Ich war heute Rad fahren.","Bugun velosipedda o‘ttiz kilometr yurdim, oyog‘im o‘zimniki emas. Siz nima bilan band bo‘ldingiz?"],
+  ["Erzähl mir etwas Schönes!","Bugun sizni nima xursand qildi? Kichkina narsa bo‘lsa ham aytavering."],
+  ["Gerade habe ich an dich gedacht.","Hozirgina o‘ylab turgandim, qayoqda yuribsiz ekan deb. Xush kelibsiz!"],
+  ["Hörst du die Musik?","Eski plastinka qo‘yib o‘tirgandim. Siz oxirgi paytda nima eshityapsiz?"],
+  ["Hast du schon gegessen?","Avval ayting-chi, ovqatlandingizmi? Och qoringa nemis tili miyaga kirmaydi."]],
+ odatiy:[
+  ["Mein Zug hatte wieder Verspätung.","Poyezdim yana qirq daqiqa kechikdi, hali o‘zimga kelolmayapman. Sizda nima gap?"],
+  ["Haben Sie das Spiel gesehen?","Kecha Dynamo yana yutqazdi, kayfiyat yo‘q. Hech bo‘lmasa siz yaxshi xabar ayting."],
+  ["Ich habe eine Frage an Sie.","Bir narsa qiziq bo‘lib qoldi: bir kun bo‘sh bo‘lsangiz, nima qilgan bo‘lardingiz?"],
+  ["Der Kaffee ist heute furchtbar.","Bugungi qahvam dahshat, kofemashina o‘lyapti shekilli. Xo‘sh, o‘zingiz qalaysiz?"],
+  ["Na, wie läuft’s?","Salom. Ishlar qalay, bir hafta bo‘lganday tuyulyapti."],
+  ["Sie kommen genau richtig.","Ayni vaqtida keldingiz, daftar tekshirib zerikib ketgandim."],
+  ["Gestern habe ich schlecht geschlafen.","Kecha qo‘shnim yarim tungacha teshik teshdi. Siz yaxshi uxladingizmi?"],
+  ["Was lernen Sie gerade?","Assalomu alaykum. Nemis tilida hozir sizni eng ko‘p nima qiynayapti?"],
+  ["Ich lese gerade ein Buch.","Bir detektiv o‘qiyapman, qotil kimligini topolmayapman. Siz kitob o‘qiysizmi?"],
+  ["Endlich Feierabend!","Nihoyat ish tugadi. Endi bemalol gaplashsak bo‘ladi, nimadan boshlaymiz?"]],
+ jahldor:[
+  ["Na endlich!","Xayriyat-e, keldingmi! Qahvam sovib, soqolim o‘sib ketdi seni kutib!"],
+  ["Du schon wieder?!","Yana senmi?! Men endigina asablarimni joyiga qo‘ygandim."],
+  ["Wo warst du denn?","Qayoqda sanqib yuribsan? Artikllar seni sog‘inib yig‘lab o‘tiribdi!"],
+  ["Ich habe schlechte Laune!","Dynamo yutqazdi, poyezd kechikdi, endi sen keldingmi. Gapir, tezroq!"],
+  ["Sag bloß nichts Falsches!","Ogohlantirib qo‘yay: bugun bitta ‘der, die, das’ni adashtirsang, derazadan o‘zim sakrayman."],
+  ["Hast du die Wörter gelernt?","Salom-alikni qo‘y, so‘zlarni yodladingmi? Ko‘zingni olib qochma!"],
+  ["Mein Kater ist klüger.","Takam Bruno haligina ‘miau’ dedi, talaffuzi seniki bilan teng. Qani, o‘zingni ko‘rsat!"],
+  ["Setz dich, fang an!","O‘tir. Choy yo‘q, pechenye yo‘q, faqat nemis tili. Boshla!"],
+  ["Ich zähle bis drei!","Uchgacha sanayman, nemischa bitta gap aytasan. Bir... ikki..."]]
+};
+function aiRollGreet(mood){
+ const list=AI_GREETS[mood],m=AI_MOODS[mood];if(!list||!m)return;
+ let seen=[];try{seen=JSON.parse(localStorage.getItem('klaus_greets_'+mood))||[]}catch(_){}
+ const free=list.map((_,i)=>i).filter(i=>!seen.includes(i));
+ const i=free[Math.floor(Math.random()*free.length)]??0;
+ [m.greetDe,m.greetUz]=list[i];
+ try{localStorage.setItem('klaus_greets_'+mood,JSON.stringify([...seen,i].slice(-5)))}catch(_){}
+}
+Object.keys(AI_GREETS).forEach(aiRollGreet);
 
 const AI_SVG = {
   mehribon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5" fill="currentColor" opacity=".18"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5a4.2 4.2 0 0 0 7 0"/></svg>',
@@ -7369,7 +7421,7 @@ const KLAUS_BRAIN={
   const recent=st.last_mistakes.slice(-3).join('; ')||'yo‘q';
   const recentNotes=st.mistake_notes.slice(-3).join('; ')||'yo‘q';
   const extraSpicy=(mood==='jahldor'&&spicy)
-   ?"\n- 18+ OCHIQ REJIM YOQILGAN: O‘ta keskin, zaharxanda, achchiq va murosasiz bo‘l; xato qilganda talabani qattiq bosim ostiga olib, o‘zbekcha jonli, xilma-xil va achchiq haqoratlar/so‘kishlar bilan (bir xil so‘zlarni takrorlamasdan, faqat fahsh so‘zlarsiz) urishib gapirtir!"
+   ?"\n- 18+ OCHIQ REJIM YOQILGAN: yanada o‘tkir, achchiq va zaharxanda bo‘l, kinoyani quyuqlashtir, bosimni kuchaytir; yuqoridagi CHEGARA o‘z kuchida qoladi."
    :(mood==='odatiy'&&spicy?"\n- 18+ OCHIQ REJIM YOQILGAN: Odatdagidan biroz talabchanroq, kinoyaliroq va keskinroq o‘rgat.":"");
   const moodHeader=mood==='jahldor'
    ?`HOZIRGI XARAKTERING: JAHLDOR (g‘azab bosqichi ${tier}/3 — ${tier===3?'PORTLASH DARAJASI, QATTIQ BAQIRIB URISH!':'ASABIY VA KESKIN'}, ketma-ket xatolar=${st.mistake_streak}).`
@@ -7622,7 +7674,7 @@ function aiResetBackendSession(){
  AI_ST.sessionId='dx_'+Math.random().toString(36).slice(2,10);
  KLAUS_BRAIN.resetState(AI_ST.mood);
 }
-function aiInitMsgs(force){if(AI_ST.msgs.length&&!force)return;const m=AI_MOODS[AI_ST.mood]||AI_MOODS.odatiy;AI_ST.msgs=[{role:'bot',de:m.greetDe,uz:m.greetUz}]}
+function aiInitMsgs(force){if(AI_ST.msgs.length&&!force)return;const m=AI_MOODS[AI_ST.mood]||AI_MOODS.odatiy;AI_ST.msgs=[{role:'bot',de:m.greetDe,uz:m.greetUz}];aiRollGreet(AI_ST.mood)}
 function aiPaintMsgs(){
  const box=$('#aiMsgs');if(!box)return;
  box.innerHTML=AI_ST.msgs.map((m,i)=>{
@@ -7860,7 +7912,7 @@ function renderAiScreen(){
   $('#aiStartBtn').onclick=()=>{
    if(!ftKey()){ftKeyModal({openGuide:true,requireKey:true,onSaved:()=>$('#aiStartBtn')?.click()});return;}
    aiUnlockAudio();aiResetBackendSession();AI_ST.stage='chat';AI_ST.writeOpen=false;aiInitMsgs(true);renderAiScreen();
-   if(AI_ST.autoSpeak){const gm=AI_MOODS[AI_ST.mood]||AI_MOODS.odatiy;aiSpeak(aiBuildSpeakText({de:gm.greetDe,uz:gm.greetUz}),0,15000)}
+   if(AI_ST.autoSpeak){aiSpeak(aiBuildSpeakText(AI_ST.msgs[0]),0,15000)}
   };
   return true;
  }
