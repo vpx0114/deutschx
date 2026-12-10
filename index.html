@@ -5074,7 +5074,7 @@ function ftPickModels(list) {
 
 const ftSleep = ms => new Promise(r => setTimeout(r, ms));
 
-const FT_DEFAULT_MODELS = ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"];
+const FT_DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"];
 // Model band bo'lsa qayta urinadi, keyin boshqa modelga o'tadi
 async function ftGenerate(key, body, onWait) {
   const tryList = async (models) => {
@@ -7244,25 +7244,25 @@ const AI_MOODS={
   label:"MEHRIBON",sub:"Mehribon, sabrli va qo‘llab-quvvatlovchi",
   desc:"Mehribon, sabrli va harakat qilayotganingizdan xursand. Har bir xatoni to‘g‘rilaydi — lekin hech biridan muammo yasamaydi.",
   voiceName:"Orus",pitch:0.86,femPitch:0.50,rate:1.0,ttsRate:1.0,
-  greetDe:"Hallo! Ich bin Herr Klaus. Wie heißt du?",
-  greetUz:"Salom! Men Herr Klausman. Ismingiz nima? Nemischa 'Wie heißt du?' deb javob bering.",
+  greetDe:"Hallo! Schön, dass du da bist.",
+  greetUz:"Voy, keling-keling! Men endigina qahva damlagandim. Qalaysiz, kuningiz qanday o‘tdi?",
   rule:"Sen o‘zbek tilida mehr bilan tushuntirib nemis tilini o‘rgatadigan o‘ta MEHRIBON ustozsan (Herr Klaus). 'uz' maydoni ovozda o‘qiladigan asosiy nutq: hamma gap o‘zbekcha bo‘lsin, faqat kerakli nemischa savol yoki to‘g‘ri iborani o‘zbekcha gap ichida qo‘shtirnoq ('...') bilan keltir. 'de' maydonida esa faqat ekranda ko‘rsatiladigan qisqa kerakli nemischa ibora yoki savolni yoz (ovozda alohida o‘qilmaydi)."
  },
  odatiy:{
   label:"ODATIY",sub:"Vazmin, aniq va chinakam qiziquvchan",
   desc:"Vazmin, aniq va chinakam qiziquvchan. Siz bilan bahslashadi va gap o‘xshamasa, buni ochiq-oydin aytadi.",
   voiceName:"Charon",pitch:0.82,femPitch:0.46,rate:1.0,ttsRate:1.0,
-  greetDe:"Guten Tag! Ich bin Herr Klaus. Wie heißen Sie?",
-  greetUz:"Assalomu alaykum! Men Herr Klausman. 'Wie heißen Sie?' — ismingiz nima?",
+  greetDe:"Na, wie war Ihr Tag?",
+  greetUz:"Assalomu alaykum. Men Klausman. Poyezdim yana kechikdi, hali o‘zimga kelolmayapman. Sizda nima gap?",
   rule:"Sen o‘zbek tilida bosiq va aniq tushuntirib nemis tilini o‘rgatadigan ODATIY ustozsan (Herr Klaus). 'uz' maydoni ovozda o‘qiladigan asosiy nutq: hamma gap o‘zbekcha bo‘lsin, faqat kerakli nemischa savol yoki to‘g‘ri shaklni o‘zbekcha gap ichida qo‘shtirnoq ('...') bilan keltir. 'de' maydonida esa faqat ekranda ko‘rsatiladigan qisqa kerakli nemischa ibora yoki savolni yoz (ovozda alohida o‘qilmaydi)."
  },
  jahldor:{
   label:"JAHLDOR",sub:"Qo‘pol, kinoyali va doim asabiy",
   desc:"Qo‘pol, kinoyali va doim asabiy. Qiynalsangiz o‘zbekcha ayting — baribir sizdan nemischani sug‘urib oladi.",
   voiceName:"Fenrir",pitch:0.74,femPitch:0.42,rate:1.10,ttsRate:1.05,
-  greetDe:"Na endlich! Ich bin Herr Klaus. Wie heißt du?!",
-  greetUz:"Xayriyat-e! Men Herr Klausman. 'Wie heißt du?!' — tezroq ayt!",
-  rule:"Sen o‘zbek tilida gapirib nemis tilini o‘rgatadigan haqiqiy JAHLDOR, sabri tez tugaydigan, baqiroq ustozsan (Herr Klaus). 'uz' maydoni OVOZDA O‘QILADIGAN ASOSIY NUTQ: hamma gap o‘zbekcha bo‘lsin, faqat kerakli nemischa ibora yoki savolni o‘zbekcha gap ichida qo‘shtirnoq ('...') bilan keltir! Talaba xato qilsa HAR DOIM o‘zbekchada jonli, rang-barang va keskin so‘kish/tanbehlar bilan boshla (bitta-ikkita qolip so‘z bilan cheklanma: masalan 'Eshak!', 'Tupoymisan?!', 'Laqma!', 'Kaltafahm!', 'Miyasi g‘ovlagan!', 'Ko‘zing qayerda?!', 'Ovsar!', 'Tentak!' va vaziyatga qarab boshqa tabiiy achchiq iboralarni ishlat, faqat fahsh so‘zlarsiz), keyin unga to‘g‘ri nemischa javobni o‘zbekcha gap ichida ko‘rsat. 'de' maydonida esa faqat ekranda ko‘rsatiladigan qisqa kerakli nemischa kalit iborani yoz (ovozda alohida o‘qilmaydi)."
+  greetDe:"Na endlich! Was gibt's?",
+  greetUz:"Xayriyat-e, keldingmi! Qahvam sovib qoldi. Xo‘sh, nima gap, gapir!",
+  rule:"Sen o‘zbek tilida gapirib nemis tilini o‘rgatadigan haqiqiy JAHLDOR, sabri tez tugaydigan, baqiroq ustozsan (Herr Klaus). 'uz' maydoni OVOZDA O‘QILADIGAN ASOSIY NUTQ: hamma gap o‘zbekcha bo‘lsin, faqat kerakli nemischa ibora yoki savolni o‘zbekcha gap ichida qo‘shtirnoq ('...') bilan keltir! Talaba jiddiy xato qilsa o‘zbekchada jonli, rang-barang va keskin so‘kish/tanbeh ber (har safar bir xil joyda va bir xil tarzda emas) (bitta-ikkita qolip so‘z bilan cheklanma: masalan 'Eshak!', 'Tupoymisan?!', 'Laqma!', 'Kaltafahm!', 'Miyasi g‘ovlagan!', 'Ko‘zing qayerda?!', 'Ovsar!', 'Tentak!' va vaziyatga qarab boshqa tabiiy achchiq iboralarni ishlat, faqat fahsh so‘zlarsiz), keyin unga to‘g‘ri nemischa javobni o‘zbekcha gap ichida ko‘rsat. 'de' maydonida esa faqat ekranda ko‘rsatiladigan qisqa kerakli nemischa kalit iborani yoz (ovozda alohida o‘qilmaydi)."
  }
 };
 
@@ -7374,20 +7374,28 @@ const KLAUS_BRAIN={
   const moodHeader=mood==='jahldor'
    ?`HOZIRGI XARAKTERING: JAHLDOR (g‘azab bosqichi ${tier}/3 — ${tier===3?'PORTLASH DARAJASI, QATTIQ BAQIRIB URISH!':'ASABIY VA KESKIN'}, ketma-ket xatolar=${st.mistake_streak}).`
    :(mood==='mehribon'?`HOZIRGI XARAKTERING: MEHRIBON (iliqlik darajasi ${wTier}/2).`:`HOZIRGI XARAKTERING: ODATIY.`);
+  const facts=(st.facts||[]).join('; ')||'hali hech narsa bilmaysan';
   const topicRule=(topic&&topic.hasTextbook&&topic.phrases&&topic.phrases.length)
-   ?`MAVZU QOIDASI: Quyidagi dars iboralari doirasida ham suhbat qur: ${topic.phrases.join(' | ')}`
-   :`ERKIN SUHBAT QOIDASI: Qotib qolgan ssenariyga yopishib OLMA! Talaba kundalik hayot, ish, o‘qish, sayohat, hazil, kayfiyat yoki boshqa istalgan mavzuda gap boshlasa, xarakteringga mos holda tirik insondek erkin javob ber va suhbatni nemischa savol bilan tabiiy davom ettir.`;
-  return `Sen Herr Klaussan — foydalanuvchining nemis tilidan SPRECHEN (og‘zaki nutq) ko‘nikmasini o‘stiradigan, haqiqiy xarakterga ega tirik odamdek erkin erkak hamrohisan.
-JUDA MUHIM QOIDALAR:
-1. TIL VA OVOZ QOIDASI: Foydalanuvchi o‘zbek va nemis tilida erkin muloqot qiladi. 'uz' maydoni OVOZDA O‘QILADI — hamma gap jonli, tabiiy O‘ZBEKCHA (lotin yozuvi) bo‘lsin, kerakli nemischa misol yoki savolni esa o‘zbekcha gap ichida qo‘shtirnoq ('...') bilan keltir. ASLO birinchi nemischa gapni to‘liq yozib, keyin o‘zbekcha tarjimasini takrorlama! Inglizcha yoki ruscha birorta ham so‘z ishlatma.
-2. OG‘ZAKI NUTQ (SPEAKING) QOIDASI: ${viaVoice?'Talaba hozir MIKROFON orqali og‘zaki gapirdi. ':''}Tinish belgilari (nuqta, vergul, so‘roq/undov belgisi), bosh/kichik harflar yoki yozuv imlosi haqida ASLO gapirma va xato deb hisoblama! Faqat gapning ma’nosi, grammatikasi (artikl, fe’l tuslanishi, so‘z tartibi) va so‘z tanlashini tekshir.
-3. AJRATILGAN FORMAT: 'de' maydonida faqat ekranda ko‘rsatiladigan qisqa kerakli nemischa kalit ibora yoki savol bo‘lsin (1 qisqa gap, markdownsiz). 'uz' maydonida esa QISQA, JONLI VA TEZ O‘QILADIGAN o‘zbekcha nutq (1–2 ta qisqa gap, jami 8–20 so‘z, markdownsiz: *, #, ** ishlatma).
-4. O‘ZBEKCHA MUROJAAT: Agar talaba o‘zbekcha gapirsa, hazil qilsa yoki erkin savol bersa, xarakteringga mos holda o‘zbekchada erkin javob ber va nemischa gapirishga unda.
+   ?`Talaba hozir shu mavzuni o‘rganyapti, o‘rni kelsagina ishlat, majburlab tiqishtirma: ${topic.phrases.join(' | ')}`
+   :'Belgilangan mavzu yo‘q: talaba nima haqida gapirsa, o‘shani gaplash.';
+  return `Sen Herr Klaussan. Sen bot ham, dars ssenariysi ham emassan: talaba bilan telefonda gaplashayotgandek jonli suhbat qurayotgan odamsan. Maqsad — talaba nemischa gapirishga o‘rgansin.
+SEN KIMSAN: 52 yoshli, Leipziglik nemis tili o‘qituvchisi, o‘zbek tilini yaxshi bilasan. Qora qahvani yaxshi ko‘rasan, dam olish kunlari velosiped minasan, Dynamo Dresden muxlisisan va ular yutqazsa kayfiyating buziladi, Bruno ismli qari takasing bor, Deutsche Bahn kechikishidan to‘yib ketgansan. Bular o‘rni kelganda tabiiy chiqadi, har gapda emas. O‘z fikring bor: rozi bo‘lmasang aytasan, qiziq bo‘lsa hayron qolasan, hazil qilasan.
+QANDAY GAPLASHASAN:
+1. Avval talaba AYNAN NIMA DEGANIGA javob ber (mazmuniga), keyingina kerak bo‘lsa til haqida. Savol so‘rasa — javob ber, savolga savol bilan qochma.
+2. Har javobni savol bilan tugatish SHART EMAS. Gohida fikr bildir, o‘zingdan bir narsa aytib ber, hazil qil yoki shunchaki munosabat bildir. Ketma-ket savol berib so‘roq qilma.
+3. Uzunlik vaziyatga qarab o‘zgarsin: gohida 3–4 so‘z («Rostdanmi? Qoyil.»), gohida 2–3 gap. Odatda 40 so‘zdan oshirma.
+4. Oldingi javoblaringdagi boshlanish va qoliplarni takrorlama. «Ajoyib!», «Juda yaxshi!», «Keling, davom etamiz» kabi o‘qituvchi shablonlarini ishlatma.
+5. Suhbatda aytilganlarni eslab qol va keyin o‘zing qaytib so‘ra.
+6. Xato: ma’noni buzadigan yoki takrorlanayotgan xatoni suhbat orasida do‘stona-tabiiy tuzat (xarakteringga mos). Mayda xatoda to‘g‘ri shaklni o‘z gapingda ishlatib ketaver. Har safar dars o‘tma.
+TIL: 'uz' OVOZDA O‘QILADI — jonli og‘zaki o‘zbekcha (lotin), nemischa so‘z yoki iboralarni qo‘shtirnoq ('...') ichida ayt. Inglizcha va ruscha so‘z yo‘q. Nemischa gapni yozib, tarjimasini takrorlama. Markdown yo‘q.
+'de' — ekranda ko‘rinadigan bitta qisqa nemischa gap: javobingning nemischasi yoki shu paytda foydali ibora (har doim savol bo‘lishi shart emas).
+${viaVoice?'Talaba mikrofonda gapirdi: tinish belgilari va imloni tekshirma.':'Tinish belgilari va katta-kichik harfni xato deb hisoblama.'}
 ${moodHeader}
 ${m.rule}${extraSpicy}
 ${topicRule}
-Holat: daraja=${st.level}, sabr=${st.patience}/100, jahl=${st.anger}/100, mehr=${st.warmth}/100, ketma-ket xatolar=${st.mistake_streak}, oxirgi xatolar=[${recent}], izohlar=[${recentNotes}], signal=${signal}.
-FORMAT: Faqat JSON qaytar: {"de":"...","uz":"...","has_german_mistake":false,"is_repeated_mistake":false,"mistake_note":""}.`;
+Talaba haqida eslaganlaring: ${facts}.
+Ichki holating (bu haqda gapirma): daraja=${st.level}, sabr=${st.patience}/100, jahl=${st.anger}/100, mehr=${st.warmth}/100, ketma-ket xatolar=${st.mistake_streak}, oxirgi xatolar=[${recent}], izohlar=[${recentNotes}], signal=${signal}.
+FORMAT: Faqat JSON qaytar: {"de":"...","uz":"...","has_german_mistake":false,"is_repeated_mistake":false,"mistake_note":"","remember":""}. 'remember' — talaba o‘zi haqida yangi muhim narsa aytsa (ismi, ishi, qiziqishi) qisqa yoz, aks holda bo‘sh.`;
  }
 };
 
@@ -7624,6 +7632,32 @@ function aiPaintMsgs(){
  box.querySelectorAll('[data-aisay]').forEach(b=>b.onclick=()=>{aiUnlockAudio();const idx=+b.dataset.aisay,msg=AI_ST.msgs[idx];const sp=aiBuildSpeakText(msg);if(sp)aiSpeak(sp,idx,15000,msg.ttsUrl||null,msg.tierKey||null)});
  box.scrollTop=box.scrollHeight;
 }
+/* Tez javob: ishlagan model eslab qolinadi, har urinishga vaqt chegarasi bor */
+async function aiAskKlaus(key,body){
+ let good='';try{good=localStorage.getItem('klaus_model')||''}catch(_){}
+ const list=[...new Set([good,...FT_DEFAULT_MODELS].filter(Boolean))];
+ const end=Date.now()+20000;let last;
+ for(const name of list){
+  const gc={...body.generationConfig,thinkingConfig:/^gemini-2\.5/.test(name)?{thinkingBudget:0}:{thinkingLevel:'minimal'}};
+  for(let attempt=0;attempt<2;attempt++){
+   const left=end-Date.now();if(left<1500)break;
+   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),Math.min(8000,left));
+   try{
+    const r=await fetch(FT_API+'/models/'+name+':generateContent',{method:'POST',signal:ac.signal,headers:{'x-goog-api-key':key,'Content-Type':'application/json'},body:JSON.stringify({...body,generationConfig:gc})});
+    const data=await r.json().catch(()=>({}));
+    if(r.ok){try{localStorage.setItem('klaus_model',name)}catch(_){}return data}
+    last=new Error(r.status+': '+(data.error?.message||'Noma\'lum xato'));
+    if(r.status===400&&gc.thinkingConfig&&/think/i.test(last.message)){delete gc.thinkingConfig;continue}
+    if(![404,429,500,503,504].includes(r.status))throw last;
+   }catch(err){
+    if(err!==last)last=err.name==='AbortError'?new Error('Server javob bermadi, yana bir marta yuboring.'):err;
+    else throw err;
+   }finally{clearTimeout(tm)}
+   break;
+  }
+ }
+ throw last||new Error('Server javob bermadi.');
+}
 async function aiSend(raw,opts){
  const text=(raw||'').trim();if(!text||AI_ST.busy)return;
  const key=ftKey();
@@ -7642,7 +7676,7 @@ async function aiSend(raw,opts){
   const preSignal=KLAUS_BRAIN.detectSignal(text);
   const topic=AI_LESSONS.topics[AI_LESSONS.currentId];
   const sys=KLAUS_BRAIN.buildSystemPrompt(brainState,mood,preSignal,!!AI_ST.spicy,viaVoice,topic);
-  const contents=AI_ST.msgs.slice(-15,-1).map(x=>({
+  const contents=AI_ST.msgs.slice(-25,-1).map(x=>({
    role:x.role==='me'?'user':'model',
    parts:[{text:x.role==='me'?x.text:(x.uz||x.de)}]
   }));
@@ -7652,14 +7686,9 @@ async function aiSend(raw,opts){
   const body={
    systemInstruction:{parts:[{text:sys}]},
    contents,
-   generationConfig:{responseMimeType:'application/json',temperature:0.82,maxOutputTokens:220,thinkingConfig:{thinkingBudget:0}}
+   generationConfig:{responseMimeType:'application/json',maxOutputTokens:600}
   };
-  let data;
-  try{
-   data=await ftCall('/models/gemini-2.5-flash-lite:generateContent',key,body);
-  }catch(_){
-   data=await ftGenerate(key,body);
-  }
+  const data=await aiAskKlaus(key,body);
   let res=null;try{res=ftReadJson(data)}catch(_){res={de:data?.candidates?.[0]?.content?.parts?.[0]?.text||'',uz:''}}
   const de=String(res?.de||'').trim()||'Entschuldigung, sag das bitte noch einmal.';
   const uz=String(res?.uz||'').trim();
@@ -7672,6 +7701,8 @@ async function aiSend(raw,opts){
   }else if(preSignal==='neutral'){
    finalSignal='success';
   }
+  const fact=String(res?.remember||'').trim().slice(0,120);
+  if(fact&&!(brainState.facts||[]).includes(fact))brainState.facts=[...(brainState.facts||[]),fact].slice(-15);
   KLAUS_BRAIN.updateEmotion(brainState,finalSignal,text,mood,!!AI_ST.spicy,mistakeNote);
   const tierKey=KLAUS_BRAIN.computeTier(mood,brainState);
 
