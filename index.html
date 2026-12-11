@@ -3670,12 +3670,15 @@ body:not([data-screen=sprechen]) #scBnav{display:none!important}
   background:var(--sc-bg);color:var(--sc-ink);border-radius:28px;padding:20px;
   box-shadow:0 24px 60px rgba(0,0,0,.35);
 }
-.sc-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sc-modal-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .sc-modal-head h3{margin:0;font-size:21px;font-weight:800}
 .sc-close-x{
-  width:34px;height:34px;border-radius:50%;background:#E1E5D8;color:var(--sc-ink);
-  display:flex;align-items:center;justify-content:center;font-weight:700;
+  width:44px;height:44px;flex:none;border:0;border-radius:16px;background:#0E110F;color:#C8F53C;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 4px 0 rgba(14,17,15,.22);transition:transform .12s ease,box-shadow .12s ease;
 }
+.sc-close-x:active{transform:translateY(4px);box-shadow:0 0 0 rgba(14,17,15,.22)}
+body:has(.sc-modal-backdrop) #scBnav{display:none!important}
 
 /* Redemittel */
 .sc-phrase-card{background:#222A24;border:1px solid #333F36;border-radius:16px;padding:12px;margin-bottom:8px}
@@ -11028,7 +11031,7 @@ const OPEN_LOUNGE_META = {
   levelMin: 'A1',
   levelMax: 'C1',
   format: 'Jonli audio',
-  capacity: 10,
+  capacity: 4,
   clubId: null,
   isAlwaysOpen: true,
   prompts: [
@@ -11039,9 +11042,17 @@ const OPEN_LOUNGE_META = {
   ]
 };
 
+const LOUNGE_MAX_ROOMS = 20;
+const isLounge = id => /^open_lounge(_\d+)?$/.test(id || '');
+const loungeId = n => n === 1 ? 'open_lounge' : 'open_lounge_' + n;
+function loungeMeta(id) {
+  const n = Number(id.split('_')[2]) || 1;
+  return n === 1 ? OPEN_LOUNGE_META : Object.assign({}, OPEN_LOUNGE_META, { id, title: OPEN_LOUNGE_META.title + ' ' + n });
+}
+
 function getRoomMeta(roomId) {
   if (!roomId) return null;
-  if (roomId === 'open_lounge') return OPEN_LOUNGE_META;
+  if (isLounge(roomId)) return loungeMeta(roomId);
   const ev = ST.events.find(e => e.id === roomId);
   if (ev) return ev;
   if (roomId.startsWith('club_')) {
@@ -11226,15 +11237,29 @@ const SC_ICO = {
 /* ---------- Firebase Real-Time Sync + WebRTC P2P Audio ---------- */
 let _fbEventsRef = null, _fbClubsRef = null, _fbRoomsRef = null;
 let _roomLiveUsers = {};
+let _watchedRooms = {}, _partCb = null;
 let _roomPartRef = null, _roomMsgRef = null, _roomSigRef = null;
 let _localStream = null, _peers = {}, _remoteAudios = {}, _pendingIce = {};
 let _sid = '', _roomId = '', _roomUsers = {}, _downSince = {}, _netTimer = null, _netError = '', _audioBlocked = false;
 let _roomAudRef = null, _audChildRefs = {}, _connRef = null, _connCb = null, _srvOffset = 0;
 let _actx = null, _relayNode = null, _playAt = {};
-const RELAY_AFTER_MS = 5000, RELAY_RATE = 12000;
+const RELAY_AFTER_MS = 2000, RELAY_RATE = 12000;
 /* TURN server (ixtiyoriy): sifat va tezlik uchun shu yerga qo‘shing, masalan
    { urls: 'turn:HOST:443?transport=tcp', username: '...', credential: '...' } */
 const SC_TURN = [];
+/* Yoki Metered’dagi bitta havola: 'https://NOM.metered.live/api/v1/turn/credentials?apiKey=KALIT' */
+const SC_TURN_API = '';
+let _turnLoad = null, _deaf = false;
+function loadTurn() {
+  if (!SC_TURN_API) return Promise.resolve();
+  if (!_turnLoad) {
+    const req = fetch(SC_TURN_API).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(list => { RTC_CFG.iceServers = list.concat(RTC_CFG.iceServers); })
+      .catch(() => { _turnLoad = null; });
+    _turnLoad = req;
+  }
+  return Promise.race([_turnLoad, new Promise(res => setTimeout(res, 3000))]);
+}
 const RTC_CFG = {
   iceServers: [
     ...SC_TURN,
@@ -11308,23 +11333,55 @@ function initFirebaseSprechenSync() {
       }
     });
 
-    _fbRoomsRef = FB.db.ref('sprechen_club/rooms');
-    _fbRoomsRef.on('value', snap => {
-      const val = snap.val() || {};
-      const nextMap = {};
-      Object.keys(val).forEach(rid => {
-        const pObj = (val[rid] && val[rid].participants) || {};
-        nextMap[rid] = Object.keys(pObj).map(uid => ({
-          uid,
-          name: pObj[uid].name || 'Foydalanuvchi',
-          init: (pObj[uid].name || 'F').charAt(0).toUpperCase(),
-          isMe: uid === getUid()
-        }));
-      });
-      _roomLiveUsers = nextMap;
-      if (document.body.dataset.screen === 'sprechen' && !UI_STATE.roomState) renderSprechenClub();
-    });
+    // Rules butun "rooms" bo‘limini o‘qishga ruxsat bermaydi, shuning uchun har bir xona alohida kuzatiladi
+    _fbRoomsRef = true;
+    for (let n = 1; n <= LOUNGE_MAX_ROOMS; n++) watchRoom(loungeId(n));
+    ST.clubs.forEach(c => watchRoom('club_' + c.id));
+    ST.events.forEach(e => watchRoom(e.id));
   } catch (e) {}
+}
+
+function watchRoom(roomId) {
+  if (_watchedRooms[roomId] || !isFbLive()) return;
+  _watchedRooms[roomId] = true;
+  FB.db.ref(`sprechen_club/rooms/${roomId}/participants`).on('value', snap => {
+    const val = snap.val() || {};
+    _roomLiveUsers[roomId] = Object.keys(val).map(uid => ({
+      uid,
+      name: val[uid].name || 'Foydalanuvchi',
+      init: (val[uid].name || 'F').charAt(0).toUpperCase(),
+      isMe: uid === getUid()
+    }));
+    if (document.body.dataset.screen === 'sprechen' && !UI_STATE.roomState) renderSprechenClub();
+  }, () => { delete _watchedRooms[roomId]; });
+}
+const roomOthers = id => (_roomLiveUsers[id] || []).filter(p => p.uid !== getUid()).length;
+function freeLounge() {
+  for (let n = 1; n <= LOUNGE_MAX_ROOMS; n++) {
+    if (roomOthers(loungeId(n)) < OPEN_LOUNGE_META.capacity) return loungeId(n);
+  }
+  return null;
+}
+function visibleLounges() {
+  const free = freeLounge();
+  const ids = [];
+  for (let n = 1; n <= LOUNGE_MAX_ROOMS; n++) {
+    const id = loungeId(n);
+    if (n === 1 || id === free || (_roomLiveUsers[id] || []).length) ids.push(id);
+  }
+  return ids;
+}
+/* Ikki kishi bir vaqtda kirib qolsa, ortiqchasi keyingi bo‘sh xonaga o‘tadi */
+function moveToFreeLounge() {
+  const rs = UI_STATE.roomState;
+  const next = freeLounge();
+  if (!rs || !next || next === rs.eventId) return;
+  cleanupRoomConnections();
+  rs.eventId = next;
+  rs.liveParticipants = [];
+  rs.messages = [];
+  scToast('Xona to‘ldi — yangi xonaga o‘tdingiz');
+  enterLiveRoom();
 }
 
 function cleanupRoomConnections() {
@@ -11334,7 +11391,7 @@ function cleanupRoomConnections() {
   if (_netTimer) { clearInterval(_netTimer); _netTimer = null; }
   stopRelayCapture();
   if (_connRef) { try { _connRef.off('value', _connCb); } catch (e) {} _connRef = null; }
-  if (_roomPartRef) { try { _roomPartRef.off(); } catch (e) {} _roomPartRef = null; }
+  if (_roomPartRef) { try { _roomPartRef.off('value', _partCb); } catch (e) {} _roomPartRef = null; }
   if (_roomMsgRef) { try { _roomMsgRef.off(); } catch (e) {} _roomMsgRef = null; }
   if (_roomSigRef) { try { _roomSigRef.off(); } catch (e) {} _roomSigRef = null; }
   if (_roomAudRef) {
@@ -11350,7 +11407,7 @@ function cleanupRoomConnections() {
   }
   Object.keys(_peers).concat(Object.keys(_remoteAudios)).forEach(dropPeer);
   _peers = {}; _pendingIce = {}; _remoteAudios = {}; _roomUsers = {}; _downSince = {}; _playAt = {};
-  _netError = ''; _audioBlocked = false;
+  _netError = ''; _audioBlocked = false; _deaf = false;
   if (_localStream) {
     try { _localStream.getTracks().forEach(t => t.stop()); } catch (e) {}
     _localStream = null;
@@ -11405,6 +11462,7 @@ function createPeerConnection(eventId, remoteUid, remoteSid, isInitiator) {
       aud = document.createElement('audio');
       aud.autoplay = true;
       aud.playsInline = true;
+      aud.muted = _deaf;
       aud.setAttribute('playsinline', '');
       document.body.appendChild(aud);
       _remoteAudios[remoteUid] = aud;
@@ -11458,14 +11516,14 @@ function otherUsers() { return Object.keys(_roomUsers).filter(uid => uid !== get
 function needsRelay(uid) { return !isDirect(uid) && !!_downSince[uid] && Date.now() - _downSince[uid] > RELAY_AFTER_MS; }
 
 function netStatusText() {
-  if (!isFbLive()) return '⚠️ Ovozli suhbat uchun Gmail hisobingiz bilan kiring';
-  if (_netError) return '⚠️ ' + _netError;
-  if (!_localStream) return '⚠️ Mikrofonga ruxsat berilmagan — sizni eshitishmaydi';
-  if (_audioBlocked) return '🔈 Ovozni yoqish uchun ekranga bir marta bosing';
+  if (!isFbLive()) return 'Qo‘ng‘iroq uchun Gmail hisobingiz bilan kiring';
+  if (_netError) return _netError;
+  if (!_localStream) return 'Mikrofonga ruxsat berilmagan — sizni eshitishmaydi';
+  if (_audioBlocked) return 'Ovozni yoqish uchun ekranga bir marta bosing';
   const others = otherUsers();
   if (!others.length) return 'Suhbatdosh kutilmoqda…';
-  if (others.some(needsRelay)) return '🟡 Ulandi (server orqali, biroz kechikadi)';
-  if (others.every(isDirect)) return '🟢 Ulandi';
+  if (others.some(needsRelay)) return 'Ulandi · server orqali';
+  if (others.every(isDirect)) return 'Ulandi';
   return 'Ulanmoqda…';
 }
 function updateNetStatus() {
@@ -11509,7 +11567,7 @@ function startRelayCapture() {
   if (!ctx) return;
   const eventId = _roomId, mySid = _sid;
   const src = ctx.createMediaStreamSource(_localStream);
-  const node = ctx.createScriptProcessor(4096, 1, 1);
+  const node = ctx.createScriptProcessor(1024, 1, 1);
   const mute = ctx.createGain();
   mute.gain.value = 0;
   const ratio = ctx.sampleRate / RELAY_RATE;
@@ -11524,14 +11582,14 @@ function startRelayCapture() {
       buf.push(sum / (b - a));
     }
     pos -= inp.length;
-    if (buf.length < RELAY_RATE * 0.35) return;
+    if (buf.length < RELAY_RATE * 0.12) return;
     const chunk = buf; buf = [];
     const rms = Math.sqrt(chunk.reduce((s, v) => s + v * v, 0) / chunk.length);
-    if (rms > 0.006) hang = 2; else if (hang > 0) hang--; else return;
+    if (rms > 0.006) hang = 5; else if (hang > 0) hang--; else return;
     if (!otherUsers().some(needsRelay)) return;
     let bin = '';
     for (let i = 0; i < chunk.length; i++) bin += String.fromCharCode(muEncode(chunk[i]));
-    FB.db.ref(`sprechen_club/audio/${eventId}/${getUid()}/c${seq % 15}`)
+    FB.db.ref(`sprechen_club/audio/${eventId}/${getUid()}/c${seq % 40}`)
       .set({ d: btoa(bin), n: seq, sid: mySid, ts: firebase.database.ServerValue.TIMESTAMP })
       .catch(netDenied);
     seq++;
@@ -11546,7 +11604,7 @@ function stopRelayCapture() {
   _relayNode = null;
 }
 function playRelayChunk(uid, c) {
-  if (!c || !c.d || !_roomUsers[uid] || _roomUsers[uid].sid !== c.sid || isDirect(uid)) return;
+  if (_deaf || !c || !c.d || !_roomUsers[uid] || _roomUsers[uid].sid !== c.sid || isDirect(uid)) return;
   if (Math.abs(Date.now() + _srvOffset - c.ts) > 6000) return;
   const ctx = ensureAudioCtx();
   if (!ctx) return;
@@ -11558,7 +11616,8 @@ function playRelayChunk(uid, c) {
   node.buffer = ab;
   node.connect(ctx.destination);
   let at = _playAt[uid] || 0;
-  if (at < ctx.currentTime || at - ctx.currentTime > 1.5) at = ctx.currentTime + 0.15;
+  if (at - ctx.currentTime > 0.5) return; // navbat yig‘ilib qolsa, kechikmaslik uchun tashlab yuboramiz
+  if (at < ctx.currentTime) at = ctx.currentTime + 0.08;
   node.start(at);
   _playAt[uid] = at + ab.duration;
 }
@@ -11568,6 +11627,7 @@ function connectLiveRoomRealtime(eventId) {
   const myUid = getUid();
   const myName = ST.profile.name;
   const mySid = Math.random().toString(36).slice(2, 10);
+  const joinedAt = Date.now();
   _sid = mySid; _roomId = eventId;
   const partPath = `sprechen_club/rooms/${eventId}/participants`;
   const sigRef = FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${myUid}`);
@@ -11587,9 +11647,13 @@ function connectLiveRoomRealtime(eventId) {
     }, netDenied);
 
     _roomPartRef = FB.db.ref(partPath);
-    _roomPartRef.on('value', snap => {
+    _partCb = _roomPartRef.on('value', snap => {
       const val = snap.val() || {};
-      if (!UI_STATE.roomState || UI_STATE.roomState.eventId !== eventId) return;
+      if (_sid !== mySid || !UI_STATE.roomState || UI_STATE.roomState.eventId !== eventId) return;
+      if (isLounge(eventId) && val[myUid] && Date.now() - joinedAt < 5000) {
+        const order = Object.keys(val).sort((x, y) => (val[x].ts || 0) - (val[y].ts || 0) || (x < y ? -1 : 1));
+        if (order.indexOf(myUid) >= OPEN_LOUNGE_META.capacity) { setTimeout(() => { if (_sid === mySid) moveToFreeLounge(); }, 0); return; }
+      }
       _roomUsers = val;
       UI_STATE.roomState.liveParticipants = Object.keys(val).map(uid => ({
         uid, name: val[uid].name || 'Foydalanuvchi', init: val[uid].init || 'U',
@@ -11636,7 +11700,7 @@ function connectLiveRoomRealtime(eventId) {
       const val = snap.val() || {};
       if (!UI_STATE.roomState || UI_STATE.roomState.eventId !== eventId) return;
       UI_STATE.roomState.messages = Object.values(val).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-      if (UI_STATE.roomState.step === 'live' && UI_STATE.roomState.panelTab === 'chat') renderSprechenClub();
+      if (UI_STATE.roomState.step === 'live') renderSprechenClub();
     });
   });
 }
@@ -11689,8 +11753,8 @@ function openScModal(title, bodyHtml) {
     <div class="sc-modal-backdrop" id="scModalBg">
       <div class="sc-modal-box" role="dialog" aria-modal="true">
         <div class="sc-modal-head">
+          <button type="button" class="sc-close-x" id="scModalClose" aria-label="Orqaga qaytish"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
           <h3>${scEsc(title)}</h3>
-          <button type="button" class="sc-close-x" id="scModalClose" aria-label="Yopish">✕</button>
         </div>
         <div id="scModalBody">${bodyHtml}</div>
       </div>
@@ -11801,6 +11865,7 @@ function startMicTest() {
 }
 
 function openRoomLobby(eventId) {
+  if (isLounge(eventId) && roomOthers(eventId) >= OPEN_LOUNGE_META.capacity) eventId = freeLounge() || eventId;
   const ev = getRoomMeta(eventId);
   if (!ev) return;
   stopMicTest();
@@ -11827,6 +11892,11 @@ function enterLiveRoom() {
   const rs = UI_STATE.roomState;
   if (!rs) return;
   if (!ST.profile.rulesAccepted) { scToast('Avval xona qoidalarini tasdiqlang'); return; }
+  if (isLounge(rs.eventId) && roomOthers(rs.eventId) >= OPEN_LOUNGE_META.capacity) {
+    const next = freeLounge();
+    if (!next) { scToast('Hamma xonalar to‘la, birozdan so‘ng urinib ko‘ring'); return; }
+    rs.eventId = next;
+  }
   stopMicTest();
   ensureAudioCtx(); // brauzer ovozni faqat bosish paytida ochishga ruxsat beradi
   rs.step = 'live';
@@ -11834,7 +11904,7 @@ function enterLiveRoom() {
     if (_localStream) {
       _localStream.getAudioTracks().forEach(t => { t.enabled = rs.micOn; });
     }
-    connectLiveRoomRealtime(rs.eventId);
+    loadTurn().then(() => { if (UI_STATE.roomState === rs && rs.step === 'live') connectLiveRoomRealtime(rs.eventId); });
     if (rs.intervalId) clearInterval(rs.intervalId);
     rs.intervalId = setInterval(() => {
       if (!UI_STATE.roomState || UI_STATE.roomState.step !== 'live') return;
@@ -12087,22 +12157,12 @@ function openProfileModal() {
 }
 
 /* ---------- Screen Renderers ---------- */
-function renderDiscoverTab() {
-  const lounge = OPEN_LOUNGE_META;
-  const liveInLounge = _roomLiveUsers['open_lounge'] || [];
+function loungeCard(id, idx) {
+  const lounge = loungeMeta(id);
+  const liveInLounge = _roomLiveUsers[id] || [];
   const liveCount = liveInLounge.length;
+  const full = roomOthers(id) >= lounge.capacity;
   const pct = Math.min(100, Math.round((liveCount / lounge.capacity) * 100));
-
-  const wgHours = Math.max(1, Number(ST.profile.weeklyGoal) || 2);
-  const wgMins = wgHours * 60;
-  const wMins = Number(ST.weeklyMinutes != null ? ST.weeklyMinutes : ST.speakingMinutes) || 0;
-  const dailyGoalMins = Math.max(5, Math.round(wgMins / 7));
-  const _td = new Date().toISOString().slice(0, 10);
-  const todayMins = (ST.dailyMinutes && ST.dailyMinutes.date === _td) ? (Number(ST.dailyMinutes.mins) || 0) : 0;
-  const filledSegs = Math.min(7, Math.floor((wMins / wgMins) * 7));
-  const bars = Array.from({ length: 7 }, (_, i) => `<span class="sc-goal-seg ${i < filledSegs ? 'fill' : ''}"></span>`).join('');
-  const wHoursText = wMins >= 60 ? `${(wMins / 60).toFixed(1).replace(/\.0$/, '')} soat` : `${wMins} daq`;
-
   return `
     <!-- Always-Open Live Lounge Hero (No Fixed Time) -->
     <div class="sc-hero">
@@ -12126,7 +12186,7 @@ function renderDiscoverTab() {
         <div class="sc-seat-bar-wrap">
           <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600">
             <span style="color:var(--sc-dark-muted)">Xonadagilar</span>
-            <span style="color:var(--sc-lime)">${liveCount} onlayn</span>
+            <span style="color:var(--sc-lime)">${liveCount}/${lounge.capacity} onlayn</span>
           </div>
           <div class="sc-seat-progress"><div class="sc-seat-progress-fill" style="width:${Math.max(liveCount ? 16 : 0, pct)}%"></div></div>
           <div class="sc-av-stack">
@@ -12138,10 +12198,26 @@ function renderDiscoverTab() {
       </div>
 
       <div class="sc-btn-row">
-        <button type="button" class="sc-btn-lime" data-sc-lobby="open_lounge">Suhbatga kirish</button>
-        <button type="button" class="sc-btn-outline-dark" id="scGoEventsBtn">Eventlar</button>
+        <button type="button" class="sc-btn-lime" data-sc-lobby="${id}">${full ? 'To‘la — boshqasiga kirish' : 'Suhbatga kirish'}</button>
+        ${idx === 0 ? '<button type="button" class="sc-btn-outline-dark" id="scGoEventsBtn">Eventlar</button>' : ''}
       </div>
     </div>
+  `;
+}
+
+function renderDiscoverTab() {
+  const wgHours = Math.max(1, Number(ST.profile.weeklyGoal) || 2);
+  const wgMins = wgHours * 60;
+  const wMins = Number(ST.weeklyMinutes != null ? ST.weeklyMinutes : ST.speakingMinutes) || 0;
+  const dailyGoalMins = Math.max(5, Math.round(wgMins / 7));
+  const _td = new Date().toISOString().slice(0, 10);
+  const todayMins = (ST.dailyMinutes && ST.dailyMinutes.date === _td) ? (Number(ST.dailyMinutes.mins) || 0) : 0;
+  const filledSegs = Math.min(7, Math.floor((wMins / wgMins) * 7));
+  const bars = Array.from({ length: 7 }, (_, i) => `<span class="sc-goal-seg ${i < filledSegs ? 'fill' : ''}"></span>`).join('');
+  const wHoursText = wMins >= 60 ? `${(wMins / 60).toFixed(1).replace(/\.0$/, '')} soat` : `${wMins} daq`;
+
+  return `
+    ${visibleLounges().map(loungeCard).join('')}
 
     <!-- Weekly & Daily Goal Card (Hours -> Daily Target) -->
     <div class="sc-goal-card" id="scGoalJump">
@@ -12317,43 +12393,7 @@ function renderRoomView() {
   const s = String(rs.timerSec % 60).padStart(2, '0');
 
   let panelHtml = '';
-  if (rs.panelTab === 'topic') {
-    panelHtml = `
-      <div style="font-size:12px;font-weight:700;color:var(--sc-lime);margin-bottom:6px">MAVZU · ${scEsc(ev.type)}</div>
-      <div style="font-size:14px;color:#D4DDD6;margin-bottom:12px">${scEsc(ev.desc)}</div>
-      ${ev.prompts.map((pr, idx) => `
-        <div data-sc-prompt="${idx}" style="padding:10px 12px;border-radius:14px;margin-bottom:6px;cursor:pointer;background:${rs.highlightedPrompt === idx ? 'rgba(200,245,60,.16)' : '#222A24'};border:1px solid ${rs.highlightedPrompt === idx ? 'var(--sc-lime)' : '#303B33'}">
-          <div style="font-size:13.5px;color:#fff">${idx + 1}. ${scEsc(pr)}</div>
-        </div>
-      `).join('')}
-    `;
-  } else if (rs.panelTab === 'redemittel') {
-    const lvls = ['Hammasi', 'A1–A2', 'B1', 'B2–C1'];
-    panelHtml = `
-      <div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:10px">
-        ${lvls.map(l => `<button type="button" class="sc-phrase-btn ${rs.redemittelLvl === l ? 'lime' : ''}" data-sc-rlvl="${l}">${l}</button>`).join('')}
-      </div>
-      ${REDEMITTEL_CATEGORIES.map(cat => {
-        const phs = cat.phrases.filter(p => rs.redemittelLvl === 'Hammasi' || p.lvl === rs.redemittelLvl);
-        if (!phs.length) return '';
-        return `
-          <div style="margin-bottom:12px">
-            <div style="font-size:12px;font-weight:800;color:var(--sc-lime);margin-bottom:6px">${scEsc(cat.name)} · ${scEsc(cat.uz)}</div>
-            ${phs.map(p => `
-              <div class="sc-phrase-card">
-                <div class="sc-phrase-de">${scEsc(p.de)}</div>
-                <div class="sc-phrase-uz">${scEsc(p.uz)} (${scEsc(p.lvl)})</div>
-                <div class="sc-phrase-actions">
-                  <button type="button" class="sc-phrase-btn" data-sc-copy="${scEsc(p.de)}">${SC_ICO.copy(14)} Nusxalash</button>
-                  <button type="button" class="sc-phrase-btn lime" data-sc-sendchat="${scEsc(p.de)}">${SC_ICO.chat(14)} Chatga</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      }).join('')}
-    `;
-  } else {
+  {
     panelHtml = `
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">
         ${rs.messages.length ? rs.messages.map(msg => `
@@ -12397,11 +12437,7 @@ function renderRoomView() {
       </div>
 
       <div class="sc-room-panels">
-        <div class="sc-room-tabs">
-          <button type="button" class="${rs.panelTab === 'topic' ? 'on' : ''}" data-sc-rtab="topic">Mavzu</button>
-          <button type="button" class="${rs.panelTab === 'redemittel' ? 'on' : ''}" data-sc-rtab="redemittel">Redemittel</button>
-          <button type="button" class="${rs.panelTab === 'chat' ? 'on' : ''}" data-sc-rtab="chat">Chat (${rs.messages.length})</button>
-        </div>
+        <div class="sc-room-tabs"><button type="button" class="on">Chat (${rs.messages.length})</button></div>
         <div class="sc-room-body">${panelHtml}</div>
       </div>
 
