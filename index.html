@@ -11228,9 +11228,16 @@ let _fbEventsRef = null, _fbClubsRef = null, _fbRoomsRef = null;
 let _roomLiveUsers = {};
 let _roomPartRef = null, _roomMsgRef = null, _roomSigRef = null;
 let _localStream = null, _peers = {}, _remoteAudios = {}, _pendingIce = {};
-let _roomJoinTs = 0;
+let _sid = '', _roomId = '', _roomUsers = {}, _downSince = {}, _netTimer = null, _netError = '', _audioBlocked = false;
+let _roomAudRef = null, _audChildRefs = {}, _connRef = null, _connCb = null, _srvOffset = 0;
+let _actx = null, _relayNode = null, _playAt = {};
+const RELAY_AFTER_MS = 5000, RELAY_RATE = 12000;
+/* TURN server (ixtiyoriy): sifat va tezlik uchun shu yerga qo‘shing, masalan
+   { urls: 'turn:HOST:443?transport=tcp', username: '...', credential: '...' } */
+const SC_TURN = [];
 const RTC_CFG = {
   iceServers: [
+    ...SC_TURN,
     { urls: 'stun:stun.l.google.com:19302' },
     { urls: 'stun:stun1.l.google.com:19302' },
     { urls: 'stun:stun2.l.google.com:19302' },
@@ -11239,6 +11246,8 @@ const RTC_CFG = {
   iceCandidatePoolSize: 4
 };
 function resumeRemoteAudios() {
+  _audioBlocked = false;
+  if (_actx && _actx.state === 'suspended') _actx.resume().catch(() => {});
   Object.keys(_remoteAudios).forEach(pid => {
     const aud = _remoteAudios[pid];
     if (aud && aud.paused && aud.srcObject) {
@@ -11319,21 +11328,41 @@ function initFirebaseSprechenSync() {
 }
 
 function cleanupRoomConnections() {
+  const wasInRoom = !!_sid;
+  const eventId = _sid && _roomId;
+  _sid = ''; _roomId = '';
+  if (_netTimer) { clearInterval(_netTimer); _netTimer = null; }
+  stopRelayCapture();
+  if (_connRef) { try { _connRef.off('value', _connCb); } catch (e) {} _connRef = null; }
   if (_roomPartRef) { try { _roomPartRef.off(); } catch (e) {} _roomPartRef = null; }
   if (_roomMsgRef) { try { _roomMsgRef.off(); } catch (e) {} _roomMsgRef = null; }
   if (_roomSigRef) { try { _roomSigRef.off(); } catch (e) {} _roomSigRef = null; }
-  if (isFbLive() && UI_STATE.roomState) {
-    try { FB.db.ref(`sprechen_club/rooms/${UI_STATE.roomState.eventId}/participants/${getUid()}`).remove(); } catch (e) {}
-    try { FB.db.ref(`sprechen_club/rooms/${UI_STATE.roomState.eventId}/signals/${getUid()}`).remove(); } catch (e) {}
+  if (_roomAudRef) {
+    try { _roomAudRef.off(); } catch (e) {}
+    Object.keys(_audChildRefs).forEach(k => { try { _audChildRefs[k].off(); } catch (e) {} });
+    _roomAudRef = null; _audChildRefs = {};
   }
-  Object.keys(_peers).forEach(pid => { try { _peers[pid].close(); } catch (e) {} });
-  _peers = {};
-  _pendingIce = {};
-  Object.keys(_remoteAudios).forEach(pid => { try { _remoteAudios[pid].srcObject = null; _remoteAudios[pid].remove(); } catch (e) {} });
-  _remoteAudios = {};
+  if (wasInRoom && isFbLive()) {
+    const me = getUid();
+    ['rooms/' + eventId + '/participants/', 'rooms/' + eventId + '/signals/', 'audio/' + eventId + '/'].forEach(p => {
+      try { FB.db.ref('sprechen_club/' + p + me).remove().catch(() => {}); } catch (e) {}
+    });
+  }
+  Object.keys(_peers).concat(Object.keys(_remoteAudios)).forEach(dropPeer);
+  _peers = {}; _pendingIce = {}; _remoteAudios = {}; _roomUsers = {}; _downSince = {}; _playAt = {};
+  _netError = ''; _audioBlocked = false;
   if (_localStream) {
     try { _localStream.getTracks().forEach(t => t.stop()); } catch (e) {}
     _localStream = null;
+  }
+}
+
+function dropPeer(pid) {
+  if (_peers[pid]) { try { _peers[pid].close(); } catch (e) {} delete _peers[pid]; }
+  delete _pendingIce[pid];
+  if (_remoteAudios[pid]) {
+    try { _remoteAudios[pid].srcObject = null; _remoteAudios[pid].remove(); } catch (e) {}
+    delete _remoteAudios[pid];
   }
 }
 
@@ -11341,51 +11370,41 @@ function flushPendingIce(remoteUid, pc) {
   const q = _pendingIce[remoteUid];
   if (!q || !q.length || !pc || !pc.remoteDescription || !pc.remoteDescription.type) return;
   _pendingIce[remoteUid] = [];
-  q.forEach(c => {
-    pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {});
-  });
+  q.forEach(c => { pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
 }
 
-function createPeerConnection(eventId, remoteUid, isInitiator) {
+function sendSignal(eventId, remoteUid, remoteSid, data) {
+  FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${remoteUid}`)
+    .push(Object.assign({ from: getUid(), sid: _sid, to: remoteSid }, data))
+    .catch(netDenied);
+}
+
+function createPeerConnection(eventId, remoteUid, remoteSid, isInitiator) {
   if (typeof RTCPeerConnection === 'undefined') return null;
-  if (_peers[remoteUid] && _peers[remoteUid].connectionState !== 'closed' && _peers[remoteUid].iceConnectionState !== 'failed') {
-    return _peers[remoteUid];
-  }
-  if (_peers[remoteUid]) {
-    try { _peers[remoteUid].close(); } catch (e) {}
-    delete _peers[remoteUid];
-  }
+  if (_peers[remoteUid] && _peers[remoteUid]._sid === remoteSid) return _peers[remoteUid];
+  dropPeer(remoteUid);
   const pc = new RTCPeerConnection(RTC_CFG);
+  pc._sid = remoteSid;
   _peers[remoteUid] = pc;
-  _pendingIce[remoteUid] = _pendingIce[remoteUid] || [];
+  _pendingIce[remoteUid] = [];
 
   const hasLiveAudio = _localStream && _localStream.getAudioTracks().some(t => t.readyState === 'live');
   if (hasLiveAudio) {
     _localStream.getTracks().forEach(track => pc.addTrack(track, _localStream));
-  } else if (typeof pc.addTransceiver === 'function') {
+  } else if (isInitiator && typeof pc.addTransceiver === 'function') {
     pc.addTransceiver('audio', { direction: 'recvonly' });
   }
 
   pc.onicecandidate = (e) => {
-    if (e.candidate && isFbLive()) {
-      FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${remoteUid}`).push({
-        from: getUid(), type: 'ice', candidate: e.candidate.toJSON(), ts: Date.now()
-      }).catch(() => {});
-    }
+    if (e.candidate && isFbLive() && _sid) sendSignal(eventId, remoteUid, remoteSid, { type: 'ice', candidate: e.candidate.toJSON() });
   };
-  pc.oniceconnectionstatechange = () => {
-    if (pc.iceConnectionState === 'failed' && isInitiator && typeof pc.restartIce === 'function') {
-      try { pc.restartIce(); } catch (e) {}
-    }
-  };
+  pc.onconnectionstatechange = () => updateNetStatus();
   pc.ontrack = (e) => {
     let aud = _remoteAudios[remoteUid];
     if (!aud) {
       aud = document.createElement('audio');
       aud.autoplay = true;
       aud.playsInline = true;
-      aud.muted = false;
-      aud.volume = 1.0;
       aud.setAttribute('playsinline', '');
       document.body.appendChild(aud);
       _remoteAudios[remoteUid] = aud;
@@ -11394,102 +11413,231 @@ function createPeerConnection(eventId, remoteUid, isInitiator) {
     if (aud.srcObject !== stream) aud.srcObject = stream;
     const playPromise = aud.play();
     if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {});
+      playPromise.catch(err => { if (err && err.name === 'NotAllowedError') { _audioBlocked = true; updateNetStatus(); } });
     }
   };
   if (isInitiator && isFbLive()) {
     pc.createOffer().then(offer => pc.setLocalDescription(offer)).then(() => {
-      FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${remoteUid}`).push({
-        from: getUid(), type: 'offer', sdp: pc.localDescription.toJSON(), ts: Date.now()
-      }).catch(() => {});
+      sendSignal(eventId, remoteUid, remoteSid, { type: 'offer', sdp: pc.localDescription.toJSON() });
     }).catch(() => {});
   }
   return pc;
+}
+
+function handleSignal(eventId, sig) {
+  if (!sig || !sig.from || sig.from === getUid() || sig.to !== _sid) return;
+  const pc = createPeerConnection(eventId, sig.from, sig.sid, false);
+  if (!pc) return;
+  if (sig.type === 'offer') {
+    pc.setRemoteDescription(new RTCSessionDescription(sig.sdp))
+      .then(() => { flushPendingIce(sig.from, pc); return pc.createAnswer(); })
+      .then(ans => pc.setLocalDescription(ans))
+      .then(() => sendSignal(eventId, sig.from, sig.sid, { type: 'answer', sdp: pc.localDescription.toJSON() }))
+      .catch(() => {});
+  } else if (sig.type === 'answer') {
+    if (pc.signalingState === 'have-local-offer') {
+      pc.setRemoteDescription(new RTCSessionDescription(sig.sdp))
+        .then(() => flushPendingIce(sig.from, pc))
+        .catch(() => {});
+    }
+  } else if (sig.type === 'ice' && sig.candidate) {
+    if (pc.remoteDescription && pc.remoteDescription.type) {
+      pc.addIceCandidate(new RTCIceCandidate(sig.candidate)).catch(() => {});
+    } else {
+      _pendingIce[sig.from].push(sig.candidate);
+    }
+  }
+}
+
+/* ---------- Ulanish holati ---------- */
+function isDirect(uid) {
+  const pc = _peers[uid];
+  return !!pc && (pc.connectionState === 'connected' || pc.iceConnectionState === 'connected' || pc.iceConnectionState === 'completed');
+}
+function otherUsers() { return Object.keys(_roomUsers).filter(uid => uid !== getUid()); }
+function needsRelay(uid) { return !isDirect(uid) && !!_downSince[uid] && Date.now() - _downSince[uid] > RELAY_AFTER_MS; }
+
+function netStatusText() {
+  if (!isFbLive()) return '⚠️ Ovozli suhbat uchun Gmail hisobingiz bilan kiring';
+  if (_netError) return '⚠️ ' + _netError;
+  if (!_localStream) return '⚠️ Mikrofonga ruxsat berilmagan — sizni eshitishmaydi';
+  if (_audioBlocked) return '🔈 Ovozni yoqish uchun ekranga bir marta bosing';
+  const others = otherUsers();
+  if (!others.length) return 'Suhbatdosh kutilmoqda…';
+  if (others.some(needsRelay)) return '🟡 Ulandi (server orqali, biroz kechikadi)';
+  if (others.every(isDirect)) return '🟢 Ulandi';
+  return 'Ulanmoqda…';
+}
+function updateNetStatus() {
+  const el = document.getElementById('scNetStatus');
+  if (el) el.textContent = netStatusText();
+}
+function netDenied(err) {
+  if (err && /permission/i.test(String(err.code || err.message))) {
+    _netError = 'Firebase Rules “sprechen_club” ga ruxsat bermayapti';
+    updateNetStatus();
+  }
+}
+function netTick() {
+  otherUsers().forEach(uid => {
+    if (isDirect(uid)) delete _downSince[uid];
+    else if (!_downSince[uid]) _downSince[uid] = Date.now();
+  });
+  if (otherUsers().some(needsRelay)) startRelayCapture();
+  updateNetStatus();
+}
+
+/* ---------- Zaxira yo‘l: P2P ulanmasa, ovoz Firebase orqali uzatiladi ---------- */
+function ensureAudioCtx() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!_actx || _actx.state === 'closed') _actx = new AC();
+  if (_actx.state === 'suspended') _actx.resume().catch(() => {});
+  return _actx;
+}
+function muEncode(x) {
+  const s = Math.max(-1, Math.min(1, x));
+  return Math.round((Math.sign(s) * Math.log1p(255 * Math.abs(s)) / Math.log(256) + 1) * 127.5);
+}
+function muDecode(b) {
+  const y = b / 127.5 - 1;
+  return Math.sign(y) * (Math.pow(256, Math.abs(y)) - 1) / 255;
+}
+function startRelayCapture() {
+  if (_relayNode || !_localStream || !_sid) return;
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  const eventId = _roomId, mySid = _sid;
+  const src = ctx.createMediaStreamSource(_localStream);
+  const node = ctx.createScriptProcessor(4096, 1, 1);
+  const mute = ctx.createGain();
+  mute.gain.value = 0;
+  const ratio = ctx.sampleRate / RELAY_RATE;
+  let buf = [], seq = 0, hang = 0, pos = 0;
+  node.onaudioprocess = (e) => {
+    if (_sid !== mySid) return;
+    const inp = e.inputBuffer.getChannelData(0);
+    for (; pos < inp.length; pos += ratio) {
+      const a = Math.floor(pos), b = Math.min(inp.length, Math.max(a + 1, Math.floor(pos + ratio)));
+      let sum = 0;
+      for (let i = a; i < b; i++) sum += inp[i];
+      buf.push(sum / (b - a));
+    }
+    pos -= inp.length;
+    if (buf.length < RELAY_RATE * 0.35) return;
+    const chunk = buf; buf = [];
+    const rms = Math.sqrt(chunk.reduce((s, v) => s + v * v, 0) / chunk.length);
+    if (rms > 0.006) hang = 2; else if (hang > 0) hang--; else return;
+    if (!otherUsers().some(needsRelay)) return;
+    let bin = '';
+    for (let i = 0; i < chunk.length; i++) bin += String.fromCharCode(muEncode(chunk[i]));
+    FB.db.ref(`sprechen_club/audio/${eventId}/${getUid()}/c${seq % 15}`)
+      .set({ d: btoa(bin), n: seq, sid: mySid, ts: firebase.database.ServerValue.TIMESTAMP })
+      .catch(netDenied);
+    seq++;
+  };
+  src.connect(node); node.connect(mute); mute.connect(ctx.destination);
+  _relayNode = { src, node, mute };
+}
+function stopRelayCapture() {
+  if (!_relayNode) return;
+  _relayNode.node.onaudioprocess = null;
+  ['src', 'node', 'mute'].forEach(k => { try { _relayNode[k].disconnect(); } catch (e) {} });
+  _relayNode = null;
+}
+function playRelayChunk(uid, c) {
+  if (!c || !c.d || !_roomUsers[uid] || _roomUsers[uid].sid !== c.sid || isDirect(uid)) return;
+  if (Math.abs(Date.now() + _srvOffset - c.ts) > 6000) return;
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  const bin = atob(c.d);
+  const ab = ctx.createBuffer(1, bin.length, RELAY_RATE);
+  const out = ab.getChannelData(0);
+  for (let i = 0; i < bin.length; i++) out[i] = muDecode(bin.charCodeAt(i));
+  const node = ctx.createBufferSource();
+  node.buffer = ab;
+  node.connect(ctx.destination);
+  let at = _playAt[uid] || 0;
+  if (at < ctx.currentTime || at - ctx.currentTime > 1.5) at = ctx.currentTime + 0.15;
+  node.start(at);
+  _playAt[uid] = at + ab.duration;
 }
 
 function connectLiveRoomRealtime(eventId) {
   if (!isFbLive()) return;
   const myUid = getUid();
   const myName = ST.profile.name;
-  _roomJoinTs = Date.now();
+  const mySid = Math.random().toString(36).slice(2, 10);
+  _sid = mySid; _roomId = eventId;
   const partPath = `sprechen_club/rooms/${eventId}/participants`;
-  FB.db.ref(`${partPath}/${myUid}`).set({
-    name: myName, init: myName.charAt(0).toUpperCase(), micOn: !!(UI_STATE.roomState && UI_STATE.roomState.micOn), handRaised: false, ts: _roomJoinTs
-  }).catch(() => {});
-  FB.db.ref(`${partPath}/${myUid}`).onDisconnect().remove();
-  FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${myUid}`).onDisconnect().remove();
+  const sigRef = FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${myUid}`);
+  const audRef = FB.db.ref(`sprechen_club/audio/${eventId}`);
+  FB.db.ref('.info/serverTimeOffset').once('value', s => { _srvOffset = s.val() || 0; });
+  _netTimer = setInterval(netTick, 1000);
 
-  _roomPartRef = FB.db.ref(partPath);
-  _roomPartRef.on('value', snap => {
-    const val = snap.val() || {};
-    if (!UI_STATE.roomState || UI_STATE.roomState.eventId !== eventId) return;
-    UI_STATE.roomState.liveParticipants = Object.keys(val).map(uid => ({
-      uid, name: val[uid].name, init: val[uid].init || 'U',
-      micOn: !!val[uid].micOn, handRaised: !!val[uid].handRaised, isMe: uid === myUid
-    }));
-    // Clean up peers who left the room so they can reconnect cleanly
-    Object.keys(_peers).forEach(pid => {
-      if (!val[pid]) {
-        try { _peers[pid].close(); } catch (e) {}
-        delete _peers[pid];
-        delete _pendingIce[pid];
-        if (_remoteAudios[pid]) { try { _remoteAudios[pid].srcObject = null; _remoteAudios[pid].remove(); } catch (e) {} delete _remoteAudios[pid]; }
-      }
+  // Eski signallar tozalangandan keyingina xonaga kiramiz
+  sigRef.remove().catch(netDenied).then(() => {
+    if (_sid !== mySid) return;
+
+    _roomSigRef = sigRef;
+    _roomSigRef.on('child_added', snap => {
+      const sig = snap.val();
+      snap.ref.remove().catch(() => {});
+      handleSignal(eventId, sig);
+    }, netDenied);
+
+    _roomPartRef = FB.db.ref(partPath);
+    _roomPartRef.on('value', snap => {
+      const val = snap.val() || {};
+      if (!UI_STATE.roomState || UI_STATE.roomState.eventId !== eventId) return;
+      _roomUsers = val;
+      UI_STATE.roomState.liveParticipants = Object.keys(val).map(uid => ({
+        uid, name: val[uid].name || 'Foydalanuvchi', init: val[uid].init || 'U',
+        micOn: !!val[uid].micOn, handRaised: !!val[uid].handRaised, isMe: uid === myUid
+      }));
+      Object.keys(_peers).forEach(pid => {
+        if (!val[pid] || val[pid].sid !== _peers[pid]._sid) { dropPeer(pid); delete _downSince[pid]; }
+      });
+      Object.keys(val).forEach(uid => {
+        if (uid !== myUid && uid > myUid && val[uid].sid && !_peers[uid]) createPeerConnection(eventId, uid, val[uid].sid, true);
+      });
+      netTick();
+      if (UI_STATE.roomState.step === 'live') renderSprechenClub();
+    }, netDenied);
+
+    _roomAudRef = audRef;
+    _roomAudRef.on('child_added', snap => {
+      const uid = snap.key;
+      if (uid === myUid) return;
+      if (_audChildRefs[uid]) _audChildRefs[uid].off();
+      const ref = _audChildRefs[uid] = FB.db.ref(`sprechen_club/audio/${eventId}/${uid}`);
+      const play = s => playRelayChunk(uid, s.val());
+      ref.on('child_added', play);
+      ref.on('child_changed', play);
+    }, netDenied);
+
+    // Internet uzilib qayta ulansa, xonaga qaytadan yozilamiz
+    _connRef = FB.db.ref('.info/connected');
+    _connCb = _connRef.on('value', s => {
+      if (s.val() !== true || _sid !== mySid) return;
+      const rs = UI_STATE.roomState;
+      const me = FB.db.ref(`${partPath}/${myUid}`);
+      me.onDisconnect().remove();
+      sigRef.onDisconnect().remove();
+      FB.db.ref(`sprechen_club/audio/${eventId}/${myUid}`).onDisconnect().remove();
+      me.set({
+        name: myName, init: myName.charAt(0).toUpperCase(), micOn: !!(rs && rs.micOn && _localStream),
+        handRaised: !!(rs && rs.handRaised), sid: mySid, ts: firebase.database.ServerValue.TIMESTAMP
+      }).catch(netDenied);
     });
-    // Initiate WebRTC with peers whose uid > myUid
-    Object.keys(val).forEach(uid => {
-      if (uid !== myUid && uid > myUid && !_peers[uid]) {
-        createPeerConnection(eventId, uid, true);
-      }
+
+    _roomMsgRef = FB.db.ref(`sprechen_club/rooms/${eventId}/messages`).limitToLast(60);
+    _roomMsgRef.on('value', snap => {
+      const val = snap.val() || {};
+      if (!UI_STATE.roomState || UI_STATE.roomState.eventId !== eventId) return;
+      UI_STATE.roomState.messages = Object.values(val).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      if (UI_STATE.roomState.step === 'live' && UI_STATE.roomState.panelTab === 'chat') renderSprechenClub();
     });
-    if (UI_STATE.roomState.step === 'live') renderSprechenClub();
-  });
-
-  _roomMsgRef = FB.db.ref(`sprechen_club/rooms/${eventId}/messages`).limitToLast(60);
-  _roomMsgRef.on('value', snap => {
-    const val = snap.val() || {};
-    if (!UI_STATE.roomState || UI_STATE.roomState.eventId !== eventId) return;
-    UI_STATE.roomState.messages = Object.values(val).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-    if (UI_STATE.roomState.step === 'live' && UI_STATE.roomState.panelTab === 'chat') renderSprechenClub();
-  });
-
-  _roomSigRef = FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${myUid}`);
-  _roomSigRef.on('child_added', snap => {
-    const sig = snap.val();
-    snap.ref.remove().catch(() => {});
-    if (!sig || !sig.from || sig.from === myUid) return;
-    if (sig.ts && sig.ts < _roomJoinTs - 12000) return;
-    const pc = createPeerConnection(eventId, sig.from, false);
-    if (!pc) return;
-    if (sig.type === 'offer') {
-      const setRemote = (pc.signalingState !== 'stable')
-        ? Promise.all([pc.setLocalDescription({ type: 'rollback' }), pc.setRemoteDescription(new RTCSessionDescription(sig.sdp))])
-        : pc.setRemoteDescription(new RTCSessionDescription(sig.sdp));
-      setRemote
-        .then(() => {
-          flushPendingIce(sig.from, pc);
-          return pc.createAnswer();
-        })
-        .then(ans => pc.setLocalDescription(ans))
-        .then(() => {
-          FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${sig.from}`).push({
-            from: myUid, type: 'answer', sdp: pc.localDescription.toJSON(), ts: Date.now()
-          }).catch(() => {});
-        }).catch(() => {});
-    } else if (sig.type === 'answer') {
-      if (pc.signalingState === 'have-local-offer') {
-        pc.setRemoteDescription(new RTCSessionDescription(sig.sdp))
-          .then(() => flushPendingIce(sig.from, pc))
-          .catch(() => {});
-      }
-    } else if (sig.type === 'ice' && sig.candidate) {
-      if (pc.remoteDescription && pc.remoteDescription.type) {
-        pc.addIceCandidate(new RTCIceCandidate(sig.candidate)).catch(() => {});
-      } else {
-        _pendingIce[sig.from] = _pendingIce[sig.from] || [];
-        _pendingIce[sig.from].push(sig.candidate);
-      }
-    }
   });
 }
 
@@ -11680,6 +11828,7 @@ function enterLiveRoom() {
   if (!rs) return;
   if (!ST.profile.rulesAccepted) { scToast('Avval xona qoidalarini tasdiqlang'); return; }
   stopMicTest();
+  ensureAudioCtx(); // brauzer ovozni faqat bosish paytida ochishga ruxsat beradi
   rs.step = 'live';
   const enterFinish = () => {
     if (_localStream) {
@@ -12119,7 +12268,7 @@ function renderRoomView() {
               </div>
               <div>
                 <div style="font-weight:800;font-size:15.5px;color:#fff">Mikrofonni tekshirish</div>
-                <div style="font-size:12.5px;color:#A9B3AB;margin-top:2px">Haqiqiy WebRTC audio orqali jonli gaplashasiz (ovoz yozilmaydi).</div>
+                <div style="font-size:12.5px;color:#A9B3AB;margin-top:2px">Jonli gaplashasiz. To‘g‘ridan-to‘g‘ri ulanib bo‘lmasa, ovoz server orqali o‘tadi (saqlab qo‘yilmaydi).</div>
               </div>
             </div>
             <div style="height:10px;background:#263029;border-radius:99px;overflow:hidden;margin-bottom:14px;border:1px solid rgba(255,255,255,.06)">
@@ -12231,6 +12380,7 @@ function renderRoomView() {
             <span id="scRoomTimer" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:14px">${m}:${s}</span>
           </div>
           <div style="font-weight:700;font-size:15.5px;margin-top:2px">${scEsc(ev.title)}</div>
+          <div id="scNetStatus" style="font-size:12px;color:#A9B3AB;margin-top:3px">${netStatusText()}</div>
         </div>
         <button type="button" class="sc-phrase-btn lime" id="scFinishDemo">Yakunlash (+XP)</button>
       </div>
@@ -12241,7 +12391,7 @@ function renderRoomView() {
             ${p.handRaised ? `<span class="sc-ptile-hand">${SC_ICO.hand(12)} Navbat</span>` : ''}
             <div class="sc-ptile-av" style="background:${p.isMe ? '#C8F53C' : '#9FD8FF'}">${scEsc(p.init)}</div>
             <div style="font-weight:700;font-size:13px">${scEsc(p.name)}</div>
-            <div style="font-size:11px;color:${p.micOn ? 'var(--sc-lime)' : '#A9B3AB'};display:inline-flex;align-items:center;justify-content:center;gap:4px">${p.micOn ? '${SC_ICO.micOn(13)} Mikrofon yoniq' : '${SC_ICO.micOff(13)} O‘chirilgan'}</div>
+            <div style="font-size:11px;color:${p.micOn ? 'var(--sc-lime)' : '#A9B3AB'};display:inline-flex;align-items:center;justify-content:center;gap:4px">${p.micOn ? `${SC_ICO.micOn(13)} Mikrofon yoniq` : `${SC_ICO.micOff(13)} O‘chirilgan`}</div>
           </div>
         `).join('')}
       </div>
@@ -12257,7 +12407,7 @@ function renderRoomView() {
 
       </div>
       <div class="sc-room-controls">
-        <button type="button" class="sc-ctrl-btn ${rs.micOn ? 'active' : ''}" id="scTogMic">${rs.micOn ? '${SC_ICO.micOn(16)} Mik: Yoniq' : '${SC_ICO.micOff(16)} Mik: O‘chiq'}</button>
+        <button type="button" class="sc-ctrl-btn ${rs.micOn ? 'active' : ''}" id="scTogMic">${rs.micOn ? `${SC_ICO.micOn(16)} Mik: Yoniq` : `${SC_ICO.micOff(16)} Mik: O‘chiq`}</button>
         <button type="button" class="sc-ctrl-btn ${rs.handRaised ? 'active' : ''}" id="scTogHand">${SC_ICO.hand(16)} Qo‘l</button>
         <button type="button" class="sc-ctrl-btn danger" id="scLeaveRoom">Chiqish</button>
       </div>
