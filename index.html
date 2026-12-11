@@ -3633,7 +3633,9 @@ body:not([data-screen=sprechen]) #scBnav{display:none!important}
 .sc-ptile-hand{
   position:absolute;top:10px;right:10px;background:var(--sc-lime);color:var(--sc-ink);
   border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700;
+  display:inline-flex;align-items:center;gap:4px;
 }
+.sc-ico{display:inline-flex;align-items:center;justify-content:center;flex:none;vertical-align:middle}
 .sc-room-panels{
   margin:4px 14px 14px;background:#161C18;border:1px solid rgba(255,255,255,.10);
   border-radius:26px;overflow:hidden;display:flex;flex-direction:column;
@@ -10930,7 +10932,7 @@ const scCopyFallback = (txt) => {
 };
 
 const isFbLive = () => (typeof FB !== 'undefined' && FB && FB.db && FB.auth && FB.auth.currentUser && typeof ME !== 'undefined' && ME && ME.uid && ME.uid !== 'demo');
-const getUid = () => (typeof ME !== 'undefined' && ME && ME.uid) ? ME.uid : 'guest';
+const getUid = () => (typeof FB !== 'undefined' && FB && FB.auth && FB.auth.currentUser && FB.auth.currentUser.uid) ? FB.auth.currentUser.uid : ((typeof ME !== 'undefined' && ME && ME.uid) ? ME.uid : 'guest');
 const getUserName = () => (typeof ME !== 'undefined' && ME && ME.name && String(ME.name).trim()) ? String(ME.name).trim() : 'Foydalanuvchi';
 function syncProfileName() {
   const appName = (typeof ME !== 'undefined' && ME && ME.name && String(ME.name).trim()) ? String(ME.name).trim() : '';
@@ -11210,12 +11212,40 @@ let UI_STATE = {
   roomState: null
 };
 
+/* ---------- Sprechen Room SVG Icons ---------- */
+const SC_ICO = {
+  micOn: (sz = 15) => `<svg class="sc-ico" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>`,
+  micOff: (sz = 15) => `<svg class="sc-ico" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="2" x2="22" y2="22"/><path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/><path d="M5 10v2a7 7 0 0 0 12 5"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`,
+  hand: (sz = 15) => `<svg class="sc-ico" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>`,
+  copy: (sz = 14) => `<svg class="sc-ico" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+  chat: (sz = 14) => `<svg class="sc-ico" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+  award: (sz = 16) => `<svg class="sc-ico" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`,
+  checkCircle: (sz = 38) => `<svg class="sc-ico" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="#C8F53C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`
+};
+
 /* ---------- Firebase Real-Time Sync + WebRTC P2P Audio ---------- */
 let _fbEventsRef = null, _fbClubsRef = null, _fbRoomsRef = null;
 let _roomLiveUsers = {};
 let _roomPartRef = null, _roomMsgRef = null, _roomSigRef = null;
-let _localStream = null, _peers = {}, _remoteAudios = {};
-const RTC_CFG = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] };
+let _localStream = null, _peers = {}, _remoteAudios = {}, _pendingIce = {};
+let _roomJoinTs = 0;
+const RTC_CFG = {
+  iceServers: [
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' },
+    { urls: 'stun:stun2.l.google.com:19302' },
+    { urls: 'stun:stun.cloudflare.com:3478' }
+  ],
+  iceCandidatePoolSize: 4
+};
+function resumeRemoteAudios() {
+  Object.keys(_remoteAudios).forEach(pid => {
+    const aud = _remoteAudios[pid];
+    if (aud && aud.paused && aud.srcObject) {
+      aud.play().catch(() => {});
+    }
+  });
+}
 
 function initFirebaseSprechenSync() {
   if (!isFbLive() || _fbEventsRef) return;
@@ -11294,10 +11324,12 @@ function cleanupRoomConnections() {
   if (_roomSigRef) { try { _roomSigRef.off(); } catch (e) {} _roomSigRef = null; }
   if (isFbLive() && UI_STATE.roomState) {
     try { FB.db.ref(`sprechen_club/rooms/${UI_STATE.roomState.eventId}/participants/${getUid()}`).remove(); } catch (e) {}
+    try { FB.db.ref(`sprechen_club/rooms/${UI_STATE.roomState.eventId}/signals/${getUid()}`).remove(); } catch (e) {}
   }
   Object.keys(_peers).forEach(pid => { try { _peers[pid].close(); } catch (e) {} });
   _peers = {};
-  Object.keys(_remoteAudios).forEach(pid => { try { _remoteAudios[pid].remove(); } catch (e) {} });
+  _pendingIce = {};
+  Object.keys(_remoteAudios).forEach(pid => { try { _remoteAudios[pid].srcObject = null; _remoteAudios[pid].remove(); } catch (e) {} });
   _remoteAudios = {};
   if (_localStream) {
     try { _localStream.getTracks().forEach(t => t.stop()); } catch (e) {}
@@ -11305,34 +11337,70 @@ function cleanupRoomConnections() {
   }
 }
 
+function flushPendingIce(remoteUid, pc) {
+  const q = _pendingIce[remoteUid];
+  if (!q || !q.length || !pc || !pc.remoteDescription || !pc.remoteDescription.type) return;
+  _pendingIce[remoteUid] = [];
+  q.forEach(c => {
+    pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {});
+  });
+}
+
 function createPeerConnection(eventId, remoteUid, isInitiator) {
-  if (_peers[remoteUid] || typeof RTCPeerConnection === 'undefined') return _peers[remoteUid];
+  if (typeof RTCPeerConnection === 'undefined') return null;
+  if (_peers[remoteUid] && _peers[remoteUid].connectionState !== 'closed' && _peers[remoteUid].iceConnectionState !== 'failed') {
+    return _peers[remoteUid];
+  }
+  if (_peers[remoteUid]) {
+    try { _peers[remoteUid].close(); } catch (e) {}
+    delete _peers[remoteUid];
+  }
   const pc = new RTCPeerConnection(RTC_CFG);
   _peers[remoteUid] = pc;
-  if (_localStream) {
+  _pendingIce[remoteUid] = _pendingIce[remoteUid] || [];
+
+  const hasLiveAudio = _localStream && _localStream.getAudioTracks().some(t => t.readyState === 'live');
+  if (hasLiveAudio) {
     _localStream.getTracks().forEach(track => pc.addTrack(track, _localStream));
+  } else if (typeof pc.addTransceiver === 'function') {
+    pc.addTransceiver('audio', { direction: 'recvonly' });
   }
+
   pc.onicecandidate = (e) => {
     if (e.candidate && isFbLive()) {
       FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${remoteUid}`).push({
-        from: getUid(), type: 'ice', candidate: e.candidate.toJSON()
+        from: getUid(), type: 'ice', candidate: e.candidate.toJSON(), ts: Date.now()
       }).catch(() => {});
     }
   };
+  pc.oniceconnectionstatechange = () => {
+    if (pc.iceConnectionState === 'failed' && isInitiator && typeof pc.restartIce === 'function') {
+      try { pc.restartIce(); } catch (e) {}
+    }
+  };
   pc.ontrack = (e) => {
-    if (!_remoteAudios[remoteUid]) {
-      const aud = document.createElement('audio');
+    let aud = _remoteAudios[remoteUid];
+    if (!aud) {
+      aud = document.createElement('audio');
       aud.autoplay = true;
       aud.playsInline = true;
+      aud.muted = false;
+      aud.volume = 1.0;
+      aud.setAttribute('playsinline', '');
       document.body.appendChild(aud);
       _remoteAudios[remoteUid] = aud;
     }
-    _remoteAudios[remoteUid].srcObject = e.streams[0];
+    const stream = (e.streams && e.streams[0]) ? e.streams[0] : new MediaStream([e.track]);
+    if (aud.srcObject !== stream) aud.srcObject = stream;
+    const playPromise = aud.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
   };
   if (isInitiator && isFbLive()) {
     pc.createOffer().then(offer => pc.setLocalDescription(offer)).then(() => {
       FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${remoteUid}`).push({
-        from: getUid(), type: 'offer', sdp: pc.localDescription.toJSON()
+        from: getUid(), type: 'offer', sdp: pc.localDescription.toJSON(), ts: Date.now()
       }).catch(() => {});
     }).catch(() => {});
   }
@@ -11343,11 +11411,13 @@ function connectLiveRoomRealtime(eventId) {
   if (!isFbLive()) return;
   const myUid = getUid();
   const myName = ST.profile.name;
+  _roomJoinTs = Date.now();
   const partPath = `sprechen_club/rooms/${eventId}/participants`;
   FB.db.ref(`${partPath}/${myUid}`).set({
-    name: myName, init: myName.charAt(0).toUpperCase(), micOn: !!(UI_STATE.roomState && UI_STATE.roomState.micOn), handRaised: false, ts: Date.now()
+    name: myName, init: myName.charAt(0).toUpperCase(), micOn: !!(UI_STATE.roomState && UI_STATE.roomState.micOn), handRaised: false, ts: _roomJoinTs
   }).catch(() => {});
   FB.db.ref(`${partPath}/${myUid}`).onDisconnect().remove();
+  FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${myUid}`).onDisconnect().remove();
 
   _roomPartRef = FB.db.ref(partPath);
   _roomPartRef.on('value', snap => {
@@ -11362,7 +11432,8 @@ function connectLiveRoomRealtime(eventId) {
       if (!val[pid]) {
         try { _peers[pid].close(); } catch (e) {}
         delete _peers[pid];
-        if (_remoteAudios[pid]) { try { _remoteAudios[pid].remove(); } catch (e) {} delete _remoteAudios[pid]; }
+        delete _pendingIce[pid];
+        if (_remoteAudios[pid]) { try { _remoteAudios[pid].srcObject = null; _remoteAudios[pid].remove(); } catch (e) {} delete _remoteAudios[pid]; }
       }
     });
     // Initiate WebRTC with peers whose uid > myUid
@@ -11387,21 +11458,37 @@ function connectLiveRoomRealtime(eventId) {
     const sig = snap.val();
     snap.ref.remove().catch(() => {});
     if (!sig || !sig.from || sig.from === myUid) return;
+    if (sig.ts && sig.ts < _roomJoinTs - 12000) return;
     const pc = createPeerConnection(eventId, sig.from, false);
     if (!pc) return;
     if (sig.type === 'offer') {
-      pc.setRemoteDescription(new RTCSessionDescription(sig.sdp))
-        .then(() => pc.createAnswer())
+      const setRemote = (pc.signalingState !== 'stable')
+        ? Promise.all([pc.setLocalDescription({ type: 'rollback' }), pc.setRemoteDescription(new RTCSessionDescription(sig.sdp))])
+        : pc.setRemoteDescription(new RTCSessionDescription(sig.sdp));
+      setRemote
+        .then(() => {
+          flushPendingIce(sig.from, pc);
+          return pc.createAnswer();
+        })
         .then(ans => pc.setLocalDescription(ans))
         .then(() => {
           FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${sig.from}`).push({
-            from: myUid, type: 'answer', sdp: pc.localDescription.toJSON()
+            from: myUid, type: 'answer', sdp: pc.localDescription.toJSON(), ts: Date.now()
           }).catch(() => {});
         }).catch(() => {});
     } else if (sig.type === 'answer') {
-      pc.setRemoteDescription(new RTCSessionDescription(sig.sdp)).catch(() => {});
+      if (pc.signalingState === 'have-local-offer') {
+        pc.setRemoteDescription(new RTCSessionDescription(sig.sdp))
+          .then(() => flushPendingIce(sig.from, pc))
+          .catch(() => {});
+      }
     } else if (sig.type === 'ice' && sig.candidate) {
-      pc.addIceCandidate(new RTCIceCandidate(sig.candidate)).catch(() => {});
+      if (pc.remoteDescription && pc.remoteDescription.type) {
+        pc.addIceCandidate(new RTCIceCandidate(sig.candidate)).catch(() => {});
+      } else {
+        _pendingIce[sig.from] = _pendingIce[sig.from] || [];
+        _pendingIce[sig.from].push(sig.candidate);
+      }
     }
   });
 }
@@ -11519,9 +11606,10 @@ function toggleClubMembership(clubId) {
 }
 
 /* ---------- Speaking Room & Lobby ---------- */
-let _micAnim = null;
+let _micAnim = null, _micTestCtx = null;
 function stopMicTest() {
   if (_micAnim) { cancelAnimationFrame(_micAnim); clearTimeout(_micAnim); _micAnim = null; }
+  if (_micTestCtx) { try { _micTestCtx.close(); } catch (e) {} _micTestCtx = null; }
   if (UI_STATE.roomState) UI_STATE.roomState.micTesting = false;
 }
 
@@ -11530,10 +11618,11 @@ function startMicTest() {
   if (UI_STATE.roomState.micTesting) { stopMicTest(); renderSprechenClub(); return; }
   UI_STATE.roomState.micTesting = true;
   if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(stream => {
       _localStream = stream;
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        _micTestCtx = ctx;
         const src = ctx.createMediaStreamSource(stream);
         const analyser = ctx.createAnalyser();
         analyser.fftSize = 256;
@@ -11611,8 +11700,9 @@ function enterLiveRoom() {
     renderSprechenClub();
   };
 
-  if (!_localStream && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+  const hasLiveLocal = _localStream && _localStream.getAudioTracks().some(t => t.readyState === 'live');
+  if (!hasLiveLocal && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(stream => {
       _localStream = stream;
       enterFinish();
     }).catch(() => {
@@ -12055,14 +12145,14 @@ function renderRoomView() {
       <div class="sc-room-wrap">
         <div class="sc-lobby-inner" style="padding-top:32px">
           <div class="sc-lobby-card" style="border-color:rgba(200,245,60,.45);text-align:center;padding:26px 20px">
-            <div style="font-size:38px;margin-bottom:8px">🎉</div>
+            <div style="margin-bottom:10px;display:flex;justify-content:center">${SC_ICO.checkCircle(40)}</div>
             <h2 style="margin:0 0 6px;color:#fff;font-size:24px">Suhbat yakunlandi!</h2>
             <div style="font-size:13.5px;color:#A9B3AB;margin-bottom:18px">${scEsc(ev.title)} · ${sd.mins} daqiqa</div>
             <div style="background:#0E110F;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px;display:flex;justify-content:space-around">
               <div><div class="sc-disp" style="font-size:28px;font-weight:800;color:var(--sc-lime)">+${sd.earned} XP</div><div style="font-size:11.5px;color:#A9B3AB">Qo‘shilgan XP</div></div>
               <div><div class="sc-disp" style="font-size:28px;font-weight:800;color:#fff">${totalXP()}</div><div style="font-size:11.5px;color:#A9B3AB">Jami XP</div></div>
             </div>
-            ${sd.newlyUnlocked.length ? `<div style="margin-top:14px;background:rgba(200,245,60,.15);color:var(--sc-lime);padding:9px 12px;border-radius:12px;font-size:13px;font-weight:700">🏆 Yangi nishon: ${scEsc(sd.newlyUnlocked.join(', '))}</div>` : ''}
+            ${sd.newlyUnlocked.length ? `<div style="margin-top:14px;background:rgba(200,245,60,.15);color:var(--sc-lime);padding:9px 12px;border-radius:12px;font-size:13px;font-weight:700">${SC_ICO.award(15)} Yangi nishon: ${scEsc(sd.newlyUnlocked.join(', '))}</div>` : ''}
           </div>
           <button type="button" class="sc-btn-lime" id="scSummaryDone" style="flex:none;width:100%;height:52px;border-radius:18px;font-weight:800">Bosh sahifaga qaytish</button>
         </div>
@@ -12105,8 +12195,8 @@ function renderRoomView() {
                 <div class="sc-phrase-de">${scEsc(p.de)}</div>
                 <div class="sc-phrase-uz">${scEsc(p.uz)} (${scEsc(p.lvl)})</div>
                 <div class="sc-phrase-actions">
-                  <button type="button" class="sc-phrase-btn" data-sc-copy="${scEsc(p.de)}">📋 Nusxalash</button>
-                  <button type="button" class="sc-phrase-btn lime" data-sc-sendchat="${scEsc(p.de)}">💬 Chatga</button>
+                  <button type="button" class="sc-phrase-btn" data-sc-copy="${scEsc(p.de)}">${SC_ICO.copy(14)} Nusxalash</button>
+                  <button type="button" class="sc-phrase-btn lime" data-sc-sendchat="${scEsc(p.de)}">${SC_ICO.chat(14)} Chatga</button>
                 </div>
               </div>
             `).join('')}
@@ -12148,10 +12238,10 @@ function renderRoomView() {
       <div class="sc-room-grid">
         ${realParticipants.map(p => `
           <div class="sc-ptile ${p.micOn ? 'speaking' : ''}">
-            ${p.handRaised ? `<span class="sc-ptile-hand">✋ Navbat</span>` : ''}
+            ${p.handRaised ? `<span class="sc-ptile-hand">${SC_ICO.hand(12)} Navbat</span>` : ''}
             <div class="sc-ptile-av" style="background:${p.isMe ? '#C8F53C' : '#9FD8FF'}">${scEsc(p.init)}</div>
             <div style="font-weight:700;font-size:13px">${scEsc(p.name)}</div>
-            <div style="font-size:11px;color:${p.micOn ? 'var(--sc-lime)' : '#A9B3AB'}">${p.micOn ? '🎙️ Mikrofon yoniq' : '🔇 O‘chirilgan'}</div>
+            <div style="font-size:11px;color:${p.micOn ? 'var(--sc-lime)' : '#A9B3AB'};display:inline-flex;align-items:center;justify-content:center;gap:4px">${p.micOn ? '${SC_ICO.micOn(13)} Mikrofon yoniq' : '${SC_ICO.micOff(13)} O‘chirilgan'}</div>
           </div>
         `).join('')}
       </div>
@@ -12167,8 +12257,8 @@ function renderRoomView() {
 
       </div>
       <div class="sc-room-controls">
-        <button type="button" class="sc-ctrl-btn ${rs.micOn ? 'active' : ''}" id="scTogMic">${rs.micOn ? '🎙️ Mik: Yoniq' : '🔇 Mik: O‘chiq'}</button>
-        <button type="button" class="sc-ctrl-btn ${rs.handRaised ? 'active' : ''}" id="scTogHand">✋ Qo‘l</button>
+        <button type="button" class="sc-ctrl-btn ${rs.micOn ? 'active' : ''}" id="scTogMic">${rs.micOn ? '${SC_ICO.micOn(16)} Mik: Yoniq' : '${SC_ICO.micOff(16)} Mik: O‘chiq'}</button>
+        <button type="button" class="sc-ctrl-btn ${rs.handRaised ? 'active' : ''}" id="scTogHand">${SC_ICO.hand(16)} Qo‘l</button>
         <button type="button" class="sc-ctrl-btn danger" id="scLeaveRoom">Chiqish</button>
       </div>
     </div>
@@ -12565,8 +12655,11 @@ function bindRoomEvents(root) {
     renderSprechenClub();
   };
 
+  const roomWrap = root.querySelector('.sc-room-wrap');
+  if (roomWrap) roomWrap.addEventListener('pointerdown', resumeRemoteAudios, { passive: true });
   const togMic = root.querySelector('#scTogMic');
   if (togMic) togMic.onclick = () => {
+    resumeRemoteAudios();
     rs.micOn = !rs.micOn;
     if (_localStream) _localStream.getAudioTracks().forEach(t => { t.enabled = rs.micOn; });
     if (isFbLive()) FB.db.ref(`sprechen_club/rooms/${rs.eventId}/participants/${getUid()}/micOn`).set(rs.micOn).catch(() => {});
