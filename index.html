@@ -11203,28 +11203,69 @@ function defaultState() {
   };
 }
 
-function loadState() {
+function loadState(uidOverride) {
+  const def = defaultState();
+  const key = uidOverride ? ('dx_sc_clean_v2_' + uidOverride) : STORAGE_KEY();
   try {
-    const raw = localStorage.getItem(STORAGE_KEY());
+    const raw = localStorage.getItem(key);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.events && parsed.clubs) {
-        if (parsed.clubs.length !== 3 || parsed.clubs.some(c => c.level && c.level.length > 1)) {
-          parsed.clubs = defaultState().clubs;
+      if (parsed && typeof parsed === 'object') {
+        const merged = Object.assign({}, def, parsed);
+        merged.profile = Object.assign({}, def.profile, parsed.profile || {});
+        merged.dailyMinutes = Object.assign({}, def.dailyMinutes, parsed.dailyMinutes || {});
+        merged.xpConfig = Object.assign({}, def.xpConfig, parsed.xpConfig || {});
+        if (!Array.isArray(merged.attendedEvents)) merged.attendedEvents = [];
+        if (!Array.isArray(merged.topicsExplored)) merged.topicsExplored = [];
+        if (!Array.isArray(merged.unlockedAchievements)) merged.unlockedAchievements = [];
+        if (!Array.isArray(merged.xpLedger)) merged.xpLedger = [];
+        if (!Array.isArray(merged.joinedClubs)) merged.joinedClubs = [];
+        if (!Array.isArray(merged.notifications)) merged.notifications = [];
+        if (!Array.isArray(merged.events)) merged.events = def.events;
+        if (!Array.isArray(merged.clubs) || merged.clubs.length !== 3 || merged.clubs.some(c => c.level && c.level.length > 1)) {
+          merged.clubs = def.clubs;
         } else {
-          parsed.clubs.forEach(c => { c.schedule = 'Doim ochiq'; });
+          merged.clubs.forEach(c => { c.schedule = 'Doim ochiq'; });
         }
-        return parsed;
+        return merged;
       }
     }
   } catch (e) {}
-  return defaultState();
+  return def;
 }
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY(), JSON.stringify(ST)); } catch (e) {}
 }
 
-let ST = loadState();
+let _loadedUid = getUid();
+let ST = loadState(_loadedUid);
+function ensureUserStateSynced() {
+  const curUid = getUid();
+  if (curUid !== _loadedUid) {
+    const hadGuestProgress = (_loadedUid === 'guest') && (ST.xpLedger.length > 0 || ST.unlockedAchievements.length > 0 || ST.attendedEvents.length > 0 || ST.joinedClubs.length > 0);
+    const existingForUid = (() => { try { return localStorage.getItem('dx_sc_clean_v2_' + curUid); } catch (e) { return null; } })();
+    _loadedUid = curUid;
+    if (existingForUid) {
+      ST = loadState(curUid);
+    } else if (hadGuestProgress) {
+      saveState();
+    } else {
+      ST = loadState(curUid);
+    }
+    syncProfileName();
+  }
+}
+if (typeof FB !== 'undefined' && FB && FB.auth && typeof FB.auth.onAuthStateChanged === 'function') {
+  try {
+    FB.auth.onAuthStateChanged(() => {
+      const prevUid = _loadedUid;
+      ensureUserStateSynced();
+      if (_loadedUid !== prevUid && document.body.dataset.screen === 'sprechen') {
+        renderSprechenClub();
+      }
+    });
+  } catch (e) {}
+}
 let UI_STATE = {
   tab: 'discover', // 'discover' | 'events' | 'clubs' | 'progress'
   eventSubTab: 'upcoming',
@@ -11957,6 +11998,7 @@ function enterLiveRoom() {
 }
 
 function finishRoomSession(awardXp) {
+  ensureUserStateSynced();
   const rs = UI_STATE.roomState;
   if (!rs) return;
   if (rs.intervalId) clearInterval(rs.intervalId);
@@ -12690,6 +12732,7 @@ function renderProgressTab() {
 
 /* ---------- Main Render & Bindings ---------- */
 function renderSprechenClub() {
+  ensureUserStateSynced();
   initFirebaseSprechenSync();
   syncProfileName();
   const root = document.getElementById('s-sprechen');
@@ -12880,7 +12923,7 @@ function bindRoomEvents(root) {
     renderSprechenClub();
   };
   const leaveBtn = root.querySelector('#scLeaveRoom');
-  if (leaveBtn) leaveBtn.onclick = () => finishRoomSession(false);
+  if (leaveBtn) leaveBtn.onclick = () => finishRoomSession(true);
   const finDemo = root.querySelector('#scFinishDemo');
   if (finDemo) finDemo.onclick = () => finishRoomSession(true);
 }
