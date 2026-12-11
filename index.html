@@ -1588,6 +1588,16 @@ body.dl-in-lesson[data-screen="lessons"] #s-lessons #dlApp {
   max-height: 100dvh;
   overflow: hidden;
 }
+#s-lessons .min-h-0 { min-height: 0 !important; }
+#s-lessons .overscroll-contain { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+#s-lessons .mb-3\.5 { margin-bottom: 0.875rem; }
+#s-lessons .min-h-\[56px\] { min-height: 56px; }
+#s-lessons .min-h-\[112px\] { min-height: 112px; }
+#s-lessons .text-\[11\.5px\] { font-size: 11.5px; }
+#s-lessons .text-\[16\.5px\] { font-size: 16.5px; }
+#s-lessons .text-\[17\.5px\] { font-size: 17.5px; }
+#s-lessons .text-\[23px\] { font-size: 23px; }
+#s-lessons .text-\[25px\] { font-size: 25px; }
 
 #s-lessons .sh-shell > div.flex.gap-3\.5 {
   content-visibility: auto;
@@ -4849,7 +4859,7 @@ function applyCloudState(cs,uid){
  CLOUD_APPLY=true;
  try{
   if(cs.dlWords&&typeof cs.dlWords==='object'&&!Array.isArray(cs.dlWords)){DB.dlWords=Object.assign({},cs.dlWords,DB.dlWords||{});try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
-  if(cs.dlProgress&&window.DL&&typeof DL.importProgress==='function'){DL.importProgress(cs.dlProgress,true)}
+  if(cs.dlProgress&&window.DL&&typeof DL.importProgress==='function'){DL.importProgress(cs.dlProgress,true,uid)}
   if(Array.isArray(cs.words)){
    const merged=mergeWords(DB.words,cs.words);
    DB.words=merged;
@@ -4870,7 +4880,7 @@ function applyCloudState(cs,uid){
    if(cur==='home'&&typeof paintHome==='function')paintHome();
    else if(cur==='speak'&&typeof SP!=='undefined'&&SP.view==='words'&&!document.querySelector('.wdform')&&typeof renderSpeak==='function')renderSpeak();
    else if(cur==='level'&&typeof renderLevel==='function')renderLevel();
-   else if(cur==='lessons'&&window.DL&&typeof DL.render==='function')DL.render();
+   else if(cur==='lessons'&&window.DL&&typeof DL.getScreen==='function'&&DL.getScreen()!=='lesson'&&typeof DL.render==='function')DL.render();
   }
  }catch(e){}
  finally{CLOUD_APPLY=false}
@@ -10124,7 +10134,7 @@ function swapProgress(uid){
   localStorage.removeItem('gkey');
   if(typeof ftLoadKeyFor==='function')ftLoadKeyFor(uid);
   localStorage.setItem('telc_uid',uid);
-  if(window.DL&&typeof DL.reloadForUser==='function')DL.reloadForUser();
+  if(window.DL&&typeof DL.reloadForUser==='function')DL.reloadForUser(uid);
  }catch(e){}
 }
 async function enter(u){
@@ -55345,9 +55355,10 @@ window.openSprechenClub = function() { if (typeof go === 'function') go('spreche
     // =========================================================================
     const STORAGE_KEY = "uz_deutsch_galaxy_progress_v16";
 
-    function getUserStorageKey() {
-      if (typeof ME !== "undefined" && ME && ME.uid && ME.uid !== "demo") {
-        return STORAGE_KEY + "@" + ME.uid;
+    function getUserStorageKey(uidOverride = "") {
+      const uid = uidOverride || ((typeof ME !== "undefined" && ME && ME.uid && ME.uid !== "demo") ? ME.uid : "");
+      if (uid) {
+        return STORAGE_KEY + "@" + uid;
       }
       return STORAGE_KEY;
     }
@@ -55386,8 +55397,8 @@ window.openSprechenClub = function() { if (typeof go === 'function') go('spreche
       return out;
     }
 
-    function loadProgress() {
-      const key = getUserStorageKey();
+    function loadProgress(uidOverride = "") {
+      const key = getUserStorageKey(uidOverride);
       let loaded = null;
       try {
         const raw = localStorage.getItem(key);
@@ -55396,7 +55407,7 @@ window.openSprechenClub = function() { if (typeof go === 'function') go('spreche
       if (!loaded && key !== STORAGE_KEY) {
         try {
           const prevUid = localStorage.getItem("telc_uid");
-          const uid = (typeof ME !== "undefined" && ME && ME.uid) ? ME.uid : "";
+          const uid = uidOverride || ((typeof ME !== "undefined" && ME && ME.uid) ? ME.uid : "");
           if (!prevUid || prevUid === uid) {
             const legacyRaw = localStorage.getItem(STORAGE_KEY);
             if (legacyRaw) loaded = JSON.parse(legacyRaw);
@@ -55406,12 +55417,13 @@ window.openSprechenClub = function() { if (typeof go === 'function') go('spreche
       return mergeSavedProgress(loaded, null);
     }
 
-    function saveProgress(skipCloud = false) {
+    function saveProgress(skipCloud = false, uidOverride = "") {
       try {
-        localStorage.setItem(getUserStorageKey(), JSON.stringify(state.saved));
+        localStorage.setItem(getUserStorageKey(uidOverride), JSON.stringify(state.saved));
       } catch (e) {}
-      if (!skipCloud && typeof syncCloudSave === "function") {
-        syncCloudSave();
+      if (!skipCloud) {
+        if (typeof flushCloudSave === "function") flushCloudSave();
+        else if (typeof syncCloudSave === "function") syncCloudSave();
       }
     }
 
@@ -55419,17 +55431,18 @@ window.openSprechenClub = function() { if (typeof go === 'function') go('spreche
       return JSON.parse(JSON.stringify(state.saved || createEmptySaved()));
     }
 
-    function importProgress(cloudObj, skipRender = false) {
+    function importProgress(cloudObj, skipRender = false, uidOverride = "") {
       if (!cloudObj || typeof cloudObj !== "object") return;
-      state.saved = mergeSavedProgress(state.saved, cloudObj);
-      saveProgress(true);
+      const base = uidOverride ? loadProgress(uidOverride) : state.saved;
+      state.saved = mergeSavedProgress(base, cloudObj);
+      saveProgress(true, uidOverride);
       if (!skipRender && typeof cur !== "undefined" && cur === "lessons") {
         render();
       }
     }
 
-    function reloadForUser() {
-      state.saved = loadProgress();
+    function reloadForUser(uidOverride = "") {
+      state.saved = loadProgress(uidOverride);
       if (state.screen !== "home") {
         state.screen = "home";
         state.activeLessonId = null;
@@ -56691,7 +56704,7 @@ window.openSprechenClub = function() { if (typeof go === 'function') go('spreche
       }).join("");
 
       return `
-        <div class="sh-shell flex-1 flex flex-col min-h-screen px-4 pt-5 pb-8 gap-4">
+        <div class="sh-shell flex-1 flex flex-col h-full min-h-0 overflow-y-auto overscroll-contain px-4 pt-5 pb-8 gap-4">
           <header class="flex items-center justify-between gap-2.5 p-2 rounded-[30px] bg-[#17171B] border border-[#2A2A31]">
             <div class="flex items-center gap-2.5 min-w-0">
               <button onclick="DL.backToHome()" class="w-11 h-11 rounded-full bg-[#212127] text-[#F5F1E8] flex items-center justify-center cursor-pointer shrink-0 hover:bg-[#2A2A31] transition" aria-label="Orqaga">
@@ -57241,7 +57254,7 @@ window.openSprechenClub = function() { if (typeof go === 'function') go('spreche
 
             ${promptBlock}
 
-            <div class="mx-4 mb-3.5 p-3.5 rounded-[22px] bg-[#17171B] border-2 border-dashed border-[#2A2A31] min-h-[84px] flex flex-wrap content-start gap-2">
+            <div class="mx-4 mb-5 p-4 rounded-[24px] bg-[#17171B] border-2 border-dashed border-[#2A2A31] min-h-[112px] flex flex-wrap content-start gap-2">
               ${answerHtml}
             </div>
 
