@@ -5622,7 +5622,7 @@ function ftPickModels(list) {
     .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
     .map(m => m.name.replace("models/", ""))
     .map(n => ({ n, v: n.match(/^gemini-(\d+(?:\.\d+)?)-flash(-lite)?$/) }))
-    .filter(x => x.v)
+    .filter(x => x.v && parseFloat(x.v[1]) >= 3)
     .sort((a, b) => (b.v[2] ? 1 : 0) - (a.v[2] ? 1 : 0) || parseFloat(b.v[1]) - parseFloat(a.v[1]));
   const names = found.slice(0, 4).map(x => x.n);
   return names.length ? names : ["gemini-flash-latest"];
@@ -5630,7 +5630,7 @@ function ftPickModels(list) {
 
 const ftSleep = ms => new Promise(r => setTimeout(r, ms));
 
-const FT_DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"];
+const FT_DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-latest"];
 // Model band bo'lsa qayta urinadi, keyin boshqa modelga o'tadi
 async function ftGenerate(key, body, onWait) {
   const tryList = async (models) => {
@@ -8093,8 +8093,8 @@ async function aiFetchTts(text,mood,ttsUrl,tierKey){
   ?'Speak aloud in a deep, warm adult male baritone voice (patient, kind teacher Herr Klaus). SPEAKING PACE: Fluent, natural everyday speed — NEVER slow. Speak all Uzbek sentences with a 100% natural native Uzbek accent and German phrases with crisp German pronunciation:\n\n'
   :'Speak aloud in a deep, calm adult male baritone voice (clear teacher Herr Klaus). SPEAKING PACE: Fluent, natural everyday speed — NEVER slow. Speak all Uzbek sentences with a 100% natural native Uzbek accent and German phrases with crisp German pronunciation:\n\n';
  const makeBody=vName=>({
-  contents:[{parts:[{text:toneHint+text}]}],
-  generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vName}}}}
+  contents:[{role:'user',parts:[{text,speech_metadata:{style:toneHint.trim().replace(/:$/,'')}}]}],
+  generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{voice:vName}}}
  });
  const p=(async()=>{
   if(srv){
@@ -8113,26 +8113,24 @@ async function aiFetchTts(text,mood,ttsUrl,tierKey){
    }catch(_){}
   }
   if(key){
-   const waits=[500,1000];
    let vName=m.voiceName||'Charon';
-   for(let attempt=0;attempt<2;attempt++){
+   const models=['gemini-3.8-flash-lite-tts','gemini-3.8-flash-tts'];
+   for(let i=0;i<models.length;i++){
     try{
-     const data=await ftCall('/models/gemini-2.5-flash-preview-tts:generateContent',key,makeBody(vName));
+     const data=await ftCall('/models/'+models[i]+':generateContent',key,makeBody(vName));
      const part=(data?.candidates?.[0]?.content?.parts||[]).find(pt=>pt.inlineData&&pt.inlineData.data);
      if(part){
-      const mime=part.inlineData.mimeType||'';
+      const mime=part.inlineData.mimeType||'',b64=part.inlineData.data;
       const rm=mime.match(/rate=(\d+)/i);
       const rate=rm?parseInt(rm[1],10):24000;
-      const wavUrl=mime.includes('wav')?('data:'+mime+';base64,'+part.inlineData.data):aiPcmToWavUrl(part.inlineData.data,rate);
+      const wavUrl=b64.startsWith('UklGR')?('data:audio/wav;base64,'+b64):aiPcmToWavUrl(b64,rate);
       aiSetCache(ck,wavUrl);
       return wavUrl;
      }
-     break;
     }catch(err){
      const msg=err?.message||'';
-     if(vName!=='Charon'&&/^400:/.test(msg)){vName='Charon';continue}
-     if(attempt<1&&/^(429|500|503|504):/.test(msg)){await ftSleep(waits[attempt]);continue}
-     break;
+     if(vName!=='Charon'&&/^400:/.test(msg)){vName='Charon';i--;continue}
+     if(!/^(404|429|500|503|504):/.test(msg))break;
     }
    }
   }
@@ -8247,28 +8245,44 @@ function aiPaintMsgs(){
 /* Tez javob: ishlagan model eslab qolinadi, har urinishga vaqt chegarasi bor */
 async function aiAskKlaus(key,body){
  let good='';try{good=localStorage.getItem('klaus_model')||''}catch(_){}
- const list=[...new Set([good,...FT_DEFAULT_MODELS].filter(Boolean))];
- const end=Date.now()+20000;let last;
- for(const name of list){
-  const gc={...body.generationConfig,thinkingConfig:/^gemini-2\.5/.test(name)?{thinkingBudget:0}:{thinkingLevel:'minimal'}};
-  for(let attempt=0;attempt<2;attempt++){
-   const left=end-Date.now();if(left<1500)break;
-   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),Math.min(8000,left));
-   try{
-    const r=await fetch(FT_API+'/models/'+name+':generateContent',{method:'POST',signal:ac.signal,headers:{'x-goog-api-key':key,'Content-Type':'application/json'},body:JSON.stringify({...body,generationConfig:gc})});
-    const data=await r.json().catch(()=>({}));
-    if(r.ok){try{localStorage.setItem('klaus_model',name)}catch(_){}return data}
-    last=new Error(r.status+': '+(data.error?.message||'Noma\'lum xato'));
-    if(r.status===400&&gc.thinkingConfig&&/think/i.test(last.message)){delete gc.thinkingConfig;continue}
-    if(![404,429,500,503,504].includes(r.status))throw last;
-   }catch(err){
-    if(err!==last)last=err.name==='AbortError'?new Error('Server javob bermadi, yana bir marta yuboring.'):err;
-    else throw err;
-   }finally{clearTimeout(tm)}
-   break;
+ if(/^gemini-2\./.test(good))good='';
+ const end=Date.now()+20000;let realErr,goneErr;
+ const tried=new Set();
+ const tryList=async list=>{
+  for(const name of list){
+   if(!name||tried.has(name))continue;tried.add(name);
+   const gc={...body.generationConfig,thinkingConfig:{thinkingLevel:'minimal'}};
+   for(let attempt=0;attempt<2;attempt++){
+    const left=end-Date.now();if(left<1500)return null;
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),Math.min(8000,left));
+    try{
+     const r=await fetch(FT_API+'/models/'+name+':generateContent',{method:'POST',signal:ac.signal,headers:{'x-goog-api-key':key,'Content-Type':'application/json'},body:JSON.stringify({...body,generationConfig:gc})});
+     const data=await r.json().catch(()=>({}));
+     if(r.ok){try{localStorage.setItem('klaus_model',name)}catch(_){}return data}
+     const err=new Error(r.status+': '+(data.error?.message||'Noma\'lum xato'));
+     if(r.status===400&&gc.thinkingConfig&&/think/i.test(err.message)){delete gc.thinkingConfig;continue}
+     if(r.status===404)goneErr=err;
+     else if([429,500,503,504].includes(r.status))realErr=realErr||err;
+     else{err.fatal=true;throw err}
+    }catch(err){
+     if(err.fatal)throw err;
+     realErr=realErr||(err.name==='AbortError'?new Error('Server javob bermadi, yana bir marta yuboring.'):err);
+    }finally{clearTimeout(tm)}
+    break;
+   }
   }
+  return null;
+ };
+ let data=await tryList([good,...FT_DEFAULT_MODELS]);
+ if(!data&&goneErr&&end-Date.now()>3000){
+  try{data=await tryList(ftPickModels((await ftCall('/models?pageSize=1000',key)).models||[]))}catch(err){if(err.fatal)throw err}
  }
- throw last||new Error('Server javob bermadi.');
+ if(data)return data;
+ /* Haqiqiy sababni ko'rsatamiz, eski model haqidagi 404 uni yashirib qo'ymasin */
+ const err=realErr||goneErr||new Error('Server javob bermadi.');
+ if(/^429:/.test(err.message))throw new Error('Gemini API kalitingizning bepul limiti tugadi. Birozdan so‘ng urinib ko‘ring.');
+ if(/^(500|503|504):/.test(err.message))throw new Error('Google serveri band. Birozdan so‘ng qayta yuboring.');
+ throw err;
 }
 async function aiSend(raw,opts){
  const text=(raw||'').trim();if(!text||AI_ST.busy)return;
@@ -11636,7 +11650,15 @@ function connectLiveRoomRealtime(eventId) {
   _netTimer = setInterval(netTick, 1000);
 
   // Eski signallar tozalangandan keyingina xonaga kiramiz
-  sigRef.remove().catch(netDenied).then(() => {
+  // Xona bo‘sh bo‘lsa, oldingi suhbatdan qolgan chat xabarlari o‘chiriladi
+  const clearOldChat = () => new Promise(done => {
+    FB.db.ref(partPath).once('value', s => {
+      if (Object.keys(s.val() || {}).some(uid => uid !== myUid)) return done();
+      FB.db.ref(`sprechen_club/rooms/${eventId}/messages`).remove().catch(() => {}).then(done);
+    }, () => done());
+  });
+
+  sigRef.remove().catch(netDenied).then(clearOldChat).then(() => {
     if (_sid !== mySid) return;
 
     _roomSigRef = sigRef;
