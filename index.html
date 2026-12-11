@@ -2967,8 +2967,10 @@ body[data-theme="light"] #hmNav button.on,body[data-theme="light"] #hmNav button
 /* ===== Upgraded Home Stats Card (1-rasm: Light + Dark Mode) ===== */
 #s-home .hmstats{
  margin:0 14px 18px!important;
- padding:18px 14px 30px!important;
- border-radius:28px!important;
+ height:208px!important;
+ box-sizing:border-box!important;
+ padding:14px 14px 26px!important;
+ border-radius:30px!important;
  gap:8px!important;
  position:relative;
 }
@@ -2982,14 +2984,19 @@ body[data-theme="light"] #hmNav button.on,body[data-theme="light"] #hmNav button
 }
 #s-home .hmbar span{
  width:min(44px,80%)!important;
- height:128px!important;
+ height:110px!important;
  border-radius:16px!important;
 }
 #s-home .hmbar s{
  border-radius:14px 14px 16px 16px;
  background:linear-gradient(180deg,#38bdf8 0%,#6366f1 55%,#4f46e5 100%)!important;
- border-top:2px solid rgba(255,255,255,.65);
+ border-top:2px solid rgba(255,255,255,.55);
  box-shadow:0 4px 14px rgba(99,102,241,.35);
+}
+#s-home .hmbar s.zero,#s-home .hmbar s[style*="height:0%"]{
+ opacity:0!important;
+ border-top:0!important;
+ box-shadow:none!important;
 }
 #s-home .hmbar small{
  font-size:10.5px!important;
@@ -3247,11 +3254,553 @@ body[data-theme="light"] .kr-tile.c-dxteam{background:#000000!important;border:1
 .kr-tile.c-dxteam .kr-dx-pill{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#C8FF3D;border:1px solid rgba(200,255,61,.38);background:rgba(200,255,61,.10);padding:4px 9px;border-radius:999px}
 .kr-tile.c-dxteam .kr-dx-go{width:32px;height:32px;border-radius:50%;background:#C8FF3D;color:#000;display:flex;align-items:center;justify-content:center;flex:none}
 .kr-tile.c-dxteam .kr-dx-go svg{width:16px;height:16px;stroke:#000;stroke-width:2.5;fill:none}
+/* Kerakli: Sprechen Club - Royal Indigo (#4F46E5 -> #3B2BD9) dizayni */
+.kr-tile.c-sprechen,
+body[data-theme="light"] .kr-tile.c-sprechen{
+  background:radial-gradient(95% 95% at 88% 90%,rgba(165,180,252,.36) 0,transparent 65%),linear-gradient(135deg,#4F46E5 0%,#3B2BD9 52%,#1E1B4B 100%)!important;
+  border:1.5px solid rgba(199,210,254,.32)!important;
+  box-shadow:0 14px 28px -12px rgba(49,46,129,.65),inset 0 1px 0 rgba(255,255,255,.28)!important;
+  color:#FFFFFF!important;padding:18px 16px 14px;
+}
+.kr-tile.c-sprechen::after{display:none!important;content:none!important}
+.kr-tile.c-sprechen .kr-tile-txt b{
+  font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;
+  color:#FFFFFF!important;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.12;
+}
+.kr-tile.c-sprechen .kr-tile-txt small{color:rgba(224,231,255,.88)!important;opacity:1;margin-top:5px}
+.kr-tile.c-sprechen .kr-sc-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;padding-top:12px}
+.kr-tile.c-sprechen .kr-sc-live{
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;
+  color:#FFFFFF;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);
+  padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px);
+}
+.kr-tile.c-sprechen .kr-sc-live i{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.25);display:inline-block}
+.kr-tile.c-sprechen .kr-sc-go{
+  width:34px;height:34px;border-radius:50%;background:#FFFFFF;color:#3B2BD9;
+  display:flex;align-items:center;justify-content:center;flex:none;
+  box-shadow:0 4px 12px rgba(0,0,0,.18);
+}
+.kr-tile.c-sprechen .kr-sc-go svg{width:17px;height:17px;stroke:#3B2BD9;stroke-width:2.3;fill:none}
 /* Asosiy oyna: DeutschX Team - 3D */
 #s-home .hmcard.hmcard-team{background:radial-gradient(90% 90% at 85% 90%,rgba(200,255,61,.22) 0,transparent 68%),linear-gradient(135deg,#17171B,#2a2a33)!important;box-shadow:0 8px 0 #050507,inset 0 1px 0 rgba(255,255,255,.14)!important;transition:transform .35s var(--spring),box-shadow .15s}
 #s-home .hmcard.hmcard-team:active{transform:translateY(5px);box-shadow:0 3px 0 #050507,inset 0 1px 0 rgba(255,255,255,.14)!important}
 body:not([data-theme="light"]) #s-home .hmcard.hmcard-team{box-shadow:0 8px 0 #000,inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.08)!important}
 body:not([data-theme="light"]) #s-home .hmcard.hmcard-team:active{box-shadow:0 3px 0 #000,inset 0 0 0 1px rgba(255,255,255,.08)!important}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="sprechen-club-css">
+/* ============ DEUTSCHX SPRECHEN CLUB (Modern Sprechen Design System) ============ */
+#s-sprechen.active{transform:none!important;contain:none!important}
+body:not([data-screen=sprechen]) #scBnav{display:none!important}
+#s-sprechen{
+  --sc-bg:#EEF0E8;
+  --sc-ink:#0E110F;
+  --sc-lime:#C8F53C;
+  --sc-surface:#FFFFFF;
+  --sc-muted:#565E57;
+  --sc-dark-surface:#161B18;
+  --sc-dark-border:rgba(255,255,255,.1);
+  --sc-dark-muted:#A9B3AB;
+  --sc-indigo:#3B2BD9;
+  --sc-indigo-muted:#D9D5FF;
+  --sc-red:#E5482A;
+  --sc-amber:#9A4A00;
+  --sc-amber-bg:#FFF2DE;
+  --sc-green:#147A3D;
+  --sc-green-bg:#E3F9EB;
+  background:var(--sc-bg);
+  color:var(--sc-ink);
+  font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  padding:0;
+}
+#s-sprechen *{box-sizing:border-box}
+#s-sprechen h1,#s-sprechen h2,#s-sprechen h3,#s-sprechen .sc-disp{
+  font-family:'Bricolage Grotesque',sans-serif;
+  letter-spacing:-0.03em;
+}
+.sc-shell{
+  max-width:520px;
+  margin:0 auto;
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+  padding-bottom:98px;
+  position:relative;
+}
+@media(min-width:840px){
+  .sc-shell{max-width:920px;padding-bottom:106px}
+}
+
+/* Top Bar */
+.sc-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 18px 12px;gap:10px;
+}
+.sc-brand-wrap{display:flex;align-items:center;gap:10px}
+.sc-back-btn{
+  width:42px;height:42px;border-radius:50%;
+  border:1.5px solid rgba(14,17,15,.18);
+  background:rgba(255,255,255,.72);
+  color:var(--sc-ink);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;
+  transition:transform .16s ease,background .18s ease;flex:none;
+}
+.sc-back-btn:active{transform:scale(.93)}
+.sc-wordmark{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:800;font-size:25px;line-height:.92;letter-spacing:-1px;color:var(--sc-ink);
+}
+.sc-wordmark-dot{
+  display:inline-block;width:9px;height:9px;border-radius:50%;
+  background:var(--sc-lime);margin-left:4px;box-shadow:0 0 0 2px var(--sc-ink);
+}
+.sc-top-actions{display:flex;gap:8px;align-items:center}
+.sc-icon-circle{
+  position:relative;width:44px;height:44px;border-radius:50%;
+  border:1.5px solid var(--sc-ink);background:transparent;color:var(--sc-ink);
+  display:flex;align-items:center;justify-content:center;transition:transform .16s ease;
+}
+.sc-icon-circle:active{transform:scale(.93)}
+.sc-notif-badge{
+  position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 5px;
+  border-radius:9px;background:var(--sc-red);color:#fff;font-size:10.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;border:2px solid var(--sc-bg);
+}
+.sc-avatar-btn{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--sc-ink);color:var(--sc-lime);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:17px;
+  border:2px solid var(--sc-ink);transition:transform .16s ease;
+}
+.sc-avatar-btn:active{transform:scale(.93)}
+
+/* Modern Hero Dark Card */
+.sc-hero{
+  margin:0 12px;
+  background:linear-gradient(155deg,#141916 0%,#0B0D0C 100%);
+  color:#fff;
+  border-radius:32px;
+  padding:20px;
+  display:flex;flex-direction:column;gap:14px;
+  box-shadow:0 18px 40px rgba(14,17,15,.16);
+}
+.sc-hero-meta{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:600;
+}
+.sc-hero-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:99px;
+  background:rgba(200,245,60,.14);color:var(--sc-lime);
+  font-size:12px;font-weight:700;
+}
+.sc-hero-title{
+  margin:0;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(26px,4.5vw,34px);line-height:1.06;letter-spacing:-0.03em;color:#fff;
+}
+.sc-hero-bento{
+  background:var(--sc-dark-surface);
+  border:1px solid var(--sc-dark-border);
+  border-radius:22px;
+  padding:16px;
+  display:flex;flex-direction:column;gap:14px;
+}
+@media(min-width:600px){
+  .sc-hero-bento{flex-direction:row;align-items:center;justify-content:space-between}
+}
+.sc-hero-level-box{
+  display:flex;align-items:center;gap:12px;
+}
+.sc-level-orb{
+  width:54px;height:54px;border-radius:18px;
+  background:linear-gradient(135deg,#C8F53C 0%,#9AE01E 100%);
+  color:var(--sc-ink);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:17px;
+  flex:none;
+}
+.sc-seat-bar-wrap{
+  display:flex;flex-direction:column;gap:7px;min-width:170px;
+}
+.sc-seat-progress{
+  height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;
+}
+.sc-seat-progress-fill{
+  height:100%;border-radius:99px;background:var(--sc-lime);transition:width .25s ease;
+}
+.sc-av-stack{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sc-av-chip{
+  width:30px;height:30px;border-radius:50%;
+  background:#2B332E;border:1.5px solid #0E110F;
+  color:#fff;font-size:11.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.sc-av-chip.me{background:var(--sc-lime);color:var(--sc-ink)}
+.sc-btn-row{display:flex;gap:8px}
+.sc-btn-lime{
+  flex:1;height:50px;border-radius:25px;
+  background:var(--sc-lime);color:var(--sc-ink);
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-weight:700;font-size:15px;transition:transform .16s ease,opacity .16s;
+}
+.sc-btn-lime:active{transform:scale(.97)}
+.sc-btn-outline-dark{
+  height:50px;padding:0 18px;border-radius:25px;
+  border:1.5px solid #4A554D;color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-weight:600;font-size:14.5px;transition:transform .16s ease;
+}
+.sc-btn-outline-dark:active{transform:scale(.97)}
+
+/* Lime Weekly Goal Card */
+.sc-goal-card{
+  margin:12px 12px 0;background:var(--sc-lime);color:var(--sc-ink);
+  border-radius:24px;padding:16px 18px;display:flex;align-items:center;gap:16px;
+  cursor:pointer;transition:transform .16s ease;
+}
+.sc-goal-card:active{transform:scale(.985)}
+.sc-goal-num{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:34px;line-height:1}
+.sc-goal-bars{display:flex;gap:5px}
+.sc-goal-seg{flex:1;height:8px;border-radius:4px;border:1.5px solid var(--sc-ink)}
+.sc-goal-seg.fill{background:var(--sc-ink)}
+
+/* Section Headers */
+.sc-sec-head{
+  padding:22px 18px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+}
+.sc-sec-head h2{margin:0;font-size:21px;font-weight:800;color:var(--sc-ink)}
+.sc-sec-sub{font-size:13px;color:var(--sc-muted);font-weight:500}
+
+/* White Cards */
+.sc-card{
+  margin:0 12px 10px;background:var(--sc-surface);border-radius:22px;padding:14px 16px;color:var(--sc-ink);
+}
+.sc-btn-dark-sm{
+  height:36px;padding:0 16px;border-radius:18px;background:var(--sc-ink);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:13px;font-weight:600;white-space:nowrap;
+}
+.sc-btn-lime-sm{
+  height:36px;padding:0 16px;border-radius:18px;background:var(--sc-lime);color:var(--sc-ink);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:13px;font-weight:700;white-space:nowrap;
+}
+.sc-btn-soft-sm{
+  height:36px;padding:0 14px;border-radius:18px;background:#E7EAE0;color:var(--sc-ink);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:13px;font-weight:600;white-space:nowrap;
+}
+
+/* Horizontal Scrolls */
+.sc-hscroll{display:flex;gap:10px;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+.sc-hscroll::-webkit-scrollbar{display:none}
+.sc-today-card{
+  width:186px;flex:none;background:var(--sc-surface);border-radius:22px;padding:14px;
+  display:flex;flex-direction:column;gap:7px;cursor:pointer;transition:transform .16s ease;
+}
+.sc-today-card:active{transform:scale(.97)}
+.sc-today-time{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;line-height:1}
+
+/* CEFR Community Cards (A1 - C1) */
+.sc-comm-stack{display:flex;flex-direction:column;gap:10px;padding:0 12px}
+.sc-comm-card-full{
+  width:100%;border-radius:24px;padding:18px 20px;color:#fff;
+  display:flex;align-items:center;gap:16px;cursor:pointer;
+  transition:transform .16s ease,box-shadow .16s ease;
+  box-shadow:0 8px 22px rgba(14,17,15,.1);
+}
+.sc-comm-card-full:active{transform:scale(.985)}
+.sc-comm-card{
+  width:196px;flex:none;border-radius:24px;padding:16px;color:#fff;
+  display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .16s ease;
+}
+.sc-comm-card:active{transform:scale(.97)}
+.sc-comm-lvl{
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:28px;line-height:1;
+  color:var(--sc-lime);
+}
+
+/* Floating Bottom Pill Nav (4 Tabs) */
+#scBnav,.sc-bnav{
+  position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);
+  width:min(420px,calc(100% - 24px));z-index:45;
+  background:#0E110F!important;border-radius:30px;padding:7px;
+  border:1px solid rgba(255,255,255,.12);
+  font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  display:flex;justify-content:space-between;align-items:center;gap:4px;
+  box-shadow:0 14px 34px rgba(14,17,15,.34);
+}
+#scBnav button,.sc-bnav button{
+  flex:1;height:46px;border-radius:23px;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  font-size:12.5px;font-weight:600;color:#A9B3AB;
+  background:transparent;border:0;cursor:pointer;
+  transition:background .2s ease,color .2s ease,transform .14s ease;white-space:nowrap;padding:0 8px;
+}
+#scBnav button.on,.sc-bnav button.on{background:#C8F53C!important;color:#0E110F!important;font-weight:700}
+.sc-bnav button:active{transform:scale(.95)}
+
+/* Pills, Chips, Badges */
+.sc-chips{display:flex;gap:7px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:none}
+.sc-chips::-webkit-scrollbar{display:none}
+.sc-chip{
+  height:34px;padding:0 14px;border-radius:17px;
+  background:rgba(255,255,255,.78);border:1px solid rgba(14,17,15,.1);
+  color:var(--sc-ink);font-size:12.5px;font-weight:600;
+  white-space:nowrap;display:inline-flex;align-items:center;gap:6px;
+}
+.sc-chip.on{background:var(--sc-ink);color:var(--sc-lime);border-color:var(--sc-ink)}
+.sc-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;
+  font-size:11px;font-weight:700;letter-spacing:.01em;
+}
+.sc-badge-lvl{background:#E7EAE0;color:var(--sc-ink)}
+.sc-badge-open{background:var(--sc-green-bg);color:var(--sc-green)}
+.sc-badge-almost{background:var(--sc-amber-bg);color:var(--sc-amber)}
+.sc-badge-full{background:#ECEEE8;color:var(--sc-muted)}
+.sc-badge-done{background:#E8E7FF;color:var(--sc-indigo)}
+.sc-badge-cancel{background:#F3E5E5;color:#9E2424}
+
+/* Search & Form Inputs */
+.sc-search-wrap{padding:0 12px 10px;display:flex;gap:8px;align-items:center}
+.sc-input{
+  width:100%;height:42px;border-radius:16px;border:1.5px solid rgba(14,17,15,.12);
+  background:#fff;color:var(--sc-ink);padding:0 14px;font-size:14px;outline:none;
+}
+.sc-input:focus{border-color:var(--sc-ink)}
+.sc-textarea{
+  width:100%;min-height:82px;border-radius:16px;border:1.5px solid rgba(14,17,15,.12);
+  background:#fff;color:var(--sc-ink);padding:10px 14px;font-size:14px;outline:none;resize:vertical;
+}
+.sc-select{
+  height:40px;border-radius:14px;border:1.5px solid rgba(14,17,15,.12);
+  background:#fff;color:var(--sc-ink);padding:0 10px;font-size:13px;font-weight:600;outline:none;
+}
+
+/* Segmented Tabs */
+.sc-seg{margin:0 12px 12px;padding:4px;background:#E1E5D8;border-radius:18px;display:flex;gap:4px}
+.sc-seg button{flex:1;height:36px;border-radius:14px;font-size:12.5px;font-weight:600;color:var(--sc-muted)}
+.sc-seg button.on{background:#fff;color:var(--sc-ink);font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+
+/* Speaking Room & Lobby UI */
+.sc-room-wrap{
+  display:flex;flex-direction:column;min-height:100vh;
+  background:radial-gradient(80% 45% at 50% 0%,rgba(200,245,60,.08),transparent 65%),#0E110F;
+  color:#fff;padding-bottom:104px;
+}
+.sc-lobby-inner{
+  width:100%;max-width:500px;margin:0 auto;padding:20px 16px 40px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.sc-lobby-card{
+  background:linear-gradient(160deg,#1B231E,#141A16);
+  border:1px solid rgba(255,255,255,.10);border-radius:26px;padding:18px;
+  box-shadow:0 14px 32px rgba(0,0,0,.28);
+}
+.sc-lobby-ico{
+  width:44px;height:44px;border-radius:15px;
+  background:rgba(200,245,60,.14);border:1px solid rgba(200,245,60,.32);
+  color:#C8F53C;display:flex;align-items:center;justify-content:center;flex:none;
+}
+.sc-lobby-rules{
+  display:flex;align-items:flex-start;gap:12px;
+  background:#171E19;border:1px solid rgba(255,255,255,.10);
+  border-radius:20px;padding:14px 16px;font-size:13px;line-height:1.45;color:#DDE3DE;cursor:pointer;
+}
+.sc-lobby-rules input{accent-color:#C8F53C;width:18px;height:18px;margin-top:2px;flex:none;cursor:pointer}
+.sc-room-inner{width:100%;max-width:600px;margin:0 auto;display:flex;flex-direction:column}
+.sc-room-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08);
+  background:rgba(14,17,15,.85);backdrop-filter:blur(10px);gap:10px;
+  position:sticky;top:0;z-index:20;
+}
+.sc-room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px;padding:16px 14px}
+.sc-ptile{
+  background:linear-gradient(165deg,#1B231E,#151B17);border:1.5px solid #2A342E;border-radius:22px;
+  padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;
+  transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease;
+}
+.sc-ptile.speaking{border-color:var(--sc-lime);box-shadow:0 0 0 3px rgba(200,245,60,.18),0 10px 24px rgba(200,245,60,.10)}
+.sc-ptile-av{
+  width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:21px;color:var(--sc-ink);
+  box-shadow:0 6px 16px rgba(0,0,0,.28);
+}
+.sc-ptile-hand{
+  position:absolute;top:10px;right:10px;background:var(--sc-lime);color:var(--sc-ink);
+  border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700;
+}
+.sc-room-panels{
+  margin:4px 14px 14px;background:#161C18;border:1px solid rgba(255,255,255,.10);
+  border-radius:26px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.sc-room-tabs{display:flex;border-bottom:1px solid rgba(255,255,255,.08);background:#121713;padding:4px}
+.sc-room-tabs button{flex:1;padding:10px 6px;border-radius:16px;font-size:12.5px;font-weight:600;color:#A9B3AB;border:0;transition:background .18s,color .18s}
+.sc-room-tabs button.on{background:rgba(200,245,60,.14);color:var(--sc-lime);font-weight:700}
+.sc-room-body{padding:14px;max-height:360px;overflow-y:auto}
+.sc-room-controls{
+  position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);
+  width:min(420px,calc(100% - 24px));background:rgba(24,31,26,.94);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.14);border-radius:28px;
+  padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:50;
+  box-shadow:0 16px 38px rgba(0,0,0,.55);
+}
+.sc-ctrl-btn{
+  flex:1;height:46px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:5px;
+  font-size:12px;font-weight:700;color:#fff;background:#2A332D;
+}
+.sc-ctrl-btn.active{background:var(--sc-lime);color:var(--sc-ink)}
+.sc-ctrl-btn.danger{background:var(--sc-red);color:#fff}
+
+/* Modal Sheet */
+.sc-modal-backdrop{
+  position:fixed;inset:0;z-index:80;background:rgba(14,17,15,.58);backdrop-filter:blur(6px);
+  display:flex;align-items:flex-end;justify-content:center;padding:12px;
+}
+@media(min-width:640px){.sc-modal-backdrop{align-items:center}}
+.sc-modal-box{
+  width:100%;max-width:460px;max-height:88vh;overflow-y:auto;
+  background:var(--sc-bg);color:var(--sc-ink);border-radius:28px;padding:20px;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+.sc-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sc-modal-head h3{margin:0;font-size:21px;font-weight:800}
+.sc-close-x{
+  width:34px;height:34px;border-radius:50%;background:#E1E5D8;color:var(--sc-ink);
+  display:flex;align-items:center;justify-content:center;font-weight:700;
+}
+
+/* Redemittel */
+.sc-phrase-card{background:#222A24;border:1px solid #333F36;border-radius:16px;padding:12px;margin-bottom:8px}
+.sc-phrase-de{font-size:15px;font-weight:700;color:#fff;line-height:1.35}
+.sc-phrase-uz{font-size:12.5px;color:#A9B3AB;margin-top:3px}
+.sc-phrase-actions{display:flex;gap:6px;margin-top:9px}
+.sc-phrase-btn{
+  height:30px;padding:0 11px;border-radius:10px;font-size:11.5px;font-weight:700;
+  background:#303B33;color:#fff;display:inline-flex;align-items:center;gap:4px;
+}
+.sc-phrase-btn.lime{background:var(--sc-lime);color:var(--sc-ink)}
+
+/* Achievements & Stats */
+.sc-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 12px}
+.sc-stat-box{background:#fff;border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.sc-stat-val{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;line-height:1}
+.sc-ach-card{background:#fff;border-radius:18px;padding:12px;display:flex;align-items:center;gap:12px;border:1.5px solid transparent}
+.sc-ach-card.unlocked{border-color:var(--sc-lime);background:#FAFFF0}
+.sc-ach-card.locked{opacity:.62}
+.sc-ach-ico{width:42px;height:42px;border-radius:14px;background:#EEF0E8;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.sc-ach-card.unlocked .sc-ach-ico{background:var(--sc-lime)}
+
+/* Always-Open Live Lounge & Drop-in Cards */
+.sc-live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#58CC02;box-shadow:0 0 0 0 rgba(88,204,2,.65);animation:scPulse 1.8s infinite}
+@keyframes scPulse{0%{box-shadow:0 0 0 0 rgba(88,204,2,.65)}70%{box-shadow:0 0 0 8px rgba(88,204,2,0)}100%{box-shadow:0 0 0 0 rgba(88,204,2,0)}}
+.sc-open-room-stack{display:flex;flex-direction:column;gap:10px;padding:0 12px 12px}
+.sc-open-room-card{
+  width:100%;background:var(--sc-surface);border-radius:22px;padding:15px 16px;
+  display:flex;flex-direction:column;gap:8px;cursor:pointer;
+  border:1.5px solid rgba(14,17,15,.08);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.sc-open-room-card:active{transform:scale(.97)}
+.sc-open-lvl-pill{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:4px 10px;border-radius:10px;color:#fff;
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;
+}
+
+/* Duolingo-Style Progress Tab */
+.sc-duo-hero{
+  margin:0 12px 12px;background:#fff;border-radius:26px;padding:18px;
+  border:2px solid #E2E6DA;border-bottom:5px solid #CED5C3;
+  display:flex;flex-direction:column;gap:14px;
+}
+.sc-duo-hero-top{display:flex;align-items:center;gap:14px}
+.sc-duo-mascot{
+  width:62px;height:62px;border-radius:20px;background:#FFF4CC;
+  border:2px solid #FFD95A;border-bottom:4px solid #E5B800;
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.sc-duo-xpbar-wrap{display:flex;flex-direction:column;gap:6px}
+.sc-duo-xpbar{
+  height:14px;border-radius:99px;background:#E5EAE0;overflow:hidden;
+  border:1.5px solid #D4DBC9;position:relative;
+}
+.sc-duo-xpfill{
+  height:100%;border-radius:99px;
+  background:linear-gradient(180deg,#6EE812 0%,#58CC02 100%);
+  position:relative;transition:width .35s ease;
+}
+.sc-duo-xpfill::after{
+  content:"";position:absolute;top:2px;left:6px;right:6px;height:4px;
+  border-radius:99px;background:rgba(255,255,255,.42);
+}
+.sc-duo-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 12px}
+.sc-duo-stat{
+  background:#fff;border-radius:22px;padding:14px;
+  border:2px solid #E2E6DA;border-bottom:4px solid #CED5C3;
+  display:flex;align-items:center;gap:12px;
+}
+.sc-duo-stat-ico{
+  width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:none;
+}
+.sc-duo-stat-val{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;line-height:1.05;color:var(--sc-ink)}
+.sc-duo-stat-lbl{font-size:12px;font-weight:600;color:var(--sc-muted);margin-top:2px}
+.sc-duo-goal{
+  margin:0 12px 10px;background:#fff;border-radius:24px;padding:16px;
+  border:2px solid #E2E6DA;border-bottom:5px solid #CED5C3;
+}
+.sc-duo-gbtn{
+  flex:1;height:42px;border-radius:14px;font-size:13px;font-weight:800;
+  background:#F3F5EE;color:var(--sc-ink);
+  border:2px solid #DCE2D3;border-bottom:4px solid #C6CEBC;
+  transition:transform .12s ease,background .15s ease;
+}
+.sc-duo-gbtn:active{transform:translateY(2px);border-bottom-width:2px}
+.sc-duo-gbtn.on{
+  background:#58CC02;color:#fff;border-color:#46A302;border-bottom-color:#3B8B00;
+}
+.sc-duo-ach-list{padding:0 12px;display:flex;flex-direction:column;gap:10px}
+.sc-duo-ach{
+  background:#fff;border-radius:22px;padding:13px 14px;
+  border:2px solid #E2E6DA;border-bottom:4px solid #CED5C3;
+  display:flex;align-items:center;gap:13px;
+}
+.sc-duo-ach.unlocked{
+  background:#F7FFE8;border-color:#8CE034;border-bottom-color:#58CC02;
+}
+.sc-duo-ach.locked{background:#FAFBF7}
+.sc-duo-badge{
+  width:56px;height:56px;border-radius:18px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  background:#EEF2E6;border:2px solid #DCE2D3;border-bottom:4px solid #C6CEBC;
+  position:relative;
+}
+.sc-duo-ach.unlocked .sc-duo-badge{
+  background:#FFF7D6;border-color:#FFD95A;border-bottom-color:#E5B800;
+}
+.sc-duo-ach.locked .sc-duo-badge svg{filter:grayscale(1) opacity(.52)}
+.sc-duo-badge-status{
+  position:absolute;right:-5px;bottom:-5px;width:22px;height:22px;border-radius:50%;
+  background:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.15);
+}
+.sc-duo-mini-bar{
+  height:7px;border-radius:99px;background:#E5EAE0;overflow:hidden;margin-top:6px;
+}
+.sc-duo-mini-fill{height:100%;border-radius:99px;background:#1CB0F6}
+
+/* Toast */
+.sc-toast{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:120;
+  background:#171D19;color:#C8F53C;border:1.5px solid rgba(200,245,60,.45);padding:10px 18px;border-radius:99px;
+  font-size:13px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.42);pointer-events:none;white-space:nowrap;
+}
+
 </style>
 </head>
 <body data-screen="home">
@@ -3265,6 +3814,7 @@ body:not([data-theme="light"]) #s-home .hmcard.hmcard-team:active{box-shadow:0 3
 
   <section class="screen" id="s-chat"></section>
   <section class="screen" id="s-team"></section>
+  <section class="screen" id="s-sprechen"></section>
   <section class="screen" id="s-lessons"></section>
   <section class="screen" id="s-kerakli"></section>
   <section class="screen" id="s-ai"></section>
@@ -3813,7 +4363,7 @@ function syncHmNav(n){
 const _SCR_ANIM=['leaving','anim-in-r','anim-out-l','anim-in-l','anim-out-r','anim-push-in','anim-push-out','anim-pop-in','anim-pop-out'];
 const _TAB_ORD={home:0,lessons:1,kerakli:2,more:3};
 let LAST_TAB='home';
-const _SCR_DEPTH={home:0,lessons:0,kerakli:0,more:0,level:1,speak:1,ai:1,chat:1,team:1,notif:1,intro:2,wp:2,exam:3,stats:4};
+const _SCR_DEPTH={home:0,lessons:0,kerakli:0,more:0,level:1,speak:1,ai:1,chat:1,team:1,sprechen:1,notif:1,intro:2,wp:2,exam:3,stats:4};
 function go(n){
  if(n===cur)return;
  const prev=cur;
@@ -3825,6 +4375,7 @@ function go(n){
  if(n==='kerakli')didRender=!!renderKerakliScreen();
  if(n==='ai')didRender=!!renderAiScreen();
  if(n==='team')didRender=!!renderTeamScreen();
+ if(n==='sprechen')didRender=!!renderSprechenClub();
  if(prev==='ai'&&n!=='ai'&&typeof aiStopAll==='function')aiStopAll();
  if(n==='more')didRender=!!renderMoreScreen();
  if(n==='notif'){renderNotifScreen();didRender=true;}
@@ -5958,6 +6509,7 @@ function openNotifTarget(tgt,extra){
   return;
  }
  if(tgt==='ai'){go('ai');return}
+ if(tgt==='sprechen'){go('sprechen');return}
  if(tgt==='prufung'){LV_PIN=2;LV_FROM_HOME=true;go('level');return}
  if(tgt==='words'){openSpeak('words',true);return}
  if(tgt==='chat'){openGlobalChat();return}
@@ -7161,9 +7713,12 @@ function renderKerakliScreen(){
      <div class="kr-tile-txt"><b>DeutschX Team</b><small>Hamkor va jamoa topish</small></div>
      <div class="kr-dx-foot"><span class="kr-dx-pill">Jamoa</span><span class="kr-dx-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
     </button>
-    <button type="button" class="kr-tile c-blue2 press" data-kr="prufung">
-     <div class="kr-tile-txt"><b>Imtihonlar</b><small>telc B1 test va mashq</small></div>
-     <div class="kr-tile-art"><img decoding="async" src="${KR_ICONS.swords}" alt=""></div>
+    <button type="button" class="kr-tile c-sprechen press" data-kr="prufung">
+     <div class="kr-tile-txt"><b>Sprechen Club</b><small>24/7 jonli nemischa suhbat</small></div>
+     <div class="kr-sc-foot">
+       <span class="kr-sc-live"><i></i>Doim ochiq</span>
+       <span class="kr-sc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span>
+     </div>
     </button>
     <button type="button" class="kr-tile c-brown press" data-kr="ai">
      <div class="kr-tile-txt"><b>Herr Klaus</b><small>AI ustoz bilan suhbat</small></div>
@@ -7204,7 +7759,7 @@ function renderKerakliScreen(){
   else if(k==='words')openSpeak('words',true);
   else if(k==='ai'){AI_ST.stage='pick';go('ai')}
   else if(k==='foto')openSpeak('foto',true);
-  else if(k==='prufung'){LV_PIN=2;LV_FROM_HOME=true;go('level')}
+  else if(k==='prufung'){go('sprechen')}
   else if(k==='list')openSpeak('list');
   else if(k==='chat')openGlobalChat();
   else if(k==='team')openTeamScreen();
@@ -8160,7 +8715,7 @@ function paintHome(force){
   ["So‘zlar",wordsPct],['Natija',tried.length?Math.round(tried.reduce((a,y)=>a+HIST[y.id].best,0)/tried.length):0]];
  const tile=(k,ic,t)=>`<button class="hmt" data-hm="${k}"><span>${ic}</span>${t}</button>`;
  const name=(ME&&ME.name)||'Mehmon',photo=ME&&ME.photo;
- const statsHTML=`<div class="hmstats">${bars.map(b=>`<div class="hmbar"><b>${b[1]}%</b><span><s style="height:${b[1]}%"></s></span><small>${b[0]}</small></div>`).join('')}</div>`;
+ const statsHTML=`<div class="hmstats">${bars.map(b=>`<div class="hmbar"><b>${b[1]}%</b><span><s class="${b[1]<=0?'zero':''}" style="height:${b[1]}%"></s></span><small>${b[0]}</small></div>`).join('')}</div>`;
  const ads=ADS_CACHE||[];
  const postsList=NOTIF_CACHE||[];
  const postImgs=postsList.filter(p=>p&&p.img);
@@ -10342,6 +10897,1695 @@ window.groupsAdmBind=async function(w){
  paintList();
 };
 
+})();
+
+</script>
+<script id="sprechen-club-js">
+/* ============ DEUTSCHX SPRECHEN CLUB (Real Firebase + WebRTC P2P Audio, Zero Fake Users) ============ */
+(function(){
+'use strict';
+
+const scEsc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const scToast = (msg) => {
+  const old = document.querySelector('.sc-toast');
+  if (old) old.remove();
+  const d = document.createElement('div');
+  d.className = 'sc-toast';
+  d.textContent = msg;
+  document.body.appendChild(d);
+  setTimeout(() => { if (d.parentNode) d.remove(); }, 2800);
+};
+const scCopy = (txt) => {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => scToast('Ibora nusxalandi ✓')).catch(() => scCopyFallback(txt));
+  } else { scCopyFallback(txt); }
+};
+const scCopyFallback = (txt) => {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    scToast('Ibora nusxalandi ✓');
+  } catch (e) { scToast('Nusxalash imkoni bo‘lmadi'); }
+};
+
+const isFbLive = () => (typeof FB !== 'undefined' && FB && FB.db && FB.auth && FB.auth.currentUser && typeof ME !== 'undefined' && ME && ME.uid && ME.uid !== 'demo');
+const getUid = () => (typeof ME !== 'undefined' && ME && ME.uid) ? ME.uid : 'guest';
+const getUserName = () => (typeof ME !== 'undefined' && ME && ME.name && String(ME.name).trim()) ? String(ME.name).trim() : 'Foydalanuvchi';
+function syncProfileName() {
+  const appName = (typeof ME !== 'undefined' && ME && ME.name && String(ME.name).trim()) ? String(ME.name).trim() : '';
+  if (typeof ST !== 'undefined' && ST && ST.profile) {
+    if (appName) ST.profile.name = appName;
+    else if (!ST.profile.name) ST.profile.name = 'Foydalanuvchi';
+    return ST.profile.name;
+  }
+  return appName || 'Foydalanuvchi';
+}
+const STORAGE_KEY = () => 'dx_sc_clean_v2_' + getUid();
+
+/* ---------- Reference Redemittel & Achievements ---------- */
+const REDEMITTEL_CATEGORIES = [
+  { id: 'meinung', name: 'Meinung äußern', uz: 'Fikr bildirish', phrases: [
+    { de: 'Meiner Meinung nach …', uz: 'Mening fikrimcha …', lvl: 'A1–A2' },
+    { de: 'Ich denke, dass …', uz: 'Menimcha …', lvl: 'A1–A2' },
+    { de: 'Ich bin der Ansicht, dass …', uz: 'Men shunday fikrdamanki …', lvl: 'B1' },
+    { de: 'Aus meiner Sicht lässt sich sagen, dass …', uz: 'Mening nazarimda …', lvl: 'B2–C1' }
+  ]},
+  { id: 'zustimmen', name: 'Zustimmen', uz: 'Qo‘shilish', phrases: [
+    { de: 'Da stimme ich dir zu.', uz: 'Bu borada senga qo‘shilaman.', lvl: 'A1–A2' },
+    { de: 'Genau, das sehe ich auch so.', uz: 'To‘g‘ri, men ham shunday o‘ylayman.', lvl: 'B1' },
+    { de: 'Das ist ein guter Punkt.', uz: 'Bu juda yaxshi fikr.', lvl: 'A1–A2' }
+  ]},
+  { id: 'widersprechen', name: 'Widersprechen', uz: 'Qarshi fikr', phrases: [
+    { de: 'Da bin ich anderer Meinung.', uz: 'Bu borada boshqacha fikrdaman.', lvl: 'A1–A2' },
+    { de: 'Ich sehe das etwas anders.', uz: 'Men buni biroz boshqacha ko‘raman.', lvl: 'B1' },
+    { de: 'Ich verstehe deinen Punkt, aber …', uz: 'Fikringni tushunaman, lekin …', lvl: 'B1' }
+  ]},
+  { id: 'nachfragen', name: 'Nachfragen', uz: 'Aniqlashtirish', phrases: [
+    { de: 'Wie meinst du das genau?', uz: 'Aniqrog‘i nimani nazarda tutyapsan?', lvl: 'A1–A2' },
+    { de: 'Kannst du das bitte erklären?', uz: 'Buni tushuntirib bera olasanmi?', lvl: 'A1–A2' },
+    { de: 'Warum denkst du so?', uz: 'Nega bunday deb o‘ylaysan?', lvl: 'B1' }
+  ]},
+  { id: 'beispiele', name: 'Beispiele geben', uz: 'Misol keltirish', phrases: [
+    { de: 'Zum Beispiel …', uz: 'Masalan …', lvl: 'A1–A2' },
+    { de: 'Ein gutes Beispiel dafür ist …', uz: 'Bunga yaxshi misol — …', lvl: 'B1' }
+  ]},
+  { id: 'zeit', name: 'Zeit gewinnen', uz: 'O‘ylab olish', phrases: [
+    { de: 'Lass mich kurz überlegen.', uz: 'Biroz o‘ylab olay.', lvl: 'A1–A2' },
+    { de: 'Das ist eine interessante Frage.', uz: 'Bu qiziqarli savol.', lvl: 'B1' }
+  ]},
+  { id: 'fortsetzen', name: 'Gespräch fortsetzen', uz: 'Suhbatni davom ettirish', phrases: [
+    { de: 'Und was meinst du?', uz: 'Sen nima deysan?', lvl: 'A1–A2' },
+    { de: 'Wie siehst du das?', uz: 'Sen bunga qanday qaraysan?', lvl: 'B1' }
+  ]},
+  { id: 'zusammenfassen', name: 'Zusammenfassen', uz: 'Xulosa qilish', phrases: [
+    { de: 'Zusammenfassend kann man sagen, dass …', uz: 'Xulosa qilib aytganda …', lvl: 'B1' },
+    { de: 'Also sind wir uns einig, dass …', uz: 'Demak, biz … degan fikrda yakdilmiz.', lvl: 'B1' }
+  ]}
+];
+
+/* ---------- Unified Duolingo-Style Illustrated SVG Icons ---------- */
+const DUO_ICONS = {
+  crown: `<svg width="36" height="36" viewBox="0 0 48 48" fill="none"><path d="M8 34L5 15l11 8 8-12 8 12 11-8-3 19H8z" fill="#FFC800" stroke="#1F2937" stroke-width="2.6" stroke-linejoin="round"/><path d="M10 34h28v5a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2v-5z" fill="#FF9600" stroke="#1F2937" stroke-width="2.6" stroke-linejoin="round"/><circle cx="24" cy="11" r="3" fill="#FFF" stroke="#1F2937" stroke-width="2.2"/><circle cx="6" cy="14" r="2.5" fill="#FFF" stroke="#1F2937" stroke-width="2.2"/><circle cx="42" cy="14" r="2.5" fill="#FFF" stroke="#1F2937" stroke-width="2.2"/><path d="M15 29h18" stroke="#FFF4B8" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  xp: `<svg width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M26 5L11 26h11l-2 17 17-22H26l0-16z" fill="#FFC800" stroke="#1F2937" stroke-width="2.8" stroke-linejoin="round"/><path d="M23 12l-7 11h6" stroke="#FFF6C4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  chats: `<svg width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M9 12c0-2.8 2.2-5 5-5h20c2.8 0 5 2.2 5 5v16c0 2.8-2.2 5-5 5H20l-8 7v-7h-1c-1.1 0-2-.9-2-2V12z" fill="#58CC02" stroke="#1F2937" stroke-width="2.8" stroke-linejoin="round"/><path d="M17 16v8M24 14v12M31 17v6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+  minutes: `<svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect x="19" y="5" width="10" height="4" rx="2" fill="#FFC800" stroke="#1F2937" stroke-width="2.5"/><circle cx="24" cy="27" r="15" fill="#1CB0F6" stroke="#1F2937" stroke-width="2.8"/><circle cx="24" cy="27" r="10.5" fill="#E6F7FF"/><path d="M24 20v7l5 3" stroke="#1F2937" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  streak: `<svg width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M25 6c1 7-4 10-4 15 0 2.5 1.8 4.2 4 4.2 3 0 4.5-2.8 4-6.2 5 3.6 8 9 8 14.5C37 40.5 31.2 44 24 44s-13-4-13-11.5c0-6.5 4.2-12 8-15.5 0 2.5 1.2 4.2 2.5 4.2-1-4.8 1-10.2 3.5-15.2z" fill="#FF9600" stroke="#1F2937" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 41c-4.2 0-7-2.6-7-6.5 0-3.2 2.2-6 4.5-7.8 0 2 1.2 3.3 2.5 3.3 1.8 0 2.8-1.8 2.5-4 2.8 2.2 4.5 5 4.5 8.5 0 3.9-2.8 6.5-7 6.5z" fill="#FFC800"/></svg>`,
+  target: `<svg width="26" height="26" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" fill="#FF4B4B" stroke="#1F2937" stroke-width="2.8"/><circle cx="24" cy="24" r="12" fill="#fff" stroke="#1F2937" stroke-width="2.4"/><circle cx="24" cy="24" r="6" fill="#FF4B4B" stroke="#1F2937" stroke-width="2.4"/><path d="M30 18l11-11m0 0h-6m6 0v6" stroke="#1F2937" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#58CC02"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  lock: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#94A3B8"/><rect x="7.5" y="11" width="9" height="7" rx="1.8" fill="#fff"/><path d="M9.5 11V9a2.5 2.5 0 0 1 5 0v2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  ach: {
+    first_conv: `<svg width="36" height="36" viewBox="0 0 48 48" fill="none"><rect x="17" y="7" width="14" height="20" rx="7" fill="#58CC02" stroke="#1F2937" stroke-width="2.6"/><path d="M21 13h6M21 18h6" stroke="#D7FFB8" stroke-width="2.4" stroke-linecap="round"/><path d="M12 22c0 6.6 5.4 12 12 12s12-5.4 12-12" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><path d="M24 34v7M17 41h14" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+    five_events: `<svg width="36" height="36" viewBox="0 0 48 48" fill="none"><path d="M25 6c1 7-4 10-4 15 0 2.5 1.8 4.2 4 4.2 3 0 4.5-2.8 4-6.2 5 3.6 8 9 8 14.5C37 40.5 31.2 44 24 44s-13-4-13-11.5c0-6.5 4.2-12 8-15.5 0 2.5 1.2 4.2 2.5 4.2-1-4.8 1-10.2 3.5-15.2z" fill="#FF9600" stroke="#1F2937" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 41c-4.2 0-7-2.6-7-6.5 0-3.2 2.2-6 4.5-7.8 0 2 1.2 3.3 2.5 3.3 1.8 0 2.8-1.8 2.5-4 2.8 2.2 4.5 5 4.5 8.5 0 3.9-2.8 6.5-7 6.5z" fill="#FFC800"/></svg>`,
+    ten_events: `<svg width="36" height="36" viewBox="0 0 48 48" fill="none"><path d="M14 9h20v11c0 6-4.5 10.5-10 10.5S14 26 14 20V9z" fill="#FFC800" stroke="#1F2937" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 12H8c0 5 2.5 8 6 8M34 12h6c0 5-2.5 8-6 8" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 30.5V37M16 41h16l-2-4H18l-2 4z" fill="#FF9600" stroke="#1F2937" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 14l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6L24 14z" fill="#FFF"/></svg>`,
+    hundred_mins: `<svg width="36" height="36" viewBox="0 0 48 48" fill="none"><rect x="19" y="5" width="10" height="4" rx="2" fill="#FFC800" stroke="#1F2937" stroke-width="2.5"/><circle cx="24" cy="27" r="15" fill="#1CB0F6" stroke="#1F2937" stroke-width="2.6"/><circle cx="24" cy="27" r="10.5" fill="#E6F7FF"/><path d="M24 20v7l5 3" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    weekly_reg: `<svg width="36" height="36" viewBox="0 0 48 48" fill="none"><rect x="8" y="10" width="32" height="30" rx="6" fill="#fff" stroke="#1F2937" stroke-width="2.6"/><path d="M8 18c0-4.4 2.7-8 6-8h20c3.3 0 6 3.6 6 8v2H8v-2z" fill="#FF4B4B" stroke="#1F2937" stroke-width="2.6"/><path d="M16 7v6M32 7v6" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><path d="M18 29l4 4 8-8.5" stroke="#58CC02" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    club_member: `<svg width="36" height="36" viewBox="0 0 48 48" fill="none"><circle cx="17" cy="18" r="6" fill="#CE82FF" stroke="#1F2937" stroke-width="2.6"/><circle cx="31" cy="18" r="6" fill="#1CB0F6" stroke="#1F2937" stroke-width="2.6"/><path d="M7 38c0-5.5 4.5-9 10-9s10 3.5 10 9" fill="#CE82FF" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/><path d="M21 38c0-5.5 4.5-9 10-9s10 3.5 10 9" fill="#1CB0F6" stroke="#1F2937" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+    comm_builder: `<svg width="36" height="36" viewBox="0 0 48 48" fill="none"><path d="M24 7L7 17h34L24 7z" fill="#FFC800" stroke="#1F2937" stroke-width="2.6" stroke-linejoin="round"/><rect x="11" y="17" width="6" height="17" fill="#E6F7FF" stroke="#1F2937" stroke-width="2.4"/><rect x="21" y="17" width="6" height="17" fill="#E6F7FF" stroke="#1F2937" stroke-width="2.4"/><rect x="31" y="17" width="6" height="17" fill="#E6F7FF" stroke="#1F2937" stroke-width="2.4"/><rect x="7" y="34" width="34" height="6" rx="2" fill="#FF9600" stroke="#1F2937" stroke-width="2.6"/></svg>`,
+    disc_explorer: `<svg width="36" height="36" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17" fill="#1CB0F6" stroke="#1F2937" stroke-width="2.6"/><circle cx="24" cy="24" r="12" fill="#fff" stroke="#1F2937" stroke-width="2.2"/><path d="M29.5 18.5l-3.5 8.5-8.5 3.5 3.5-8.5 8.5-3.5z" fill="#FF4B4B" stroke="#1F2937" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="24" r="2" fill="#1F2937"/></svg>`
+  }
+};
+
+const ACHIEVEMENTS_DEF = [
+  { code: 'first_conv', title: 'First Conversation', desc: 'Birinchi speaking suhbat yakunlandi', cur: s => s.attendedEvents.length, max: 1, check: s => s.attendedEvents.length >= 1 },
+  { code: 'five_events', title: '5 Conversations', desc: '5 ta speaking suhbatda qatnashuv', cur: s => s.attendedEvents.length, max: 5, check: s => s.attendedEvents.length >= 5 },
+  { code: 'ten_events', title: '10 Conversations', desc: '10 ta speaking suhbatda qatnashuv', cur: s => s.attendedEvents.length, max: 10, check: s => s.attendedEvents.length >= 10 },
+  { code: 'hundred_mins', title: '100 Speaking Minutes', desc: 'Jami 100 daqiqa jonli amaliyot', cur: s => s.speakingMinutes, max: 100, check: s => s.speakingMinutes >= 100 },
+  { code: 'weekly_reg', title: 'Weekly Regular', desc: 'Bir haftada kamida 3 ta suhbat', cur: s => s.weeklyAttended, max: 3, check: s => s.weeklyAttended >= 3 },
+  { code: 'club_member', title: 'Club Member', desc: 'Birinchi klubga qo‘shildi', cur: s => s.joinedClubs.length, max: 1, check: s => s.joinedClubs.length >= 1 },
+  { code: 'comm_builder', title: 'Community Builder', desc: 'Klub xonasida suhbatlashdi', cur: s => s.clubEventsAttended, max: 1, check: s => s.clubEventsAttended >= 1 },
+  { code: 'disc_explorer', title: 'Discussion Explorer', desc: '3 xil mavzuda qatnashdi', cur: s => s.topicsExplored.length, max: 3, check: s => s.topicsExplored.length >= 3 }
+];
+
+const OPEN_LOUNGE_META = {
+  id: 'open_lounge',
+  title: 'Erkin Suhbat Xonasi',
+  type: 'Doim ochiq · Jonli suhbat',
+  topic: 'Vaqt cheklovisiz · Boshqa ishtirokchi bilan darhol gaplashing',
+  desc: 'Bu xona doim ishlab turadi. Istalgan vaqtda kiring — agar boshqa foydalanuvchi ham kirsa, darhol nemis tilida jonli gaplashishingiz mumkin.',
+  levelMin: 'A1',
+  levelMax: 'C1',
+  format: 'Jonli audio',
+  capacity: 10,
+  clubId: null,
+  isAlwaysOpen: true,
+  prompts: [
+    'Wie war dein Tag heute? Was hast du gemacht?',
+    'Warum lernst du Deutsch und was ist dein Ziel?',
+    'Was machst du gern in deiner Freizeit?',
+    'Welches Thema interessiert dich im Moment am meisten?'
+  ]
+};
+
+function getRoomMeta(roomId) {
+  if (!roomId) return null;
+  if (roomId === 'open_lounge') return OPEN_LOUNGE_META;
+  const ev = ST.events.find(e => e.id === roomId);
+  if (ev) return ev;
+  if (roomId.startsWith('club_')) {
+    const cid = roomId.slice(5);
+    const club = ST.clubs.find(c => c.id === cid);
+    if (club) {
+      return {
+        id: roomId,
+        title: club.name + ' · Jonli xona',
+        type: 'Doim ochiq klub xonasi',
+        topic: club.desc,
+        desc: club.desc + ' Bu klub xonasi doim ochiq — istalgan vaqtda kirib suhbatdosh bilan gaplashing.',
+        levelMin: club.level,
+        levelMax: club.level,
+        format: '24/7 Jonli audio',
+        capacity: 10,
+        clubId: club.id,
+        isAlwaysOpen: true,
+        prompts: [
+          `Stell dich kurz auf Deutsch vor (${club.level}).`,
+          'Worüber möchtest du heute sprechen?',
+          'Welche Redemittel möchtest du heute üben?'
+        ]
+      };
+    }
+  }
+  return null;
+}
+
+/* ---------- Clean Default State (0 fake people, A1-C1 Communities) ---------- */
+function defaultState() {
+  return {
+    profile: {
+      name: getUserName(),
+      cefr: 'B1',
+      goal: 'TELC',
+      weeklyGoal: 3,
+      hideLeaderboard: false,
+      rulesAccepted: false,
+      notifSettings: { reminders: true, clubs: true, achievements: true }
+    },
+    weeklyAttended: 0,
+    weeklyMinutes: 0,
+    dailyMinutes: { date: '', mins: 0 },
+    speakingMinutes: 0,
+    attendedEvents: [],
+    clubEventsAttended: 0,
+    topicsExplored: [],
+    unlockedAchievements: [],
+    xpLedger: [],
+    joinedClubs: [],
+    registrations: {},
+    waitlist: {},
+    events: [
+      {
+        id: 'ev1', title: 'Mein Wochenende', type: 'Small Talk', topic: 'Kundalik hayot va dam olish',
+        desc: 'Dam olish kunlaringizni qanday o‘tkazishingiz haqida do‘stona suhbat.',
+        levelMin: 'A2', levelMax: 'B1', dateLabel: 'Bugun', timeLabel: '19:00', countdownLabel: 'Bugungi suhbat',
+        duration: 30, format: 'Kichik guruh', capacity: 6,
+        participants: [],
+        moderator: { name: 'Ochiq xona', bio: 'Birinchi kirgan ishtirokchi suhbatni boshlashi mumkin' },
+        status: 'registration_open', clubId: 'c_b1',
+        prompts: [
+          'Was hast du am letzten Wochenende gemacht?',
+          'Verbringst du deine Freizeit lieber drinnen oder draußen?',
+          'Welcher Tag der Woche gefällt dir am besten und warum?'
+        ]
+      },
+      {
+        id: 'ev2', title: 'Ist Online-Lernen besser?', type: 'Diskussion', topic: 'Ta’lim va texnologiya',
+        desc: 'Onlayn va an’anaviy ta’limning afzallik hamda kamchiliklarini muhokama qilamiz.',
+        levelMin: 'B1', levelMax: 'B2', dateLabel: 'Bugun', timeLabel: '20:30', countdownLabel: 'Bugun 20:30',
+        duration: 45, format: 'Kichik guruh', capacity: 6,
+        participants: [],
+        moderator: { name: 'Ochiq xona', bio: 'Diskussion formati' },
+        status: 'registration_open', clubId: 'c_b2',
+        prompts: [
+          'Welche Vorteile hat das Online-Lernen im Vergleich zum Präsenzunterricht?',
+          'Fehlt beim Online-Unterricht der persönliche Kontakt?'
+        ]
+      },
+      {
+        id: 'ev3', title: 'TELC B1 · Teil 3', type: 'TELC Training', topic: 'Gemeinsam etwas planen',
+        desc: 'telc B1 imtihonining 3-qismi (birgalikda reja tuzish) formatida mashq.',
+        levelMin: 'B1', levelMax: 'B1', dateLabel: 'Bugun', timeLabel: '21:15', countdownLabel: 'Bugun 21:15',
+        duration: 30, format: '2 kishilik / juftlik', capacity: 6,
+        participants: [],
+        moderator: { name: 'Ochiq xona', bio: 'telc B1 amaliyoti' },
+        status: 'registration_open', clubId: 'c_b1',
+        prompts: [
+          'Ihr möchtet am Samstag zusammen einen Ausflug machen. Wann und wohin?',
+          'Wie kommt ihr dorthin und was nehmt ihr mit?'
+        ]
+      },
+      {
+        id: 'ev4', title: 'Hallo! Ich stelle mich vor', type: 'Small Talk', topic: 'Tanishuv va salomlashish',
+        desc: 'Yangi boshlovchilar uchun oddiy va tushunarli nemischa tanishuv suhbati.',
+        levelMin: 'A1', levelMax: 'A2', dateLabel: 'Ertaga', timeLabel: '18:30', countdownLabel: 'Ertaga 18:30',
+        duration: 20, format: 'Kichik guruh', capacity: 6,
+        participants: [],
+        moderator: { name: 'Ochiq xona', bio: 'A1–A2 boshlang‘ich guruh' },
+        status: 'registration_open', clubId: 'c_a1',
+        prompts: [
+          'Wie heißt du und woher kommst du?',
+          'Welche Sprachen sprichst du und was sind deine Hobbys?'
+        ]
+      }
+    ],
+    clubs: [
+      {
+        id: 'c_a', name: 'A Community', type: 'Level-based', level: 'A', bg: '#161B18',
+        schedule: 'Doim ochiq', membersCount: 0, visibility: 'Public',
+        desc: 'A daraja: boshlang‘ich va kundalik mavzularda oddiy, qo‘rquvsiz jonli suhbat.',
+        rules: ['Sekin va tushunarli gapiring.', 'Xato qilishdan qo‘rqmang, bir-birimizga yordam beramiz.', 'Shaxsiy kontakt ma’lumotlarini chatda ulashmang.'],
+        announcements: [], chat: []
+      },
+      {
+        id: 'c_b', name: 'B Community', type: 'Level-based', level: 'B', bg: '#3B2BD9',
+        schedule: 'Doim ochiq', membersCount: 0, visibility: 'Public',
+        desc: 'B daraja: fikr bildirish, reja tuzish, muhokama va ravon suhbatlar.',
+        rules: ['Redemittel iboralaridan faol foydalaning.', 'Hurmat va navbat qoidasiga rioya qiling.', 'Reklama va spam taqiqlanadi.'],
+        announcements: [], chat: []
+      },
+      {
+        id: 'c_c', name: 'C Community', type: 'Level-based', level: 'C', bg: '#1F2937',
+        schedule: 'Doim ochiq', membersCount: 0, visibility: 'Public',
+        desc: 'C daraja: yuqori darajadagi chuqur, akademik va erkin munozaralar.',
+        rules: ['Tabiiy va boy nemischa iboralarni qo‘llang.', 'Suhbatdoshni diqqat bilan tinglang.', 'Hamjamiyat qoidalarini buzmang.'],
+        announcements: [], chat: []
+      }
+    ],
+    notifications: [],
+    xpConfig: { attend: 20, complete: 10, weekly: 25, first: 30, clubBonus: 10 }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY());
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.events && parsed.clubs) {
+        if (parsed.clubs.length !== 3 || parsed.clubs.some(c => c.level && c.level.length > 1)) {
+          parsed.clubs = defaultState().clubs;
+        } else {
+          parsed.clubs.forEach(c => { c.schedule = 'Doim ochiq'; });
+        }
+        return parsed;
+      }
+    }
+  } catch (e) {}
+  return defaultState();
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY(), JSON.stringify(ST)); } catch (e) {}
+}
+
+let ST = loadState();
+let UI_STATE = {
+  tab: 'discover', // 'discover' | 'events' | 'clubs' | 'progress'
+  eventSubTab: 'upcoming',
+  eventFilterLvl: 'Hammasi',
+  eventFilterType: 'Hammasi',
+  eventSearch: '',
+  clubSubTab: 'all',
+  clubSearch: '',
+  activeClubId: null,
+  roomState: null
+};
+
+/* ---------- Firebase Real-Time Sync + WebRTC P2P Audio ---------- */
+let _fbEventsRef = null, _fbClubsRef = null, _fbRoomsRef = null;
+let _roomLiveUsers = {};
+let _roomPartRef = null, _roomMsgRef = null, _roomSigRef = null;
+let _localStream = null, _peers = {}, _remoteAudios = {};
+const RTC_CFG = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] };
+
+function initFirebaseSprechenSync() {
+  if (!isFbLive() || _fbEventsRef) return;
+  try {
+    _fbEventsRef = FB.db.ref('sprechen_club/events');
+    _fbEventsRef.on('value', snap => {
+      const val = snap.val();
+      if (val && typeof val === 'object') {
+        Object.keys(val).forEach(evId => {
+          const remote = val[evId];
+          const local = ST.events.find(e => e.id === evId);
+          if (local) {
+            const pObj = remote.participants || {};
+            local.participants = Object.keys(pObj).map(uid => ({
+              uid, name: pObj[uid].name, init: (pObj[uid].name || 'U').charAt(0).toUpperCase(),
+              isMe: uid === getUid()
+            }));
+            if (remote.status) local.status = remote.status;
+          } else if (remote.title) {
+            const pObj = remote.participants || {};
+            ST.events.unshift(Object.assign({}, remote, {
+              id: evId,
+              participants: Object.keys(pObj).map(uid => ({
+                uid, name: pObj[uid].name, init: (pObj[uid].name || 'U').charAt(0).toUpperCase(),
+                isMe: uid === getUid()
+              }))
+            }));
+          }
+        });
+        saveState();
+        if (document.body.dataset.screen === 'sprechen' && !UI_STATE.roomState) renderSprechenClub();
+      }
+    });
+
+    _fbClubsRef = FB.db.ref('sprechen_club/clubs');
+    _fbClubsRef.on('value', snap => {
+      const val = snap.val();
+      if (val && typeof val === 'object') {
+        Object.keys(val).forEach(cid => {
+          const club = ST.clubs.find(c => c.id === cid);
+          if (club && val[cid]) {
+            const mems = val[cid].members || {};
+            club.membersCount = Object.keys(mems).length;
+            if (mems[getUid()] && !ST.joinedClubs.includes(cid)) ST.joinedClubs.push(cid);
+            const chatObj = val[cid].chat || {};
+            club.chat = Object.values(chatObj).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+          }
+        });
+        saveState();
+        if (document.body.dataset.screen === 'sprechen' && !UI_STATE.roomState) renderSprechenClub();
+      }
+    });
+
+    _fbRoomsRef = FB.db.ref('sprechen_club/rooms');
+    _fbRoomsRef.on('value', snap => {
+      const val = snap.val() || {};
+      const nextMap = {};
+      Object.keys(val).forEach(rid => {
+        const pObj = (val[rid] && val[rid].participants) || {};
+        nextMap[rid] = Object.keys(pObj).map(uid => ({
+          uid,
+          name: pObj[uid].name || 'Foydalanuvchi',
+          init: (pObj[uid].name || 'F').charAt(0).toUpperCase(),
+          isMe: uid === getUid()
+        }));
+      });
+      _roomLiveUsers = nextMap;
+      if (document.body.dataset.screen === 'sprechen' && !UI_STATE.roomState) renderSprechenClub();
+    });
+  } catch (e) {}
+}
+
+function cleanupRoomConnections() {
+  if (_roomPartRef) { try { _roomPartRef.off(); } catch (e) {} _roomPartRef = null; }
+  if (_roomMsgRef) { try { _roomMsgRef.off(); } catch (e) {} _roomMsgRef = null; }
+  if (_roomSigRef) { try { _roomSigRef.off(); } catch (e) {} _roomSigRef = null; }
+  if (isFbLive() && UI_STATE.roomState) {
+    try { FB.db.ref(`sprechen_club/rooms/${UI_STATE.roomState.eventId}/participants/${getUid()}`).remove(); } catch (e) {}
+  }
+  Object.keys(_peers).forEach(pid => { try { _peers[pid].close(); } catch (e) {} });
+  _peers = {};
+  Object.keys(_remoteAudios).forEach(pid => { try { _remoteAudios[pid].remove(); } catch (e) {} });
+  _remoteAudios = {};
+  if (_localStream) {
+    try { _localStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    _localStream = null;
+  }
+}
+
+function createPeerConnection(eventId, remoteUid, isInitiator) {
+  if (_peers[remoteUid] || typeof RTCPeerConnection === 'undefined') return _peers[remoteUid];
+  const pc = new RTCPeerConnection(RTC_CFG);
+  _peers[remoteUid] = pc;
+  if (_localStream) {
+    _localStream.getTracks().forEach(track => pc.addTrack(track, _localStream));
+  }
+  pc.onicecandidate = (e) => {
+    if (e.candidate && isFbLive()) {
+      FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${remoteUid}`).push({
+        from: getUid(), type: 'ice', candidate: e.candidate.toJSON()
+      }).catch(() => {});
+    }
+  };
+  pc.ontrack = (e) => {
+    if (!_remoteAudios[remoteUid]) {
+      const aud = document.createElement('audio');
+      aud.autoplay = true;
+      aud.playsInline = true;
+      document.body.appendChild(aud);
+      _remoteAudios[remoteUid] = aud;
+    }
+    _remoteAudios[remoteUid].srcObject = e.streams[0];
+  };
+  if (isInitiator && isFbLive()) {
+    pc.createOffer().then(offer => pc.setLocalDescription(offer)).then(() => {
+      FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${remoteUid}`).push({
+        from: getUid(), type: 'offer', sdp: pc.localDescription.toJSON()
+      }).catch(() => {});
+    }).catch(() => {});
+  }
+  return pc;
+}
+
+function connectLiveRoomRealtime(eventId) {
+  if (!isFbLive()) return;
+  const myUid = getUid();
+  const myName = ST.profile.name;
+  const partPath = `sprechen_club/rooms/${eventId}/participants`;
+  FB.db.ref(`${partPath}/${myUid}`).set({
+    name: myName, init: myName.charAt(0).toUpperCase(), micOn: !!(UI_STATE.roomState && UI_STATE.roomState.micOn), handRaised: false, ts: Date.now()
+  }).catch(() => {});
+  FB.db.ref(`${partPath}/${myUid}`).onDisconnect().remove();
+
+  _roomPartRef = FB.db.ref(partPath);
+  _roomPartRef.on('value', snap => {
+    const val = snap.val() || {};
+    if (!UI_STATE.roomState || UI_STATE.roomState.eventId !== eventId) return;
+    UI_STATE.roomState.liveParticipants = Object.keys(val).map(uid => ({
+      uid, name: val[uid].name, init: val[uid].init || 'U',
+      micOn: !!val[uid].micOn, handRaised: !!val[uid].handRaised, isMe: uid === myUid
+    }));
+    // Clean up peers who left the room so they can reconnect cleanly
+    Object.keys(_peers).forEach(pid => {
+      if (!val[pid]) {
+        try { _peers[pid].close(); } catch (e) {}
+        delete _peers[pid];
+        if (_remoteAudios[pid]) { try { _remoteAudios[pid].remove(); } catch (e) {} delete _remoteAudios[pid]; }
+      }
+    });
+    // Initiate WebRTC with peers whose uid > myUid
+    Object.keys(val).forEach(uid => {
+      if (uid !== myUid && uid > myUid && !_peers[uid]) {
+        createPeerConnection(eventId, uid, true);
+      }
+    });
+    if (UI_STATE.roomState.step === 'live') renderSprechenClub();
+  });
+
+  _roomMsgRef = FB.db.ref(`sprechen_club/rooms/${eventId}/messages`).limitToLast(60);
+  _roomMsgRef.on('value', snap => {
+    const val = snap.val() || {};
+    if (!UI_STATE.roomState || UI_STATE.roomState.eventId !== eventId) return;
+    UI_STATE.roomState.messages = Object.values(val).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    if (UI_STATE.roomState.step === 'live' && UI_STATE.roomState.panelTab === 'chat') renderSprechenClub();
+  });
+
+  _roomSigRef = FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${myUid}`);
+  _roomSigRef.on('child_added', snap => {
+    const sig = snap.val();
+    snap.ref.remove().catch(() => {});
+    if (!sig || !sig.from || sig.from === myUid) return;
+    const pc = createPeerConnection(eventId, sig.from, false);
+    if (!pc) return;
+    if (sig.type === 'offer') {
+      pc.setRemoteDescription(new RTCSessionDescription(sig.sdp))
+        .then(() => pc.createAnswer())
+        .then(ans => pc.setLocalDescription(ans))
+        .then(() => {
+          FB.db.ref(`sprechen_club/rooms/${eventId}/signals/${sig.from}`).push({
+            from: myUid, type: 'answer', sdp: pc.localDescription.toJSON()
+          }).catch(() => {});
+        }).catch(() => {});
+    } else if (sig.type === 'answer') {
+      pc.setRemoteDescription(new RTCSessionDescription(sig.sdp)).catch(() => {});
+    } else if (sig.type === 'ice' && sig.candidate) {
+      pc.addIceCandidate(new RTCIceCandidate(sig.candidate)).catch(() => {});
+    }
+  });
+}
+
+/* ---------- Helper Computations ---------- */
+const totalXP = () => ST.xpLedger.reduce((a, b) => a + (Number(b.points) || 0), 0);
+const unreadNotifs = () => ST.notifications.filter(n => !n.read).length;
+
+function getEventStatusInfo(ev) {
+  const isReg = ST.registrations[ev.id] === 'registered';
+  const hasMe = ev.participants.some(p => p.isMe || p.uid === getUid());
+  const count = ev.participants.length + (isReg && !hasMe ? 1 : 0);
+  if (ev.status === 'cancelled') return { key: 'cancelled', label: 'Bekor qilingan', cls: 'sc-badge-cancel', count };
+  if (ev.status === 'completed') return { key: 'completed', label: 'Yakunlangan', cls: 'sc-badge-done', count };
+  if (count >= ev.capacity) return { key: 'full', label: 'To‘la', cls: 'sc-badge-full', count };
+  if (ev.capacity - count <= 2 && count > 0) return { key: 'almost', label: `Kam joy: ${ev.capacity - count} ta`, cls: 'sc-badge-almost', count };
+  return { key: 'open', label: 'Joy bor', cls: 'sc-badge-open', count };
+}
+
+function addNotification(type, text) {
+  ST.notifications.unshift({ id: 'n_' + Date.now(), type, text, time: 'Hozir', read: false });
+  saveState();
+}
+
+function checkAchievements() {
+  let newlyUnlocked = [];
+  ACHIEVEMENTS_DEF.forEach(a => {
+    if (!ST.unlockedAchievements.includes(a.code) && a.check(ST)) {
+      ST.unlockedAchievements.push(a.code);
+      newlyUnlocked.push(a.title);
+      addNotification('achievement', `Yangi achievement ochildi: ${a.title}!`);
+    }
+  });
+  return newlyUnlocked;
+}
+
+/* ---------- Modal System ---------- */
+function closeScModal() {
+  const m = document.getElementById('sc-modal-root');
+  if (m) m.innerHTML = '';
+}
+function openScModal(title, bodyHtml) {
+  let m = document.getElementById('sc-modal-root');
+  if (!m) {
+    m = document.createElement('div');
+    m.id = 'sc-modal-root';
+    document.getElementById('s-sprechen').appendChild(m);
+  }
+  m.innerHTML = `
+    <div class="sc-modal-backdrop" id="scModalBg">
+      <div class="sc-modal-box" role="dialog" aria-modal="true">
+        <div class="sc-modal-head">
+          <h3>${scEsc(title)}</h3>
+          <button type="button" class="sc-close-x" id="scModalClose" aria-label="Yopish">✕</button>
+        </div>
+        <div id="scModalBody">${bodyHtml}</div>
+      </div>
+    </div>`;
+  m.querySelector('#scModalClose').onclick = closeScModal;
+  m.querySelector('#scModalBg').onclick = (e) => { if (e.target.id === 'scModalBg') closeScModal(); };
+  return m.querySelector('#scModalBody');
+}
+
+/* ---------- Actions: Registration, Clubs ---------- */
+function toggleEventRegistration(evId) {
+  const ev = ST.events.find(e => e.id === evId);
+  if (!ev) return;
+  const info = getEventStatusInfo(ev);
+  if (ST.registrations[evId] === 'registered') {
+    delete ST.registrations[evId];
+    ev.participants = ev.participants.filter(p => !p.isMe && p.uid !== getUid());
+    if (isFbLive()) FB.db.ref(`sprechen_club/events/${evId}/participants/${getUid()}`).remove().catch(() => {});
+    saveState();
+    scToast('Ro‘yxatdan chiqdingiz');
+    renderSprechenClub();
+    return;
+  }
+  if (info.count >= ev.capacity) {
+    ST.waitlist[evId] = !ST.waitlist[evId];
+    scToast(ST.waitlist[evId] ? 'Navbatga (Waitlist) qo‘shildingiz' : 'Navbatdan chiqdingiz');
+    saveState();
+    renderSprechenClub();
+    return;
+  }
+  ST.registrations[evId] = 'registered';
+  if (!ev.participants.some(p => p.isMe || p.uid === getUid())) {
+    ev.participants.push({ uid: getUid(), name: ST.profile.name, init: ST.profile.name.charAt(0).toUpperCase(), isMe: true });
+  }
+  if (isFbLive()) {
+    FB.db.ref(`sprechen_club/events/${evId}/participants/${getUid()}`).set({ name: ST.profile.name, ts: Date.now() }).catch(() => {});
+  }
+  addNotification('reminder', `Siz “${ev.title}” eventiga qo‘shildingiz.`);
+  saveState();
+  scToast('Eventga qo‘shildingiz ✓');
+  renderSprechenClub();
+}
+
+function toggleClubMembership(clubId) {
+  const club = ST.clubs.find(c => c.id === clubId);
+  if (!club) return;
+  if (ST.joinedClubs.includes(clubId)) {
+    ST.joinedClubs = ST.joinedClubs.filter(id => id !== clubId);
+    club.membersCount = Math.max(0, club.membersCount - 1);
+    if (isFbLive()) FB.db.ref(`sprechen_club/clubs/${clubId}/members/${getUid()}`).remove().catch(() => {});
+    scToast(`“${club.name}” klubidan chiqdingiz`);
+  } else {
+    ST.joinedClubs.push(clubId);
+    club.membersCount += 1;
+    if (isFbLive()) FB.db.ref(`sprechen_club/clubs/${clubId}/members/${getUid()}`).set({ name: ST.profile.name, ts: Date.now() }).catch(() => {});
+    checkAchievements();
+    scToast(`“${club.name}” klubiga qo‘shildingiz ✓`);
+  }
+  saveState();
+  renderSprechenClub();
+}
+
+/* ---------- Speaking Room & Lobby ---------- */
+let _micAnim = null;
+function stopMicTest() {
+  if (_micAnim) { cancelAnimationFrame(_micAnim); clearTimeout(_micAnim); _micAnim = null; }
+  if (UI_STATE.roomState) UI_STATE.roomState.micTesting = false;
+}
+
+function startMicTest() {
+  if (!UI_STATE.roomState) return;
+  if (UI_STATE.roomState.micTesting) { stopMicTest(); renderSprechenClub(); return; }
+  UI_STATE.roomState.micTesting = true;
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+      _localStream = stream;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const src = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        const tick = () => {
+          if (!UI_STATE.roomState || !UI_STATE.roomState.micTesting) return;
+          analyser.getByteFrequencyData(data);
+          let sum = 0;
+          for (let i = 0; i < data.length; i++) sum += data[i];
+          const avg = Math.min(100, Math.round((sum / data.length) * 2.2));
+          const bar = document.getElementById('scMicBar');
+          if (bar) bar.style.width = avg + '%';
+          _micAnim = requestAnimationFrame(tick);
+        };
+        tick();
+      } catch (e) {}
+      renderSprechenClub();
+    }).catch(() => {
+      UI_STATE.roomState.micTesting = false;
+      scToast('Brauzer mikrofon ruxsatini bering');
+      renderSprechenClub();
+    });
+  } else {
+    UI_STATE.roomState.micTesting = false;
+    scToast('Mikrofon qurilmasi topilmadi');
+  }
+}
+
+function openRoomLobby(eventId) {
+  const ev = getRoomMeta(eventId);
+  if (!ev) return;
+  stopMicTest();
+  cleanupRoomConnections();
+  if (UI_STATE.roomState && UI_STATE.roomState.intervalId) clearInterval(UI_STATE.roomState.intervalId);
+  UI_STATE.roomState = {
+    eventId,
+    step: 'lobby',
+    timerSec: 0,
+    intervalId: null,
+    micOn: true,
+    handRaised: false,
+    highlightedPrompt: 0,
+    panelTab: 'topic',
+    redemittelLvl: 'Hammasi',
+    micTesting: false,
+    liveParticipants: [],
+    messages: []
+  };
+  renderSprechenClub();
+}
+
+function enterLiveRoom() {
+  const rs = UI_STATE.roomState;
+  if (!rs) return;
+  if (!ST.profile.rulesAccepted) { scToast('Avval xona qoidalarini tasdiqlang'); return; }
+  stopMicTest();
+  rs.step = 'live';
+  const enterFinish = () => {
+    if (_localStream) {
+      _localStream.getAudioTracks().forEach(t => { t.enabled = rs.micOn; });
+    }
+    connectLiveRoomRealtime(rs.eventId);
+    if (rs.intervalId) clearInterval(rs.intervalId);
+    rs.intervalId = setInterval(() => {
+      if (!UI_STATE.roomState || UI_STATE.roomState.step !== 'live') return;
+      UI_STATE.roomState.timerSec += 1;
+      const el = document.getElementById('scRoomTimer');
+      if (el) {
+        const m = String(Math.floor(UI_STATE.roomState.timerSec / 60)).padStart(2, '0');
+        const s = String(UI_STATE.roomState.timerSec % 60).padStart(2, '0');
+        el.textContent = m + ':' + s;
+      }
+    }, 1000);
+    renderSprechenClub();
+  };
+
+  if (!_localStream && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+      _localStream = stream;
+      enterFinish();
+    }).catch(() => {
+      rs.micOn = false;
+      scToast('Mikrofonsiz (tinglovchi) rejimida kirdingiz');
+      enterFinish();
+    });
+  } else {
+    enterFinish();
+  }
+}
+
+function finishRoomSession(awardXp) {
+  const rs = UI_STATE.roomState;
+  if (!rs) return;
+  if (rs.intervalId) clearInterval(rs.intervalId);
+  stopMicTest();
+  cleanupRoomConnections();
+  const ev = getRoomMeta(rs.eventId);
+  const mins = Math.max(1, Math.round(rs.timerSec / 60));
+  let earned = 0;
+  let newlyUnlocked = [];
+  const canEarn = awardXp && ev && (ev.isAlwaysOpen || !ST.attendedEvents.includes(ev.id));
+  if (canEarn) {
+    const isFirst = ST.attendedEvents.length === 0;
+    earned = ST.xpConfig.attend + ST.xpConfig.complete + (ev.clubId ? ST.xpConfig.clubBonus : 0) + (isFirst ? ST.xpConfig.first : 0);
+    ST.attendedEvents.push(ev.isAlwaysOpen ? (ev.id + '_' + Date.now()) : ev.id);
+    const _td = new Date().toISOString().slice(0, 10);
+    if (!ST.dailyMinutes || ST.dailyMinutes.date !== _td) ST.dailyMinutes = { date: _td, mins: 0 };
+    ST.dailyMinutes.mins += mins;
+    ST.weeklyMinutes = (ST.weeklyMinutes || 0) + mins;
+    ST.speakingMinutes += mins;
+    ST.weeklyAttended += 1;
+    if (ev.clubId) ST.clubEventsAttended += 1;
+    if (!ST.topicsExplored.includes(ev.type)) ST.topicsExplored.push(ev.type);
+    ST.xpLedger.unshift({
+      id: 'xp_' + Date.now(), title: ev.title, points: earned,
+      reason: `Qatnashuv (+${ST.xpConfig.attend}) + Yakunlash (+${ST.xpConfig.complete})`,
+      ts: new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })
+    });
+    newlyUnlocked = checkAchievements();
+    saveState();
+  }
+  rs.step = 'summary';
+  rs.summaryData = { mins, earned, newlyUnlocked };
+  renderSprechenClub();
+}
+
+/* ---------- Modals ---------- */
+function openEventDetailModal(evId) {
+  const ev = ST.events.find(e => e.id === evId);
+  if (!ev) return;
+  const info = getEventStatusInfo(ev);
+  const isReg = ST.registrations[evId] === 'registered';
+  const club = ev.clubId ? ST.clubs.find(c => c.id === ev.clubId) : null;
+
+  const regLabel = isReg ? 'Ro‘yxatdan chiqish' : (info.count >= ev.capacity ? 'Navbatga yozilish' : 'Eventga qo‘shilish');
+  const body = openScModal(ev.title, `
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+      <span class="sc-badge sc-badge-lvl">${scEsc(ev.levelMin)}${ev.levelMax !== ev.levelMin ? '–' + scEsc(ev.levelMax) : ''}</span>
+      <span class="sc-badge sc-badge-lvl">${scEsc(ev.type)}</span>
+      <span class="sc-badge ${info.cls}">${scEsc(info.label)}</span>
+    </div>
+    <p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:#2E352F">${scEsc(ev.desc)}</p>
+    <div style="background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:12px;font-size:13px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><span style="color:var(--sc-muted)">Vaqt:</span><br><b>${scEsc(ev.dateLabel)} · ${scEsc(ev.timeLabel)}</b></div>
+      <div><span style="color:var(--sc-muted)">Davomiylik:</span><br><b>${ev.duration} daqiqa</b></div>
+      <div><span style="color:var(--sc-muted)">Format:</span><br><b>${scEsc(ev.format)}</b></div>
+      <div><span style="color:var(--sc-muted)">Joylar:</span><br><b>${info.count}/${ev.capacity} kishi</b></div>
+    </div>
+    <div style="background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--sc-muted);margin-bottom:6px">MUHOKAMA SAVOLLARI</div>
+      <ol style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.45">
+        ${ev.prompts.map(p => `<li style="margin-bottom:4px">${scEsc(p)}</li>`).join('')}
+      </ol>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="${isReg ? 'sc-btn-soft-sm' : 'sc-btn-lime'}" style="flex:1;height:48px;border-radius:24px" id="scEvReg">${regLabel}</button>
+      <button type="button" class="sc-btn-dark-sm" style="height:48px;padding:0 18px;border-radius:24px" id="scEvEnter">Xonaga kirish</button>
+    </div>
+  `);
+  body.querySelector('#scEvReg').onclick = () => { closeScModal(); toggleEventRegistration(evId); };
+  body.querySelector('#scEvEnter').onclick = () => { closeScModal(); openRoomLobby(evId); };
+}
+
+function openCreateEventModal(presetClubId) {
+  const body = openScModal('Yangi Event yaratish', `
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div>
+        <label style="font-size:12px;font-weight:700">Event nomi (3–70 belgi)</label>
+        <input id="ceTitle" class="sc-input" placeholder="Masalan: Mein Traumberuf" maxlength="70">
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:700">Tavsif (kamida 15 belgi)</label>
+        <textarea id="ceDesc" class="sc-textarea" placeholder="Suhbatda nimalar muhokama qilinishini yozing..."></textarea>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div>
+          <label style="font-size:12px;font-weight:700">Turi</label>
+          <select id="ceType" class="sc-select" style="width:100%">
+            <option>Small Talk</option><option>Thema des Tages</option><option>Diskussion</option>
+            <option>TELC Training</option><option>Freie Gespräche</option><option>Club Meetup</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700">CEFR Daraja</label>
+          <select id="ceLvl" class="sc-select" style="width:100%">
+            <option value="A-A">A</option><option value="B-B" selected>B</option>
+            <option value="C-C">C</option><option value="A-C">A–C</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+        <div><label style="font-size:12px;font-weight:700">Sana</label><input id="ceDate" class="sc-input" value="Bugun"></div>
+        <div><label style="font-size:12px;font-weight:700">Vaqt</label><input id="ceTime" class="sc-input" value="20:00"></div>
+        <div><label style="font-size:12px;font-weight:700">Daqiqa</label><select id="ceDur" class="sc-select" style="width:100%"><option>15</option><option>20</option><option selected>30</option><option>45</option><option>60</option></select></div>
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:700">Muhokama savollari (har qatorda 1 ta)</label>
+        <textarea id="cePrompts" class="sc-textarea" placeholder="Was möchtest du beruflich machen?"></textarea>
+      </div>
+      <button type="button" class="sc-btn-lime" id="ceSave">Eventni e’lon qilish</button>
+    </div>
+  `);
+
+  body.querySelector('#ceSave').onclick = () => {
+    const title = body.querySelector('#ceTitle').value.trim();
+    const desc = body.querySelector('#ceDesc').value.trim();
+    const prompts = body.querySelector('#cePrompts').value.split('\n').map(s => s.trim()).filter(Boolean);
+    if (title.length < 3) { scToast('Event nomini yozing'); return; }
+    if (desc.length < 15) { scToast('Qisqa tavsif yozing'); return; }
+    const hostName = syncProfileName();
+    const [levelMin, levelMax] = body.querySelector('#ceLvl').value.split('-');
+    const newEv = {
+      id: 'ev_' + Date.now(), title, desc,
+      type: body.querySelector('#ceType').value, topic: body.querySelector('#ceType').value,
+      levelMin, levelMax,
+      dateLabel: body.querySelector('#ceDate').value.trim() || 'Bugun',
+      timeLabel: body.querySelector('#ceTime').value.trim() || '20:00',
+      countdownLabel: 'Yangi event',
+      duration: Number(body.querySelector('#ceDur').value) || 30,
+      format: 'Kichik guruh', capacity: 6,
+      participants: [{ uid: getUid(), name: hostName, init: hostName.charAt(0).toUpperCase(), isMe: true }],
+      moderator: { name: hostName, bio: 'Tadbir tashkilotchisi' },
+      status: 'registration_open', clubId: presetClubId || null,
+      prompts: prompts.length ? prompts : ['Wie ist deine Meinung zu diesem Thema?']
+    };
+    ST.events.unshift(newEv);
+    ST.registrations[newEv.id] = 'registered';
+    if (isFbLive()) {
+      const fbPayload = Object.assign({}, newEv, { participants: { [getUid()]: { name: hostName, ts: Date.now() } } });
+      FB.db.ref(`sprechen_club/events/${newEv.id}`).set(fbPayload).catch(() => {});
+    }
+    // Send notification to main app notifications feed
+    const notifTitle = `Sprechen Club: ${title}`;
+    const notifBody = `${hostName} yangi suhbat eventi qo‘shdi (${levelMin}${levelMax !== levelMin ? '–' + levelMax : ''} · ${newEv.dateLabel} ${newEv.timeLabel}).`;
+    const genItem = { cat: 'Sprechen Club', title: notifTitle, body: notifBody, img: '', target: 'sprechen', ts: Date.now() };
+    let pushedMainNotif = false;
+    if (typeof FB !== 'undefined' && FB && FB.db && FB.auth && FB.auth.currentUser) {
+      try {
+        const ref = FB.db.ref('general_notifications').push();
+        ref.set(Object.assign({}, genItem, { ts: firebase.database.ServerValue.TIMESTAMP })).catch(() => {});
+        pushedMainNotif = true;
+      } catch (e) {}
+    }
+    if (!pushedMainNotif) {
+      try {
+        const localItem = Object.assign({ id: 'sc-ev-' + Date.now() }, genItem);
+        const arr = (typeof getLocalList === 'function') ? getLocalList('telc_general_notifs') : [];
+        arr.push(localItem);
+        if (typeof setLocalList === 'function') setLocalList('telc_general_notifs', arr);
+        if (typeof GEN_NOTIF_CACHE !== 'undefined') {
+          GEN_NOTIF_CACHE = arr.slice().sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+        }
+        if (typeof refreshNotifBadge === 'function') refreshNotifBadge();
+        if (typeof pushAppNotification === 'function') {
+          pushAppNotification('notif', notifTitle, notifBody, 'gen-' + localItem.id, false, () => { if (typeof go === 'function') go('sprechen'); });
+        }
+      } catch (e) {}
+    }
+    saveState();
+    closeScModal();
+    scToast('Event e’lon qilindi ✓');
+    renderSprechenClub();
+  };
+}
+
+function openNotificationsModal() {
+  const body = openScModal('Bildirishnomalar', `
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+      <button type="button" class="sc-btn-soft-sm" id="scMarkRead">Hammasini o‘qilgan qilish</button>
+    </div>
+    ${ST.notifications.length ? ST.notifications.map(n => `
+      <div style="background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:8px;border-left:4px solid ${n.read ? '#D8DDD0' : '#3B2BD9'}">
+        <div style="font-size:13.5px;font-weight:${n.read ? '500' : '700'}">${scEsc(n.text)}</div>
+        <div style="font-size:11.5px;color:var(--sc-muted);margin-top:4px">${scEsc(n.time)}</div>
+      </div>
+    `).join('') : '<div style="text-align:center;padding:20px;color:var(--sc-muted)">Hozircha bildirishnomalar yo‘q</div>'}
+  `);
+  body.querySelector('#scMarkRead').onclick = () => { ST.notifications.forEach(n => n.read = true); saveState(); closeScModal(); renderSprechenClub(); };
+}
+
+function openProfileModal() {
+  const p = ST.profile;
+  const syncedName = syncProfileName();
+  const body = openScModal('Speaking Profili', `
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="background:#fff;border-radius:16px;padding:12px 14px;border:1.5px solid rgba(14,17,15,.08);display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:11.5px;font-weight:700;color:var(--sc-muted)">Ism (Asosiy ilovadan)</div>
+          <div style="font-size:15px;font-weight:800;margin-top:2px">${scEsc(syncedName)}</div>
+        </div>
+        <span class="sc-badge sc-badge-open">Ulangan ✓</span>
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:700">Maqsad</label>
+        <select id="prGoal" class="sc-select" style="width:100%">
+          ${['Everyday conversation','TELC','Confidence','Discussion'].map(g => `<option ${p.goal === g ? 'selected' : ''}>${g}</option>`).join('')}
+        </select>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;background:#fff;padding:10px 12px;border-radius:14px">
+        <input type="checkbox" id="prHideLb" ${p.hideLeaderboard ? 'checked' : ''}> Reytingda ismimni yashirish
+      </label>
+      <button type="button" class="sc-btn-lime" id="prSave">Saqlash</button>
+    </div>
+  `);
+  body.querySelector('#prSave').onclick = () => {
+    p.name = syncProfileName();
+    p.goal = body.querySelector('#prGoal').value;
+    p.hideLeaderboard = body.querySelector('#prHideLb').checked;
+    saveState(); closeScModal(); scToast('Profil saqlandi ✓'); renderSprechenClub();
+  };
+}
+
+/* ---------- Screen Renderers ---------- */
+function renderDiscoverTab() {
+  const lounge = OPEN_LOUNGE_META;
+  const liveInLounge = _roomLiveUsers['open_lounge'] || [];
+  const liveCount = liveInLounge.length;
+  const pct = Math.min(100, Math.round((liveCount / lounge.capacity) * 100));
+
+  const wgHours = Math.max(1, Number(ST.profile.weeklyGoal) || 2);
+  const wgMins = wgHours * 60;
+  const wMins = Number(ST.weeklyMinutes != null ? ST.weeklyMinutes : ST.speakingMinutes) || 0;
+  const dailyGoalMins = Math.max(5, Math.round(wgMins / 7));
+  const _td = new Date().toISOString().slice(0, 10);
+  const todayMins = (ST.dailyMinutes && ST.dailyMinutes.date === _td) ? (Number(ST.dailyMinutes.mins) || 0) : 0;
+  const filledSegs = Math.min(7, Math.floor((wMins / wgMins) * 7));
+  const bars = Array.from({ length: 7 }, (_, i) => `<span class="sc-goal-seg ${i < filledSegs ? 'fill' : ''}"></span>`).join('');
+  const wHoursText = wMins >= 60 ? `${(wMins / 60).toFixed(1).replace(/\.0$/, '')} soat` : `${wMins} daq`;
+
+  return `
+    <!-- Always-Open Live Lounge Hero (No Fixed Time) -->
+    <div class="sc-hero">
+      <div class="sc-hero-meta">
+        <span class="sc-hero-pill"><span class="sc-live-dot"></span> DOIM OCHIQ</span>
+        <span style="color:var(--sc-dark-muted)">Vaqt cheklovisiz · 24/7</span>
+      </div>
+      <div>
+        <h1 class="sc-hero-title">${scEsc(lounge.title)}</h1>
+        <div style="font-size:13.5px;color:var(--sc-dark-muted);margin-top:4px">${scEsc(lounge.topic)}</div>
+      </div>
+
+      <div class="sc-hero-bento">
+        <div class="sc-hero-level-box">
+          <div class="sc-level-orb">A–C</div>
+          <div>
+            <div style="font-weight:700;font-size:15px;color:#fff">Erkin jonli suhbat</div>
+            <div style="font-size:12.5px;color:var(--sc-dark-muted)">${liveCount > 0 ? `${liveCount} kishi hozir xonada · Gaplashish mumkin` : 'Kirganingizda boshqa odam bo‘lsa darhol gaplashing'}</div>
+          </div>
+        </div>
+        <div class="sc-seat-bar-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600">
+            <span style="color:var(--sc-dark-muted)">Xonadagilar</span>
+            <span style="color:var(--sc-lime)">${liveCount} onlayn</span>
+          </div>
+          <div class="sc-seat-progress"><div class="sc-seat-progress-fill" style="width:${Math.max(liveCount ? 16 : 0, pct)}%"></div></div>
+          <div class="sc-av-stack">
+            ${liveInLounge.length ? liveInLounge.slice(0, 5).map(p => `
+              <div class="sc-av-chip ${p.isMe ? 'me' : ''}" title="${scEsc(p.name)}">${scEsc(p.init)}</div>
+            `).join('') : `<span style="font-size:12px;color:var(--sc-dark-muted)">Hozircha xona bo‘sh — kirib kuting yoki do‘stingizni chaqiring</span>`}
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-btn-row">
+        <button type="button" class="sc-btn-lime" data-sc-lobby="open_lounge">Suhbatga kirish</button>
+        <button type="button" class="sc-btn-outline-dark" id="scGoEventsBtn">Eventlar</button>
+      </div>
+    </div>
+
+    <!-- Weekly & Daily Goal Card (Hours -> Daily Target) -->
+    <div class="sc-goal-card" id="scGoalJump">
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:68px">
+        <div class="sc-goal-num" style="font-size:22px;line-height:1">${dailyGoalMins} <span style="font-size:12px;font-weight:700">daq</span></div>
+        <span style="font-size:10.5px;font-weight:700;color:var(--sc-muted);margin-top:2px">Kunlik maqsad</span>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <span style="font-weight:700;font-size:13.5px">${todayMins >= dailyGoalMins ? 'Bugungi maqsad bajarildi! ✓' : `Bugun: ${todayMins}/${dailyGoalMins} daqiqa`}</span>
+          <span style="font-size:11.5px;font-weight:700;color:var(--sc-muted)">${wHoursText} / ${wgHours} soat</span>
+        </div>
+        <div class="sc-goal-bars">${bars}</div>
+      </div>
+    </div>
+
+    <!-- Always-Open Level Rooms (No Scheduled Time) -->
+    <div class="sc-sec-head">
+      <h2>Ochiq xonalar</h2>
+    </div>
+    <div class="sc-open-room-stack">
+      ${ST.clubs.map(c => {
+        const roomId = 'club_' + c.id;
+        const cnt = (_roomLiveUsers[roomId] || []).length;
+        return `
+        <div class="sc-open-room-card" data-sc-lobby="${roomId}">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="sc-open-lvl-pill" style="background:${c.bg}">${scEsc(c.level)}</span>
+            <span style="font-size:11.5px;font-weight:700;color:${cnt > 0 ? 'var(--sc-green)' : 'var(--sc-muted)'}">
+              ${cnt > 0 ? `● ${cnt} onlayn` : '● Doim ochiq'}
+            </span>
+          </div>
+          <span style="font-weight:800;line-height:1.25;font-size:15px">${scEsc(c.name)}</span>
+          <span style="font-size:12px;color:var(--sc-muted);line-height:1.35">${scEsc(c.level)} darajada erkin jonli suhbat</span>
+          <span class="sc-btn-dark-sm" style="margin-top:4px;width:100%">Kirish →</span>
+        </div>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderEventsTab() {
+  const levels = ['Hammasi', 'A', 'B', 'C'];
+  let list = ST.events.filter(ev => {
+    if (UI_STATE.eventSubTab === 'my' && ST.registrations[ev.id] !== 'registered') return false;
+    if (UI_STATE.eventFilterLvl !== 'Hammasi' && !ev.levelMin.includes(UI_STATE.eventFilterLvl) && !ev.levelMax.includes(UI_STATE.eventFilterLvl)) return false;
+    if (UI_STATE.eventSearch) {
+      const q = UI_STATE.eventSearch.toLowerCase();
+      if (!ev.title.toLowerCase().includes(q) && !ev.topic.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+
+  return `
+    <div class="sc-sec-head" style="padding-top:8px">
+      <h2>Events</h2>
+      <button type="button" class="sc-btn-lime-sm" id="scCreateEvBtn">+ Event yaratish</button>
+    </div>
+    <div class="sc-seg">
+      <button type="button" class="${UI_STATE.eventSubTab === 'upcoming' ? 'on' : ''}" data-ev-sub="upcoming">Barchasi</button>
+      <button type="button" class="${UI_STATE.eventSubTab === 'my' ? 'on' : ''}" data-ev-sub="my">Mening tadbirlarim</button>
+    </div>
+    <div class="sc-search-wrap">
+      <input id="scEvSearch" class="sc-input" placeholder="Mavzu yoki event nomi..." value="${scEsc(UI_STATE.eventSearch)}">
+    </div>
+    <div class="sc-chips">
+      ${levels.map(l => `<button type="button" class="sc-chip ${UI_STATE.eventFilterLvl === l ? 'on' : ''}" data-ev-lvl="${l}">${l}</button>`).join('')}
+    </div>
+    ${list.length ? list.map(ev => {
+      const inf = getEventStatusInfo(ev);
+      const isReg = ST.registrations[ev.id] === 'registered';
+      return `
+      <div class="sc-card" data-sc-ev="${ev.id}" style="cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+          <div style="display:flex;gap:6px">
+            <span class="sc-badge sc-badge-lvl">${scEsc(ev.levelMin)}${ev.levelMax !== ev.levelMin ? '–' + scEsc(ev.levelMax) : ''}</span>
+            <span class="sc-badge sc-badge-lvl">${scEsc(ev.type)}</span>
+          </div>
+          <span class="sc-badge ${inf.cls}">${inf.count}/${ev.capacity}</span>
+        </div>
+        <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px;margin-bottom:4px">${scEsc(ev.title)}</div>
+        <div style="font-size:13px;color:var(--sc-muted);margin-bottom:10px">${scEsc(ev.dateLabel)} · ${scEsc(ev.timeLabel)} · ${ev.duration} daq</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:12.5px;color:var(--sc-muted)">${scEsc(ev.format)}</span>
+          <span class="${isReg ? 'sc-btn-lime-sm' : 'sc-btn-dark-sm'}">${isReg ? 'Qo‘shilgan ✓' : 'Ko‘rish'}</span>
+        </div>
+      </div>`;
+    }).join('') : `
+      <div class="sc-card" style="text-align:center;padding:28px 18px">
+        <div style="font-weight:700;font-size:15px">Mos event topilmadi</div>
+        <button type="button" class="sc-btn-dark-sm" id="scClearEvF" style="margin-top:10px">Filtrlarni tozalash</button>
+      </div>
+    `}
+  `;
+}
+
+function renderRoomView() {
+  const rs = UI_STATE.roomState;
+  const ev = getRoomMeta(rs.eventId);
+  if (!ev) return '';
+
+  if (rs.step === 'lobby') {
+    const liveCnt = (_roomLiveUsers[rs.eventId] || []).length;
+    return `
+      <div class="sc-room-wrap">
+        <div class="sc-lobby-inner">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0">
+              <button type="button" class="sc-back-btn" style="background:#1B221D;color:#fff;border-color:rgba(255,255,255,.14);flex:none" id="scLobbyBack">←</button>
+              <div style="min-width:0">
+                <div style="font-size:11px;color:var(--sc-lime);font-weight:800;letter-spacing:.06em">SPEAKING ROOM LOBBY</div>
+                <h2 style="margin:2px 0 0;color:#fff;font-size:21px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${scEsc(ev.title)}</h2>
+              </div>
+            </div>
+            <span style="flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:11.5px;font-weight:700;color:${liveCnt > 0 ? '#C8F53C' : '#E7EAE0'}">
+              <span class="sc-live-dot"></span> ${liveCnt > 0 ? `${liveCnt} onlayn` : 'Doim ochiq'}
+            </span>
+          </div>
+
+          <div class="sc-lobby-card">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+              <div class="sc-lobby-ico">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:800;font-size:15.5px;color:#fff">Mikrofonni tekshirish</div>
+                <div style="font-size:12.5px;color:#A9B3AB;margin-top:2px">Haqiqiy WebRTC audio orqali jonli gaplashasiz (ovoz yozilmaydi).</div>
+              </div>
+            </div>
+            <div style="height:10px;background:#263029;border-radius:99px;overflow:hidden;margin-bottom:14px;border:1px solid rgba(255,255,255,.06)">
+              <div id="scMicBar" style="height:100%;width:0%;background:linear-gradient(90deg,#58CC02,#C8F53C);border-radius:99px;transition:width .1s linear"></div>
+            </div>
+            <button type="button" class="sc-btn-outline-dark" id="scTestMicBtn" style="width:100%;height:44px;border-radius:16px;background:rgba(255,255,255,.04)">${rs.micTesting ? 'Sinovni to‘xtatish' : 'Mikrofonni sinash'}</button>
+          </div>
+
+          <label class="sc-lobby-rules">
+            <input type="checkbox" id="scAcceptRules" ${ST.profile.rulesAccepted ? 'checked' : ''}>
+            <span>Xona qoidalarini tasdiqlayman: hurmat bilan gaplashaman va shaxsiy ma’lumotlarni ulashmayman.</span>
+          </label>
+
+          <button type="button" class="sc-btn-lime" id="scJoinRoomNow" style="flex:none;width:100%;height:54px;border-radius:18px;font-size:15.5px;font-weight:800;box-shadow:0 10px 26px rgba(200,245,60,.22)">Xonaga kirish →</button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (rs.step === 'summary') {
+    const sd = rs.summaryData || { mins: 1, earned: 0, newlyUnlocked: [] };
+    return `
+      <div class="sc-room-wrap">
+        <div class="sc-lobby-inner" style="padding-top:32px">
+          <div class="sc-lobby-card" style="border-color:rgba(200,245,60,.45);text-align:center;padding:26px 20px">
+            <div style="font-size:38px;margin-bottom:8px">🎉</div>
+            <h2 style="margin:0 0 6px;color:#fff;font-size:24px">Suhbat yakunlandi!</h2>
+            <div style="font-size:13.5px;color:#A9B3AB;margin-bottom:18px">${scEsc(ev.title)} · ${sd.mins} daqiqa</div>
+            <div style="background:#0E110F;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px;display:flex;justify-content:space-around">
+              <div><div class="sc-disp" style="font-size:28px;font-weight:800;color:var(--sc-lime)">+${sd.earned} XP</div><div style="font-size:11.5px;color:#A9B3AB">Qo‘shilgan XP</div></div>
+              <div><div class="sc-disp" style="font-size:28px;font-weight:800;color:#fff">${totalXP()}</div><div style="font-size:11.5px;color:#A9B3AB">Jami XP</div></div>
+            </div>
+            ${sd.newlyUnlocked.length ? `<div style="margin-top:14px;background:rgba(200,245,60,.15);color:var(--sc-lime);padding:9px 12px;border-radius:12px;font-size:13px;font-weight:700">🏆 Yangi nishon: ${scEsc(sd.newlyUnlocked.join(', '))}</div>` : ''}
+          </div>
+          <button type="button" class="sc-btn-lime" id="scSummaryDone" style="flex:none;width:100%;height:52px;border-radius:18px;font-weight:800">Bosh sahifaga qaytish</button>
+        </div>
+      </div>
+    `;
+  }
+
+  const realParticipants = rs.liveParticipants && rs.liveParticipants.length
+    ? rs.liveParticipants
+    : [{ uid: getUid(), name: ST.profile.name + ' (Sen)', init: ST.profile.name.charAt(0).toUpperCase(), micOn: rs.micOn, handRaised: rs.handRaised, isMe: true }];
+
+  const m = String(Math.floor(rs.timerSec / 60)).padStart(2, '0');
+  const s = String(rs.timerSec % 60).padStart(2, '0');
+
+  let panelHtml = '';
+  if (rs.panelTab === 'topic') {
+    panelHtml = `
+      <div style="font-size:12px;font-weight:700;color:var(--sc-lime);margin-bottom:6px">MAVZU · ${scEsc(ev.type)}</div>
+      <div style="font-size:14px;color:#D4DDD6;margin-bottom:12px">${scEsc(ev.desc)}</div>
+      ${ev.prompts.map((pr, idx) => `
+        <div data-sc-prompt="${idx}" style="padding:10px 12px;border-radius:14px;margin-bottom:6px;cursor:pointer;background:${rs.highlightedPrompt === idx ? 'rgba(200,245,60,.16)' : '#222A24'};border:1px solid ${rs.highlightedPrompt === idx ? 'var(--sc-lime)' : '#303B33'}">
+          <div style="font-size:13.5px;color:#fff">${idx + 1}. ${scEsc(pr)}</div>
+        </div>
+      `).join('')}
+    `;
+  } else if (rs.panelTab === 'redemittel') {
+    const lvls = ['Hammasi', 'A1–A2', 'B1', 'B2–C1'];
+    panelHtml = `
+      <div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:10px">
+        ${lvls.map(l => `<button type="button" class="sc-phrase-btn ${rs.redemittelLvl === l ? 'lime' : ''}" data-sc-rlvl="${l}">${l}</button>`).join('')}
+      </div>
+      ${REDEMITTEL_CATEGORIES.map(cat => {
+        const phs = cat.phrases.filter(p => rs.redemittelLvl === 'Hammasi' || p.lvl === rs.redemittelLvl);
+        if (!phs.length) return '';
+        return `
+          <div style="margin-bottom:12px">
+            <div style="font-size:12px;font-weight:800;color:var(--sc-lime);margin-bottom:6px">${scEsc(cat.name)} · ${scEsc(cat.uz)}</div>
+            ${phs.map(p => `
+              <div class="sc-phrase-card">
+                <div class="sc-phrase-de">${scEsc(p.de)}</div>
+                <div class="sc-phrase-uz">${scEsc(p.uz)} (${scEsc(p.lvl)})</div>
+                <div class="sc-phrase-actions">
+                  <button type="button" class="sc-phrase-btn" data-sc-copy="${scEsc(p.de)}">📋 Nusxalash</button>
+                  <button type="button" class="sc-phrase-btn lime" data-sc-sendchat="${scEsc(p.de)}">💬 Chatga</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('')}
+    `;
+  } else {
+    panelHtml = `
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">
+        ${rs.messages.length ? rs.messages.map(msg => `
+          <div style="background:#222A24;padding:8px 11px;border-radius:12px">
+            <div style="font-size:11px;color:var(--sc-lime);font-weight:700">${scEsc(msg.sender)}</div>
+            <div style="font-size:13.5px;color:#fff;margin-top:2px">${scEsc(msg.text)}</div>
+          </div>
+        `).join('') : '<div style="font-size:13px;color:#A9B3AB">Hozircha xabarlar yo‘q.</div>'}
+      </div>
+      <div style="display:flex;gap:6px">
+        <input id="scChatIn" class="sc-input" style="background:#222A24;color:#fff;border-color:#333F36;height:38px" placeholder="Xabar yozing...">
+        <button type="button" class="sc-btn-lime-sm" id="scChatSend" style="height:38px">Yuborish</button>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="sc-room-wrap">
+      <div class="sc-room-inner">
+      <div class="sc-room-top">
+        <div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span style="color:var(--sc-lime);font-size:12px;font-weight:700">${isFbLive() ? '● REAL-TIME AUDIO' : '● OFFLINE REJIM'}</span>
+            <span id="scRoomTimer" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:14px">${m}:${s}</span>
+          </div>
+          <div style="font-weight:700;font-size:15.5px;margin-top:2px">${scEsc(ev.title)}</div>
+        </div>
+        <button type="button" class="sc-phrase-btn lime" id="scFinishDemo">Yakunlash (+XP)</button>
+      </div>
+
+      <div class="sc-room-grid">
+        ${realParticipants.map(p => `
+          <div class="sc-ptile ${p.micOn ? 'speaking' : ''}">
+            ${p.handRaised ? `<span class="sc-ptile-hand">✋ Navbat</span>` : ''}
+            <div class="sc-ptile-av" style="background:${p.isMe ? '#C8F53C' : '#9FD8FF'}">${scEsc(p.init)}</div>
+            <div style="font-weight:700;font-size:13px">${scEsc(p.name)}</div>
+            <div style="font-size:11px;color:${p.micOn ? 'var(--sc-lime)' : '#A9B3AB'}">${p.micOn ? '🎙️ Mikrofon yoniq' : '🔇 O‘chirilgan'}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="sc-room-panels">
+        <div class="sc-room-tabs">
+          <button type="button" class="${rs.panelTab === 'topic' ? 'on' : ''}" data-sc-rtab="topic">Mavzu</button>
+          <button type="button" class="${rs.panelTab === 'redemittel' ? 'on' : ''}" data-sc-rtab="redemittel">Redemittel</button>
+          <button type="button" class="${rs.panelTab === 'chat' ? 'on' : ''}" data-sc-rtab="chat">Chat (${rs.messages.length})</button>
+        </div>
+        <div class="sc-room-body">${panelHtml}</div>
+      </div>
+
+      </div>
+      <div class="sc-room-controls">
+        <button type="button" class="sc-ctrl-btn ${rs.micOn ? 'active' : ''}" id="scTogMic">${rs.micOn ? '🎙️ Mik: Yoniq' : '🔇 Mik: O‘chiq'}</button>
+        <button type="button" class="sc-ctrl-btn ${rs.handRaised ? 'active' : ''}" id="scTogHand">✋ Qo‘l</button>
+        <button type="button" class="sc-ctrl-btn danger" id="scLeaveRoom">Chiqish</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderClubsTab() {
+  if (UI_STATE.activeClubId) {
+    const club = ST.clubs.find(c => c.id === UI_STATE.activeClubId);
+    if (club) {
+      const isMem = ST.joinedClubs.includes(club.id);
+      const clubEvs = ST.events.filter(e => e.clubId === club.id);
+      const clubRoomId = 'club_' + club.id;
+      const roomUsers = _roomLiveUsers[clubRoomId] || [];
+      return `
+        <div style="padding:8px 12px">
+          <button type="button" class="sc-btn-soft-sm" id="scClubBack" style="margin-bottom:10px">← Klublarga qaytish</button>
+          <div class="sc-hero" style="margin:0 0 12px;background:${club.bg}">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="sc-badge" style="background:rgba(255,255,255,.18);color:#fff">${scEsc(club.level)} Community</span>
+              <span style="font-size:12.5px;color:rgba(255,255,255,.88)">${club.membersCount} a‘zo · ${roomUsers.length} xonada</span>
+            </div>
+            <h1 class="sc-hero-title" style="font-size:28px">${scEsc(club.name)}</h1>
+            <div style="font-size:13.5px;color:rgba(255,255,255,.86)">${scEsc(club.desc)}</div>
+            <div style="font-size:12.5px;color:#fff;display:flex;align-items:center;gap:6px">
+              <span class="sc-live-dot"></span> Doim ochiq · Istalgan vaqtda kirib gaplashing
+            </div>
+            <div class="sc-btn-row">
+              <button type="button" class="sc-btn-lime" data-sc-lobby="${clubRoomId}">Jonli xonaga kirish</button>
+              <button type="button" class="sc-btn-outline-dark" id="scClubJoinBtn">${isMem ? 'Chiqish' : 'Qo‘shilish'}</button>
+            </div>
+            ${isMem ? `<button type="button" class="sc-btn-outline-dark" id="scClubNewEv" style="height:40px;font-size:13px">+ Klub eventi yaratish</button>` : ''}
+          </div>
+
+          <div class="sc-card" style="margin:0 0 10px">
+            <div style="font-weight:800;margin-bottom:6px">Klub eventlari (${clubEvs.length})</div>
+            ${clubEvs.length ? clubEvs.map(e => `<div data-sc-ev="${e.id}" style="padding:8px 10px;background:#EEF0E8;border-radius:14px;margin-bottom:6px;cursor:pointer;display:flex;justify-content:space-between;align-items:center"><div><b>${scEsc(e.title)}</b><div style="font-size:12px;color:var(--sc-muted)">${scEsc(e.dateLabel)} ${scEsc(e.timeLabel)}</div></div><span>→</span></div>`).join('') : '<div style="font-size:13px;color:var(--sc-muted)">Hozircha event yo‘q.</div>'}
+          </div>
+
+          <div class="sc-card" style="margin:0 0 10px">
+            <div style="font-weight:800;margin-bottom:6px">Klub qoidalari</div>
+            <ul style="margin:0;padding-left:18px;font-size:13px;color:#2E352F">${club.rules.map(r => `<li style="margin-bottom:4px">${scEsc(r)}</li>`).join('')}</ul>
+          </div>
+
+          <div class="sc-card" style="margin:0">
+            <div style="font-weight:800;margin-bottom:8px">Klub muhokamasi</div>
+            ${club.chat.length ? club.chat.map(m => `<div style="font-size:13px;margin-bottom:6px"><b>${scEsc(m.author)}:</b> ${scEsc(m.text)}</div>`).join('') : '<div style="font-size:13px;color:var(--sc-muted)">Hozircha xabarlar yo‘q.</div>'}
+            ${isMem ? `<div style="display:flex;gap:6px;margin-top:8px"><input id="scClubChatIn" class="sc-input" style="height:38px" placeholder="Klubga yozing..."><button type="button" class="sc-btn-dark-sm" id="scClubChatSend" style="height:38px">Yuborish</button></div>` : '<div style="font-size:12px;color:var(--sc-muted);margin-top:6px">Yozish uchun klubga qo‘shiling.</div>'}
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  let clubs = ST.clubs.filter(c => {
+    if (UI_STATE.clubSubTab === 'my' && !ST.joinedClubs.includes(c.id)) return false;
+    if (UI_STATE.clubSearch && !c.name.toLowerCase().includes(UI_STATE.clubSearch.toLowerCase())) return false;
+    return true;
+  });
+
+  return `
+    <div class="sc-sec-head" style="padding-top:8px">
+      <h2>Klublar (A1–C1)</h2>
+      <span class="sc-sec-sub">${ST.joinedClubs.length} ta a’zolik</span>
+    </div>
+    <div class="sc-seg">
+      <button type="button" class="${UI_STATE.clubSubTab === 'all' ? 'on' : ''}" data-club-sub="all">Barcha darajalar</button>
+      <button type="button" class="${UI_STATE.clubSubTab === 'my' ? 'on' : ''}" data-club-sub="my">Mening klublarim</button>
+    </div>
+    <div class="sc-search-wrap">
+      <input id="scClubSearch" class="sc-input" placeholder="Klub qidirish..." value="${scEsc(UI_STATE.clubSearch)}">
+    </div>
+    <div class="sc-comm-stack">
+      ${clubs.map(c => {
+        const isMem = ST.joinedClubs.includes(c.id);
+        const roomCnt = (_roomLiveUsers['club_' + c.id] || []).length;
+        return `
+        <div class="sc-comm-card-full" style="background:${c.bg}" data-sc-club="${c.id}">
+          <span class="sc-comm-lvl" style="min-width:46px">${scEsc(c.level)}</span>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px">
+              <span style="font-weight:800;font-size:17px">${scEsc(c.name)}</span>
+              ${isMem ? '<span style="background:var(--sc-lime);color:var(--sc-ink);font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px">A’zo ✓</span>' : ''}
+            </div>
+            <div style="font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.35">${c.membersCount} a‘zo · ${roomCnt > 0 ? `${roomCnt} kishi xonada` : 'Doim ochiq'}</div>
+          </div>
+          <span style="font-size:20px;font-weight:700">→</span>
+        </div>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderProgressTab() {
+  const xp = totalXP();
+  const levelStep = 100;
+  const xpLevel = Math.floor(xp / levelStep) + 1;
+  const xpInLevel = xp % levelStep;
+  const xpPct = Math.max(6, Math.round((xpInLevel / levelStep) * 100));
+
+  return `
+    <div class="sc-sec-head" style="padding-top:8px">
+      <h2>My Progress</h2>
+      <span class="sc-sec-sub">${ST.unlockedAchievements.length}/${ACHIEVEMENTS_DEF.length} nishon</span>
+    </div>
+
+    <!-- Duolingo-Style Level & XP Hero -->
+    <div class="sc-duo-hero">
+      <div class="sc-duo-hero-top">
+        <div class="sc-duo-mascot">${DUO_ICONS.crown}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px">${xpLevel}-bosqich</span>
+          </div>
+          <div style="font-size:13px;color:var(--sc-muted);font-weight:600">Keyingi bosqichgacha ${levelStep - xpInLevel} XP</div>
+        </div>
+      </div>
+      <div class="sc-duo-xpbar-wrap">
+        <div class="sc-duo-xpbar">
+          <div class="sc-duo-xpfill" style="width:${xpPct}%"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--sc-muted)">
+          <span>${xpInLevel} / ${levelStep} XP</span>
+          <span>Jami: ${xp} XP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2x2 Tactile Stat Cards with Unified SVG Icons -->
+    <div class="sc-duo-stat-grid">
+      <div class="sc-duo-stat">
+        <div class="sc-duo-stat-ico" style="background:#FFF6D6">${DUO_ICONS.xp}</div>
+        <div>
+          <div class="sc-duo-stat-val">${xp}</div>
+          <div class="sc-duo-stat-lbl">Jami XP</div>
+        </div>
+      </div>
+      <div class="sc-duo-stat">
+        <div class="sc-duo-stat-ico" style="background:#E8FCE0">${DUO_ICONS.chats}</div>
+        <div>
+          <div class="sc-duo-stat-val">${ST.attendedEvents.length}</div>
+          <div class="sc-duo-stat-lbl">Suhbatlar</div>
+        </div>
+      </div>
+      <div class="sc-duo-stat">
+        <div class="sc-duo-stat-ico" style="background:#E2F5FF">${DUO_ICONS.minutes}</div>
+        <div>
+          <div class="sc-duo-stat-val">${ST.speakingMinutes}</div>
+          <div class="sc-duo-stat-lbl">Daqiqa</div>
+        </div>
+      </div>
+      <div class="sc-duo-stat">
+        <div class="sc-duo-stat-ico" style="background:#FFF0DB">${DUO_ICONS.streak}</div>
+        <div>
+          <div class="sc-duo-stat-val">${((Number(ST.weeklyMinutes != null ? ST.weeklyMinutes : ST.speakingMinutes) || 0) / 60).toFixed(1).replace(/\.0$/, '')}/${ST.profile.weeklyGoal} s</div>
+          <div class="sc-duo-stat-lbl">Haftalik soat</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Weekly Goal Card (Hours) -->
+    <div class="sc-duo-goal">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        ${DUO_ICONS.target}
+        <div>
+          <div style="font-weight:800;font-size:15px">Haftalik maqsad</div>
+          <div style="font-size:12px;color:var(--sc-muted);font-weight:600">Haftasiga necha soat? (Kunlik: ${Math.max(5, Math.round((ST.profile.weeklyGoal * 60) / 7))} daq)</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${[1, 2, 3, 5, 7].map(n => `<button type="button" class="sc-duo-gbtn ${ST.profile.weeklyGoal === n ? 'on' : ''}" data-sc-wgoal="${n}">${n} soat</button>`).join('')}
+      </div>
+    </div>
+
+    <!-- Duolingo-Style Achievements -->
+    <div class="sc-sec-head">
+      <h2>Nishonlar (${ST.unlockedAchievements.length}/${ACHIEVEMENTS_DEF.length})</h2>
+    </div>
+    <div class="sc-duo-ach-list">
+      ${ACHIEVEMENTS_DEF.map(a => {
+        const unl = ST.unlockedAchievements.includes(a.code);
+        const curVal = Math.min(a.max, a.cur(ST));
+        const pctVal = Math.round((curVal / a.max) * 100);
+        const svgBadge = DUO_ICONS.ach[a.code] || DUO_ICONS.xp;
+        return `
+        <div class="sc-duo-ach ${unl ? 'unlocked' : 'locked'}">
+          <div class="sc-duo-badge">
+            ${svgBadge}
+            <span class="sc-duo-badge-status">${unl ? DUO_ICONS.check : DUO_ICONS.lock}</span>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <span style="font-weight:800;font-size:14.5px;color:var(--sc-ink)">${scEsc(a.title)}</span>
+              <span style="font-size:11.5px;font-weight:800;color:${unl ? '#46A302' : 'var(--sc-muted)'}">${curVal}/${a.max}</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--sc-muted);margin-top:2px">${scEsc(a.desc)}</div>
+            ${!unl ? `<div class="sc-duo-mini-bar"><div class="sc-duo-mini-fill" style="width:${pctVal}%"></div></div>` : ''}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <!-- XP History -->
+    <div class="sc-sec-head"><h2>XP Tarixi</h2></div>
+    <div class="sc-duo-goal" style="margin-bottom:12px">
+      ${ST.xpLedger.length ? ST.xpLedger.map((x, i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;${i > 0 ? 'border-top:1.5px solid #EEF2E6' : ''}">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div style="width:32px;height:32px;border-radius:10px;background:#FFF6D6;display:flex;align-items:center;justify-content:center;flex:none">${DUO_ICONS.xp}</div>
+            <div style="min-width:0">
+              <div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${scEsc(x.title)}</div>
+              <div style="font-size:11.5px;color:var(--sc-muted)">${scEsc(x.reason)} · ${scEsc(x.ts)}</div>
+            </div>
+          </div>
+          <span style="background:#E8FCE0;color:#46A302;font-weight:800;font-size:12.5px;padding:4px 9px;border-radius:99px;flex:none">+${x.points} XP</span>
+        </div>
+      `).join('') : '<div style="font-size:13px;color:var(--sc-muted);text-align:center;padding:8px 0">Hali XP yig‘ilmagan. Birinchi suhbatda qatnashing!</div>'}
+    </div>
+  `;
+}
+
+/* ---------- Main Render & Bindings ---------- */
+function renderSprechenClub() {
+  initFirebaseSprechenSync();
+  syncProfileName();
+  const root = document.getElementById('s-sprechen');
+  if (!root) return false;
+
+  if (UI_STATE.tab === 'clubs') UI_STATE.tab = 'discover';
+
+  if (UI_STATE.roomState) {
+    const _nv = document.getElementById('scBnav'); if (_nv) _nv.style.display = 'none';
+    root.innerHTML = `<div class="sc-shell" style="padding-bottom:0">${renderRoomView()}</div><div id="sc-modal-root"></div>`;
+    bindRoomEvents(root);
+    return true;
+  }
+
+  let content = '';
+  if (UI_STATE.tab === 'discover') content = renderDiscoverTab();
+  else if (UI_STATE.tab === 'events') content = renderEventsTab();
+  else content = renderProgressTab();
+
+  const _nvShow = document.getElementById('scBnav'); if (_nvShow) _nvShow.style.display = 'flex';
+  const unread = unreadNotifs();
+  const init = (syncProfileName() || 'F').charAt(0).toUpperCase();
+
+  root.innerHTML = `
+    <div class="sc-shell">
+      <div class="sc-topbar">
+        <div class="sc-brand-wrap">
+          <button type="button" class="sc-back-btn" id="scExitBack" aria-label="Kerakli bo‘limiga qaytish">←</button>
+          <div class="sc-wordmark">Sprechen<br>Club<span class="sc-wordmark-dot"></span></div>
+        </div>
+        <div class="sc-top-actions">
+          <button type="button" class="sc-icon-circle" id="scNotifBtn" aria-label="Bildirishnomalar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 21h4"/></svg>
+            ${unread ? `<span class="sc-notif-badge">${unread}</span>` : ''}
+          </button>
+          <button type="button" class="sc-avatar-btn" id="scProfBtn" aria-label="Profil">${scEsc(init)}</button>
+        </div>
+      </div>
+
+      ${content}
+
+
+    </div>
+    <div id="sc-modal-root"></div>
+  `;
+
+  let nav = document.getElementById('scBnav');
+  if (!nav) {
+    nav = document.createElement('nav');
+    nav.id = 'scBnav';
+    nav.className = 'sc-bnav';
+    nav.setAttribute('aria-label', 'Sprechen Club menyusi');
+    document.body.appendChild(nav);
+  }
+  nav.innerHTML = `
+    <button type="button" class="${UI_STATE.tab === 'discover' ? 'on' : ''}" data-sc-tab="discover">Discover</button>
+    <button type="button" class="${UI_STATE.tab === 'events' ? 'on' : ''}" data-sc-tab="events">Events</button>
+    <button type="button" class="${UI_STATE.tab === 'progress' ? 'on' : ''}" data-sc-tab="progress">Progress</button>
+  `;
+  nav.querySelectorAll('[data-sc-tab]').forEach(b => {
+    b.onclick = () => { UI_STATE.tab = b.dataset.scTab; UI_STATE.activeClubId = null; renderSprechenClub(); };
+  });
+
+  bindShellEvents(root);
+  return true;
+}
+
+function bindShellEvents(root) {
+  const exitBtn = root.querySelector('#scExitBack');
+  if (exitBtn) exitBtn.onclick = () => { if (typeof go === 'function') go('kerakli'); };
+  const notifBtn = root.querySelector('#scNotifBtn');
+  if (notifBtn) notifBtn.onclick = openNotificationsModal;
+  const profBtn = root.querySelector('#scProfBtn');
+  if (profBtn) profBtn.onclick = openProfileModal;
+
+  root.querySelectorAll('[data-sc-tab]').forEach(b => {
+    b.onclick = () => { UI_STATE.tab = b.dataset.scTab; UI_STATE.activeClubId = null; renderSprechenClub(); };
+  });
+  root.querySelectorAll('[data-sc-ev]').forEach(el => {
+    el.onclick = () => openEventDetailModal(el.dataset.scEv);
+  });
+  root.querySelectorAll('[data-sc-lobby]').forEach(el => {
+    el.onclick = (e) => { e.stopPropagation(); openRoomLobby(el.dataset.scLobby); };
+  });
+  root.querySelectorAll('[data-sc-club]').forEach(el => {
+    el.onclick = () => { UI_STATE.tab = 'clubs'; UI_STATE.activeClubId = el.dataset.scClub; renderSprechenClub(); };
+  });
+
+  const goalJump = root.querySelector('#scGoalJump');
+  if (goalJump) goalJump.onclick = () => { UI_STATE.tab = 'progress'; renderSprechenClub(); };
+  const goEvBtn = root.querySelector('#scGoEventsBtn');
+  if (goEvBtn) goEvBtn.onclick = () => { UI_STATE.tab = 'events'; renderSprechenClub(); };
+
+  root.querySelectorAll('[data-ev-sub]').forEach(b => b.onclick = () => { UI_STATE.eventSubTab = b.dataset.evSub; renderSprechenClub(); });
+  root.querySelectorAll('[data-ev-lvl]').forEach(b => b.onclick = () => { UI_STATE.eventFilterLvl = b.dataset.evLvl; renderSprechenClub(); });
+  const evSearch = root.querySelector('#scEvSearch');
+  if (evSearch) evSearch.oninput = (e) => { UI_STATE.eventSearch = e.target.value; renderSprechenClub(); };
+  const clrF = root.querySelector('#scClearEvF');
+  if (clrF) clrF.onclick = () => { UI_STATE.eventFilterLvl = 'Hammasi'; UI_STATE.eventSearch = ''; renderSprechenClub(); };
+  const createEv = root.querySelector('#scCreateEvBtn');
+  if (createEv) createEv.onclick = () => openCreateEventModal(null);
+
+  root.querySelectorAll('[data-club-sub]').forEach(b => b.onclick = () => { UI_STATE.clubSubTab = b.dataset.clubSub; renderSprechenClub(); });
+  const clubSearch = root.querySelector('#scClubSearch');
+  if (clubSearch) clubSearch.oninput = (e) => { UI_STATE.clubSearch = e.target.value; renderSprechenClub(); };
+  const clubBack = root.querySelector('#scClubBack');
+  if (clubBack) clubBack.onclick = () => { UI_STATE.activeClubId = null; renderSprechenClub(); };
+  const clubJoin = root.querySelector('#scClubJoinBtn');
+  if (clubJoin) clubJoin.onclick = () => toggleClubMembership(UI_STATE.activeClubId);
+  const clubNewEv = root.querySelector('#scClubNewEv');
+  if (clubNewEv) clubNewEv.onclick = () => openCreateEventModal(UI_STATE.activeClubId);
+  const clubChatSend = root.querySelector('#scClubChatSend');
+  if (clubChatSend) clubChatSend.onclick = () => {
+    const inp = root.querySelector('#scClubChatIn');
+    const txt = inp ? inp.value.trim() : '';
+    if (!txt) return;
+    if (/(\+998|\d{7,}|@|t\.me|http)/i.test(txt)) { scToast('Shaxsiy kontakt yoki havola ulashish taqiqlangan'); return; }
+    const club = ST.clubs.find(c => c.id === UI_STATE.activeClubId);
+    if (club) {
+      const msg = { author: ST.profile.name, text: txt, ts: Date.now() };
+      club.chat.push(msg);
+      if (isFbLive()) FB.db.ref(`sprechen_club/clubs/${club.id}/chat`).push(msg).catch(() => {});
+      saveState();
+      renderSprechenClub();
+    }
+  };
+
+  root.querySelectorAll('[data-sc-wgoal]').forEach(b => b.onclick = () => {
+    ST.profile.weeklyGoal = Number(b.dataset.scWgoal);
+    saveState(); scToast('Haftalik maqsad yangilandi'); renderSprechenClub();
+  });
+}
+
+function bindRoomEvents(root) {
+  const rs = UI_STATE.roomState;
+  if (!rs) return;
+  const lbBack = root.querySelector('#scLobbyBack');
+  if (lbBack) lbBack.onclick = () => { stopMicTest(); cleanupRoomConnections(); UI_STATE.roomState = null; renderSprechenClub(); };
+  const testMic = root.querySelector('#scTestMicBtn');
+  if (testMic) testMic.onclick = startMicTest;
+  const accRules = root.querySelector('#scAcceptRules');
+  if (accRules) accRules.onchange = (e) => { ST.profile.rulesAccepted = e.target.checked; saveState(); };
+  const joinNow = root.querySelector('#scJoinRoomNow');
+  if (joinNow) joinNow.onclick = enterLiveRoom;
+
+  const sumDone = root.querySelector('#scSummaryDone');
+  if (sumDone) sumDone.onclick = () => { UI_STATE.roomState = null; UI_STATE.tab = 'progress'; renderSprechenClub(); };
+
+  root.querySelectorAll('[data-sc-rtab]').forEach(b => b.onclick = () => { rs.panelTab = b.dataset.scRtab; renderSprechenClub(); });
+  root.querySelectorAll('[data-sc-prompt]').forEach(b => b.onclick = () => { rs.highlightedPrompt = Number(b.dataset.scPrompt); renderSprechenClub(); });
+  root.querySelectorAll('[data-sc-rlvl]').forEach(b => b.onclick = () => { rs.redemittelLvl = b.dataset.scRlvl; renderSprechenClub(); });
+  root.querySelectorAll('[data-sc-copy]').forEach(b => b.onclick = () => scCopy(b.dataset.scCopy));
+  root.querySelectorAll('[data-sc-sendchat]').forEach(b => b.onclick = () => {
+    const msg = { sender: ST.profile.name, text: b.dataset.scSendchat, ts: Date.now() };
+    rs.messages.push(msg);
+    if (isFbLive()) FB.db.ref(`sprechen_club/rooms/${rs.eventId}/messages`).push(msg).catch(() => {});
+    rs.panelTab = 'chat';
+    scToast('Ibora chatga yuborildi');
+    renderSprechenClub();
+  });
+
+  const chatSend = root.querySelector('#scChatSend');
+  if (chatSend) chatSend.onclick = () => {
+    const inp = root.querySelector('#scChatIn');
+    const txt = inp ? inp.value.trim() : '';
+    if (!txt) return;
+    if (/(\+998|\d{7,}|@|t\.me|http)/i.test(txt)) { scToast('Shaxsiy kontakt yoki havola ulashish taqiqlangan'); return; }
+    const msg = { sender: ST.profile.name, text: txt, ts: Date.now() };
+    rs.messages.push(msg);
+    if (isFbLive()) FB.db.ref(`sprechen_club/rooms/${rs.eventId}/messages`).push(msg).catch(() => {});
+    renderSprechenClub();
+  };
+
+  const togMic = root.querySelector('#scTogMic');
+  if (togMic) togMic.onclick = () => {
+    rs.micOn = !rs.micOn;
+    if (_localStream) _localStream.getAudioTracks().forEach(t => { t.enabled = rs.micOn; });
+    if (isFbLive()) FB.db.ref(`sprechen_club/rooms/${rs.eventId}/participants/${getUid()}/micOn`).set(rs.micOn).catch(() => {});
+    renderSprechenClub();
+  };
+  const togHand = root.querySelector('#scTogHand');
+  if (togHand) togHand.onclick = () => {
+    rs.handRaised = !rs.handRaised;
+    if (isFbLive()) FB.db.ref(`sprechen_club/rooms/${rs.eventId}/participants/${getUid()}/handRaised`).set(rs.handRaised).catch(() => {});
+    renderSprechenClub();
+  };
+  const leaveBtn = root.querySelector('#scLeaveRoom');
+  if (leaveBtn) leaveBtn.onclick = () => finishRoomSession(false);
+  const finDemo = root.querySelector('#scFinishDemo');
+  if (finDemo) finDemo.onclick = () => finishRoomSession(true);
+}
+
+window.renderSprechenClub = renderSprechenClub;
+window.openSprechenClub = function() { if (typeof go === 'function') go('sprechen'); };
 })();
 
 </script>
