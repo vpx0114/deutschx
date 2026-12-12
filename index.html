@@ -1402,6 +1402,45 @@ body.kb .spbox{margin-bottom:32vh}
 .wdnew svg{width:26px;height:26px}
 .wdbar button.wdgo.nodue,.wdbar button.wdgo.nodue:hover{background:#08080c!important;color:#fff!important;box-shadow:0 12px 26px -12px #000,inset 0 0 0 1px rgba(255,255,255,.16)!important}
 .wdbar button.wdgo.nodue::before,.wdbar button.wdgo.nodue::after{display:none!important}
+.wdbar .wdbolt{position:relative;flex:none;width:52px;height:52px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fde047,#f59e0b);color:#1b2437;--ec:#b45309;--gl:#f59e0b;--d0:5px;--rim:rgba(255,255,255,.34);transition:transform .2s var(--spring),box-shadow .2s;-webkit-user-select:none;user-select:none}
+.wdbar .wdbolt svg{width:23px;height:23px}
+.wdbar .wdbolt.hold,.wdbar button.wdgo.hold,.btn-mistake-go.hold,.btn-mistake-bolt.hold{transform:scale(.93)!important;filter:brightness(1.08)}
+.wdbbadge{position:absolute;top:-5px;right:-5px;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:linear-gradient(145deg,#ff4d6d,#e0345a);color:#fff;font-size:11.5px;font-weight:800;line-height:19px;text-align:center;border:2px solid #201d52;box-shadow:0 4px 10px rgba(224,52,90,.55);pointer-events:none;font-variant-numeric:tabular-nums}
+.wdfilters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 12px}
+.wdfchip{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 14px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);font-size:13px;font-weight:700;--ec:rgba(124,96,224,.65);--gl:rgba(110,70,230,.7);--d0:4px;--rim:rgba(255,255,255,.2);transition:background .25s,transform .25s var(--spring)}
+.wdfchip svg{width:14px;height:14px;flex:none}
+.wdfchip.on{background:#3b82ff;color:#fff;--ec:#2358b8;--gl:#3b82ff}
+.wdfchip.mistake{color:#ffb3c0}
+.wdfchip.mistake.on{background:linear-gradient(135deg,#ff6b81,#e0345a);color:#fff;--ec:#9c1f3d;--gl:#e0345a}
+.mistake-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 15px;margin:0 0 12px;border-radius:20px;background:linear-gradient(135deg,rgba(255,107,129,.22),rgba(224,52,90,.16));border:1px solid rgba(255,107,129,.42)}
+.mistake-info{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#ffd5dc;flex:1;min-width:180px}
+.mistake-info svg{width:18px;height:18px;flex:none;color:#ff8fa0}
+.mistake-acts{display:flex;align-items:center;gap:8px;margin-left:auto}
+.btn-mistake-go{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;border-radius:999px;border:0;background:linear-gradient(135deg,#ff6b81,#e0345a);color:#fff;font-weight:800;font-size:14px;--ec:#9c1f3d;--gl:#e0345a;--d0:5px;--rim:rgba(255,255,255,.3);-webkit-user-select:none;user-select:none}
+.btn-mistake-go svg{width:15px;height:15px}
+.btn-mistake-bolt{flex:none;width:42px;height:42px;padding:0;border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;color:#1b2437;background:linear-gradient(145deg,#fde047,#f59e0b);--ec:#b45309;--gl:#f59e0b;--d0:4px;--rim:rgba(255,255,255,.34);-webkit-user-select:none;user-select:none}
+.btn-mistake-bolt svg{width:19px;height:19px}
+.wdchip.err{background:rgba(255,107,129,.22);color:#ff9fb0;display:inline-flex;align-items:center;gap:4px}
+.wdchip.err svg{width:13px;height:13px;flex:none}
+.wdbar .wdsel{flex:none;width:52px;height:52px;padding:0;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.14);--ec:rgba(124,96,224,.75);--gl:rgba(110,70,230,.8);--d0:5px;--rim:rgba(255,255,255,.26);transition:transform .2s var(--spring),background .2s}
+.wdbar .wdsel.on{background:#3b82ff;--ec:#2358b8;--gl:#3b82ff}
+.wdbar .wdsel svg{width:22px;height:22px}
+.selbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 15px;margin:0 0 12px;border-radius:20px;background:linear-gradient(135deg,rgba(59,130,255,.24),rgba(139,77,255,.2));border:1px solid rgba(106,209,255,.42)}
+.selbar-info{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:#fff}
+.selbar-badge{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#ffd96a;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.selbar-acts{display:flex;gap:10px;align-items:center;margin-left:auto}
+.sel-no{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 15px;border-radius:999px;border:0;background:#46509a;color:#fff;font-weight:700;font-size:14px;--ec:#232a63;--gl:#46509a;--d0:4px;--rim:rgba(255,255,255,.26)}
+.sel-no svg{width:15px;height:15px;stroke-width:2.5}
+.sel-go{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;border-radius:999px;border:0;background:#2cc3a0;color:#fff;font-weight:800;font-size:14.5px;--ec:#138a6e;--gl:#2cc3a0;--d0:4px;--rim:rgba(255,255,255,.32)}
+.sel-go:disabled{opacity:.42;cursor:not-allowed;box-shadow:none!important}
+.sel-go svg{width:15px;height:15px}
+.wdrow.sel-mode .wdcard{cursor:pointer}
+.wdrow.selected .wdcard{background:rgba(59,130,255,.24);box-shadow:inset 0 0 0 2px #6ad1ff}
+.wdsel-chk{display:none;flex:none;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.4);align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+.wdrow.sel-mode .wdsel-chk{display:flex}
+.wdrow.selected .wdsel-chk{background:#3b82ff;border-color:#6ad1ff}
+
+
 /* yangi so'z oynasi */
 .modal.wdform{max-height:92vh;overflow-y:auto;text-align:left}
 .wdform label{display:block;margin:12px 0 5px;font-size:13px;font-weight:700;opacity:.7}
@@ -1505,8 +1544,8 @@ html body .hb1:not(#z):not(#y){--ec:#5a31b8;--gl:#7b45e6;--d0:13px;--rim:rgba(25
 html body .lvt3:not(#z):not(#y){--ec:color-mix(in srgb,var(--ac) 78%,#2a1060);--gl:var(--ac);--d0:11px;--rim:rgba(255,255,255,.34)}
 html body .spit.on:not(#z):not(#y){--ec:#6a3fc4;--gl:#8b4dff;--d0:6px;--rim:#b79bff}
 html body .wdbar button.wdgo.nodue:not(#z):not(#y):not(#x){--ec:#181a24;--gl:#000;--d0:6px;--rim:rgba(255,255,255,.16)}
-html body :is(.btn,.pill,.submit,.fbtn,.gb,.spchip,.wpmini,.wpback,.wpsay,.wdsp,.wdtrbtn,.wdaddex,.ftkeybtn,.ftadd:not(.done),.ftdel,.wdq-no,.wdq-yes,.wdbar .wdnew,.wdbar button.wdgo,.spit,.lvit,.spvar,.spmode,.spwd,.colbtn,.xclose,.ftsay,.wdart button,.wduml button,.wdai,.spmicb:not(.rec),.lvrnd,.wdacts button,.wpbig,.wptile,.tab.on,.atab.on,.hb1,.lvt3):not(:disabled):not(.rec):not(#z){box-shadow:0 var(--d,var(--d0,5px)) 0 var(--ec,#232a63)!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-@media (hover:hover){html body :is(.btn,.pill,.submit,.fbtn,.gb,.spchip,.wpmini,.wpback,.wpsay,.wdsp,.wdtrbtn,.wdaddex,.ftkeybtn,.ftadd:not(.done),.ftdel,.wdq-no,.wdq-yes,.wdbar .wdnew,.wdbar button.wdgo,.spit,.lvit,.spvar,.spmode,.spwd,.colbtn,.xclose,.ftsay,.wdart button,.wduml button,.wdai,.spmicb:not(.rec),.lvrnd,.wdacts button,.wpbig,.wptile,.tab.on,.atab.on,.hb1,.lvt3):not(:disabled):not(.phy):hover{translate:0 -2px;filter:brightness(1.07) saturate(1.08)}}
+html body :is(.btn,.pill,.submit,.fbtn,.gb,.spchip,.wpmini,.wpback,.wpsay,.wdsp,.wdtrbtn,.wdaddex,.ftkeybtn,.ftadd:not(.done),.ftdel,.wdq-no,.wdq-yes,.wdbar .wdnew,.wdbar .wdbolt,.wdbar .wdsel,.wdbar button.wdgo,.wdfchip,.btn-mistake-go,.btn-mistake-bolt,.sel-no,.sel-go,.spit,.lvit,.spvar,.spmode,.spwd,.colbtn,.xclose,.ftsay,.wdart button,.wduml button,.wdai,.spmicb:not(.rec),.lvrnd,.wdacts button,.wpbig,.wptile,.tab.on,.atab.on,.hb1,.lvt3):not(:disabled):not(.rec):not(#z){box-shadow:0 var(--d,var(--d0,5px)) 0 var(--ec,#232a63)!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (hover:hover){html body :is(.btn,.pill,.submit,.fbtn,.gb,.spchip,.wpmini,.wpback,.wpsay,.wdsp,.wdtrbtn,.wdaddex,.ftkeybtn,.ftadd:not(.done),.ftdel,.wdq-no,.wdq-yes,.wdbar .wdnew,.wdbar .wdbolt,.wdbar .wdsel,.wdbar button.wdgo,.wdfchip,.btn-mistake-go,.btn-mistake-bolt,.sel-no,.sel-go,.spit,.lvit,.spvar,.spmode,.spwd,.colbtn,.xclose,.ftsay,.wdart button,.wduml button,.wdai,.spmicb:not(.rec),.lvrnd,.wdacts button,.wpbig,.wptile,.tab.on,.atab.on,.hb1,.lvt3):not(:disabled):not(.phy):hover{translate:0 -2px;filter:brightness(1.07) saturate(1.08)}}
 html body .phy:not(#z):not(#y):not(#x){transition:transform .45s var(--spring),background-color .25s,color .25s,opacity .25s!important}
 html body :is(.wpbig,.wptile):active:not(.wpbig.ghost){transform:none}
 html body :is(:is(.btn,.pill,.submit,.fbtn,.gb,.spchip,.wpmini,.wpback,.wpsay,.wdsp,.wdtrbtn,.wdaddex,.ftkeybtn,.ftadd:not(.done),.ftdel,.wdq-no,.wdq-yes,.wdbar .wdnew,.wdbar button.wdgo,.spit,.lvit,.spvar,.spmode,.spwd,.colbtn,.xclose,.ftsay,.wdart button,.wduml button,.wdai,.spmicb:not(.rec),.lvrnd,.wdacts button,.wpbig,.wptile,.tab.on,.atab.on,.hb1,.lvt3)):focus-visible{outline:3px solid #9fe0ff;outline-offset:3px}
@@ -5084,6 +5123,26 @@ function applyCloudState(cs,uid){
    try{localStorage.setItem('telc_hist_arch',JSON.stringify(locArch));localStorage.setItem('telc_hist_arch@'+uid,JSON.stringify(locArch))}catch(e){}
   }
   if(cs.hday){try{localStorage.setItem('telc_hday',cs.hday)}catch(e){}}
+  if(cs.bolt24h&&typeof cs.bolt24h==='object'&&typeof BOLT_HIST!=='undefined'){
+   const now=Date.now();
+   for(const k of Object.keys(cs.bolt24h)){const ts=Number(cs.bolt24h[k]);if(Number.isFinite(ts)&&(now-ts)<BOLT_TTL)BOLT_HIST[k]=Math.max(Number(BOLT_HIST[k])||0,ts)}
+   if(typeof pruneBoltHist==='function')pruneBoltHist(now);
+   try{localStorage.setItem(K_BOLT_HIST,JSON.stringify(BOLT_HIST))}catch(e){}
+  }
+  if(cs.boltDaily&&typeof cs.boltDaily==='object'&&typeof syncBoltDay==='function'){
+   const t=wpToday();syncBoltDay();
+   if(cs.boltDaily.day===t){BOLT_DAILY.count=Math.max(BOLT_DAILY.count|0,Number(cs.boltDaily.count)||0);try{localStorage.setItem(K_BOLT_COUNT,JSON.stringify(BOLT_DAILY))}catch(e){}}
+  }
+  if(cs.mistakes&&typeof cs.mistakes==='object'&&typeof MISTAKES!=='undefined'){
+   MISTAKES=Object.assign({},MISTAKES,cs.mistakes);
+   try{localStorage.setItem(K_MISTAKES,JSON.stringify(MISTAKES))}catch(e){}
+  }
+  if(cs.mistakes24h&&typeof cs.mistakes24h==='object'&&typeof MISTAKES_24H!=='undefined'){
+   const now=Date.now();
+   for(const k of Object.keys(cs.mistakes24h)){const ts=Number(cs.mistakes24h[k]);if(Number.isFinite(ts)&&(now-ts)<BOLT_TTL)MISTAKES_24H[k]=Math.max(Number(MISTAKES_24H[k])||0,ts)}
+   if(typeof pruneMistake24h==='function')pruneMistake24h(now);
+   try{localStorage.setItem(K_MISTAKES_24H,JSON.stringify(MISTAKES_24H))}catch(e){}
+  }
   if(cs.gkey&&typeof ftSetKey==='function'&&!ftKey())ftSetKey(cs.gkey,true);
   if(typeof cur!=='undefined'){
    if(cur==='home'&&typeof paintHome==='function')paintHome();
@@ -5123,7 +5182,11 @@ function flushCloudSave(){
    histArch:arch,
    gkey:(typeof ftKey==='function'?ftKey():''),
    snd:SOUND?1:0,
-   mic:MIC?1:0
+   mic:MIC?1:0,
+   bolt24h:(typeof BOLT_HIST!=='undefined'?BOLT_HIST:{}),
+   boltDaily:(typeof BOLT_DAILY!=='undefined'?BOLT_DAILY:null),
+   mistakes:(typeof MISTAKES!=='undefined'?MISTAKES:{}),
+   mistakes24h:(typeof MISTAKES_24H!=='undefined'?MISTAKES_24H:{})
   }));
   payload.updatedAt=firebase.database.ServerValue.TIMESTAMP;
   FB.db.ref('users/'+ME.uid+'/appState').update(payload).catch(()=>{});
@@ -5878,7 +5941,7 @@ function spSkeleton(text){
 const spNorm=s=>s.toLowerCase().replace(/ß/g,'ss').replace(/[.,!?;:„“"'()]/g,'').replace(/\s+/g,' ').trim();
 
 /* ============ Speaking: Bildschirm ============ */
-const SP={view:'home',cat:'__all',sel:null,item:null,step:1,wordsTab:'mine'};
+const SP={view:'home',cat:'__all',sel:null,item:null,step:1,wordsTab:'mine',wordsFilter:'all'};
 function spItems(){const a=DB.speak.items;return SP.cat==='__all'?a.slice():a.filter(x=>x.cat===SP.cat)}
 function renderSpeak(){
  const root=$('#s-speak');spBarHide();
@@ -5895,9 +5958,31 @@ function renderSpeak(){
   wpDay=wpToday();
   const isDl=SP.wordsTab==='darslik';
   const tabsHtml=`<div class="wdtabs" role="tablist"><button type="button" class="wdtab ${!isDl?'on':''}" data-sp="wtab" data-wtab="mine">Mening so‘zlarim<i>${ws.length}</i></button><button type="button" class="wdtab ${isDl?'on':''}" data-sp="wtab" data-wtab="darslik">Darslik so‘zlari<i>${dlAll.length}</i></button></div>`;
+  const boltN=syncBoltDay();
   if(!isDl){
+   const doneN=ws.filter(w=>wpSt(w)>=4).length;
+   const mistakesN=ws.filter(isMistakeWord).length;
+   let filteredWs=ws;
+   if(SP.wordsFilter==='due')filteredWs=ws.filter(wpDue);
+   else if(SP.wordsFilter==='done')filteredWs=ws.filter(w=>wpSt(w)>=4);
+   else if(SP.wordsFilter==='mistakes')filteredWs=ws.filter(isMistakeWord);
+   const filterHtml=ws.length?`<div class="wdfilters">
+    <button type="button" class="wdfchip press ${SP.wordsFilter==='all'?'on':''}" data-wflt="all">Barchasi (${ws.length})</button>
+    <button type="button" class="wdfchip press ${SP.wordsFilter==='due'?'on':''}" data-wflt="due">Bugun (${dueN})</button>
+    <button type="button" class="wdfchip press ${SP.wordsFilter==='done'?'on':''}" data-wflt="done">Tayyor (${doneN})</button>
+    <button type="button" class="wdfchip press mistake ${SP.wordsFilter==='mistakes'?'on':''}" data-wflt="mistakes">${WI.warn} <span>Xatolarim (${mistakesN})</span></button>
+   </div>`:'';
+   const mistakeBarHtml=(SP.wordsFilter==='mistakes'&&mistakesN)?`<div class="mistake-bar">
+    <div class="mistake-info">${WI.warn}<span>Ikkala qismni 3 marta ketma-ket to'g'ri bajarsangiz ro'yxatdan chiqadi</span></div>
+    <div class="mistake-acts">
+     <button type="button" class="btn-mistake-go press" data-sp="startmistakes" title="Xatolarni mashq qilish (bosib tursangiz — darhol mashq)">${I.play} <span>Mashq (${mistakesN})</span></button>
+     <button type="button" class="btn-mistake-bolt press" data-sp="mistakesbolt" aria-label="Xatolarim chaqmoq mashqi" title="Xatolarim chaqmoq (bosib tursangiz — darhol mashq)">${WI.bolt}</button>
+    </div>
+   </div>`:'';
+   const listHtml=ws.length?(filteredWs.length?filteredWs.map((w,i)=>wpCardHTML(w,i)).join(''):'<div class="spempty">Bu bo\'limda hozircha so\'z yo\'q.</div>'):'<div class="spempty">Hali so\'z yo\'q. + tugmasini bosib so\'z qo\'shing yoki Foto-Wörter bo\'limidan foydalaning.</div>';
+   const selBarHtml=SELECT_MODE?`<div class="selbar"><div class="selbar-info"><span>Tanlandi</span><span class="selbar-badge">${SELECTED_IDS.size} / ${MAX_BOLT_WORDS}</span></div><div class="selbar-acts"><button type="button" class="sel-no press" data-sp="cancelsel">${WI.no} <span>Bekor</span></button><button type="button" class="sel-go press" data-sp="startsel" ${SELECTED_IDS.size?'':'disabled'}>${I.play} <span>Boshlash (${SELECTED_IDS.size})</span></button></div></div>`:'';
    h=`<h2 class="lvtitle" style="margin-top:6px">Wörter</h2><p class="lvsub">Saqlangan so'zlar</p>${tabsHtml}
-   <div class="spbox">${ws.length?`<div class="wdcount">${ws.length} ta so'z · bugun mashq: ${dueN} ta</div>`:''}<div class="wdbar">${ws.length?`<button class="btn go press wdgo ${dueN?'':'nodue'}" data-sp="wpstart">${I.play} <span>Üben${dueN?' ('+dueN+')':''}</span></button>`:''}<button class="wdnew press" data-sp="wnew" aria-label="Yangi so'z qo'shish" title="Yangi so'z qo'shish">${WI.plus}</button></div>${ws.length?`<div class="wdnote" id="wdNote"></div>`+ws.map((w,i)=>wpCardHTML(w,i)).join(''):'<div class="spempty">Hali so\'z yo\'q. + tugmasini bosib so\'z qo\'shing yoki Foto-Wörter bo\'limidan foydalaning.</div>'}</div>`;
+   <div class="spbox">${ws.length?`<div class="wdcount">${ws.length} ta so'z · bugun mashq: ${dueN} ta</div>`:''}<div class="wdbar">${ws.length?`<button type="button" class="btn go press wdgo ${dueN?'':'nodue'}" data-sp="wpstart" title="Mashq (bosib tursangiz — darhol mashq)">${I.play} <span>Üben${dueN?' ('+dueN+')':''}</span></button><button type="button" class="wdsel press ${SELECT_MODE?'on':''}" data-sp="togglesel" aria-label="So'zlarni belgilash" title="Tanlab turib yodlash">${WI.sel}</button><button type="button" class="wdbolt press" data-sp="rand8" aria-label="Tasodifiy 8 ta mashq" title="Tasodifiy 8 ta (bosib tursangiz — darhol mashq)">${WI.bolt}${boltN?`<span class="wdbbadge">${boltN}</span>`:''}</button>`:''}<button type="button" class="wdnew press" data-sp="wnew" aria-label="Yangi so'z qo'shish" title="Yangi so'z qo'shish">${WI.plus}</button></div>${selBarHtml}${filterHtml}${mistakeBarHtml}${ws.length?`<div class="wdnote" id="wdNote"></div>`:''}${listHtml}</div>`;
   }else{
    const uLessons=window.DL?DL.getUnlockedLessons():[];
    const compIds=window.DL?DL.getCompletedLessons():[];
@@ -5910,7 +5995,7 @@ function renderSpeak(){
     return `<div class="dl-lesson-grp"><div class="dl-lesson-hd"><div class="dl-lesson-title">${lesson.id}-dars · ${esc(title)}</div><div class="dl-lesson-meta"><span class="dl-lesson-badge ${isDone?'done':''}">${isDone?'O‘rganilgan':'Jarayonda'}</span>${lDue?`<button type="button" class="dl-lesson-ub press" data-sp="dlwplesson" data-lid="${lesson.id}">Üben (${lDue})</button>`:''}</div></div>${lWords.map(w=>dlCardHTML(w,gi++)).join('')}</div>`;
    }).join('');
    h=`<h2 class="lvtitle" style="margin-top:6px">Wörter</h2><p class="lvsub">Darslikdagi ochilgan so'zlar</p>${tabsHtml}
-   <div class="spbox"><div class="wdcount">${uLessons.length} ta ochiq dars · ${dlAll.length} ta so'z · bugun mashq: ${dlDueN} ta</div><div class="wdbar">${dlAll.length?`<button class="btn go press wdgo ${dlDueN?'':'nodue'}" data-sp="dlwpstart">${I.play} <span>Üben${dlDueN?' ('+dlDueN+')':''}</span></button>`:''}</div><div class="wdnote" id="wdNote"></div>${groupsHtml||'<div class="spempty">Hali ochilgan darslar yo\'q.</div>'}</div>`;
+   <div class="spbox"><div class="wdcount">${uLessons.length} ta ochiq dars · ${dlAll.length} ta so'z · bugun mashq: ${dlDueN} ta</div><div class="wdbar">${dlAll.length?`<button type="button" class="btn go press wdgo ${dlDueN?'':'nodue'}" data-sp="dlwpstart" title="Mashq (bosib tursangiz — darhol mashq)">${I.play} <span>Üben${dlDueN?' ('+dlDueN+')':''}</span></button><button type="button" class="wdsel press ${SELECT_MODE?'on':''}" data-sp="togglesel" aria-label="So'zlarni belgilash" title="Tanlab turib yodlash">${WI.sel}</button><button type="button" class="wdbolt press" data-sp="dlrand8" aria-label="Tasodifiy 8 ta mashq" title="Tasodifiy 8 ta (bosib tursangiz — darhol mashq)">${WI.bolt}${boltN?`<span class="wdbbadge">${boltN}</span>`:''}</button>`:''}</div>${SELECT_MODE?`<div class="selbar"><div class="selbar-info"><span>Tanlandi</span><span class="selbar-badge">${SELECTED_IDS.size} / ${MAX_BOLT_WORDS}</span></div><div class="selbar-acts"><button type="button" class="sel-no press" data-sp="cancelsel">${WI.no} <span>Bekor</span></button><button type="button" class="sel-go press" data-sp="startsel" ${SELECTED_IDS.size?'':'disabled'}>${I.play} <span>Boshlash (${SELECTED_IDS.size})</span></button></div></div>`:''}<div class="wdnote" id="wdNote"></div>${groupsHtml||'<div class="spempty">Hali ochilgan darslar yo\'q.</div>'}</div>`;
   }}
  else if(SP.view==='list'){
   const cats=DB.speak.cats,all=DB.speak.items;const its=spItems();
@@ -5953,21 +6038,46 @@ function spNextItem(){const its=spItems();const i=its.findIndex(x=>x.id===SP.ite
 document.addEventListener('click',e=>{
  const root=$('#s-speak');if(!root.contains(e.target))return;
  const cat=e.target.closest('[data-cat]');if(cat){SP.cat=cat.dataset.cat;SP.sel=null;renderSpeak();return}
+ const flt=e.target.closest('[data-wflt]');if(flt){SP.wordsFilter=flt.dataset.wflt||'all';renderSpeak();return}
+ if(SELECT_MODE&&!e.target.closest('button,[data-wflt],[data-sp]')){
+  const row=e.target.closest('.wdrow');
+  if(row&&row.dataset.selid){
+   const id=row.dataset.selid;
+   if(SELECTED_IDS.has(id)){SELECTED_IDS.delete(id);snd.tap()}
+   else if(SELECTED_IDS.size>=MAX_BOLT_WORDS){snd.err();const n=document.getElementById('wdNote');if(n)n.textContent=`Maksimal ${MAX_BOLT_WORDS} ta so'z tanlash mumkin.`}
+   else{SELECTED_IDS.add(id);snd.pop()}
+   wpRepaint();return;
+  }
+ }
  const it=e.target.closest('.spit');if(it){SP.sel=SP.sel===it.dataset.id?null:it.dataset.id;root.querySelectorAll('.spit').forEach(b=>b.classList.toggle('on',b.dataset.id===SP.sel));const b=root.querySelector('[data-sp=drill]');if(b)b.disabled=!SP.sel;return}
  const a=e.target.closest('[data-sp]');if(!a)return;ctx();const act=a.dataset.sp;
  if(act==='open'){SP.view='list';renderSpeak()}
  else if(act==='foto'){SP.view='foto';snd.whoosh();renderSpeak()}
  else if(act==='words'){SP.view='words';renderSpeak()}
- else if(act==='wtab'){SP.wordsTab=a.dataset.wtab||'mine';renderSpeak()}
- else if(act==='wpstart'){wpOpen()}
- else if(act==='dlwpstart'){wpOpen('darslik')}
+ else if(act==='wtab'){SP.wordsTab=a.dataset.wtab||'mine';SELECT_MODE=false;SELECTED_IDS.clear();renderSpeak()}
+ else if(act==='togglesel'){SELECT_MODE=!SELECT_MODE;if(!SELECT_MODE)SELECTED_IDS.clear();snd.pop();wpRepaint()}
+ else if(act==='cancelsel'){SELECT_MODE=false;SELECTED_IDS.clear();snd.close();wpRepaint()}
+ else if(act==='startsel'){
+  const isDl=SP.wordsTab==='darslik';
+  const pool=isDl?dlGetUnlockedWordItems():DB.words;
+  const chosen=pool.filter(w=>SELECTED_IDS.has(w.id)).slice(0,MAX_BOLT_WORDS);
+  if(!chosen.length)return;
+  SELECT_MODE=false;SELECTED_IDS.clear();
+  wpOpen(isDl?'darslik':'mine',null,{customList:chosen,custom:true});
+ }
+ else if(act==='wpstart'){if(wpLongFired){wpLongFired=false;return}wpOpen()}
+ else if(act==='dlwpstart'){if(dlWpLongFired){dlWpLongFired=false;return}wpOpen('darslik')}
+ else if(act==='rand8'){if(randLongFired){randLongFired=false;return}if(startRandom8(false,'mine'))snd.pop()}
+ else if(act==='dlrand8'){if(dlRandLongFired){dlRandLongFired=false;return}if(startRandom8(false,'darslik'))snd.pop()}
+ else if(act==='startmistakes'){if(mistakeLongFired){mistakeLongFired=false;return}if(startMistakesPractice(false))snd.pop()}
+ else if(act==='mistakesbolt'){if(mistakeBoltLongFired){mistakeBoltLongFired=false;return}if(startMistakesBolt(false))snd.pop()}
  else if(act==='dlwplesson'){wpOpen('darslik',+a.dataset.lid)}
  else if(act==='dlwsay'){ftSpeak(a.dataset.word||'')}
  else if(act==='wsay'){const w=DB.words.find(x=>x.id===a.dataset.id);if(w)ftSpeak([w.artikel,w.nemischa].filter(Boolean).join(' '))}
  else if(act==='wedit'){wpClose();wpForm(a.dataset.id,true)}
  else if(act==='wdel'){const c=a.closest('.wdrow')?.querySelector('.wdcard');if(!c)return;wpClose();root.querySelectorAll('.wdq').forEach(x=>x.remove());const q=document.createElement('div');q.className='wdq';q.innerHTML=`<div class="wdq-t">${WI.trash}<span>Löschen?</span></div><div class="wdq-b"><button class="wdq-no" data-sp="wdelno">Nein</button><button class="wdq-yes" data-sp="wdelyes" data-id="${esc(a.dataset.id)}">Ja</button></div>`;c.appendChild(q)}
  else if(act==='wdelno'){const q=a.closest('.wdq');if(q)q.remove()}
- else if(act==='wdelyes'){const id=a.dataset.id;DB.words=DB.words.filter(x=>x.id!==id);saveDB();snd.close();const r=a.closest('.wdrow');r.classList.add('gone');setTimeout(()=>{if(cur==='speak'&&SP.view==='words')wpRepaint()},390)}
+ else if(act==='wdelyes'){const id=a.dataset.id;DB.words=DB.words.filter(x=>x.id!==id);delete MISTAKES[id];delete MISTAKES_24H[id];delete BOLT_HIST[id];lsSet(K_MISTAKES,MISTAKES);lsSet(K_MISTAKES_24H,MISTAKES_24H);lsSet(K_BOLT_HIST,BOLT_HIST);saveDB();snd.close();const r=a.closest('.wdrow');r.classList.add('gone');setTimeout(()=>{if(cur==='speak'&&SP.view==='words')wpRepaint()},390)}
  else if(act==='wnew'){wpForm()}
  else if(act==='wex'){wpForm(a.dataset.id)}
  else if(act==='wtr'){a.closest('.wdsent').classList.toggle('tr')}
@@ -6000,7 +6110,10 @@ const WI={
  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-12M9 7V4.5h6V7"/></svg>',
  tr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h10M8 3v2M11 5c-1 4-4 7-8 9M5 8c1 3 3 5 6 6M12 21l4.5-10L21 21M13.8 17.5h5.4"/></svg>',
  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
- no:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+ no:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ bolt:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+ warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+ sel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8.5 12.5l2.5 2.5 5-5.5"/></svg>'};
 function wpNextTxt(w){const d=wpDueIn(w);if(d===Infinity)return "O'zlashtirildi";if(d<=0)return 'Bugun';return d+' kun';}
 const wpSentHTML=w=>`<div class="wdsent"><div><q lang="de">${esc(w.misol)}</q>${w.misolUz?`<small>${esc(w.misolUz)}</small>`:''}</div>${w.misolUz?`<button class="wdtrbtn" data-sp="wtr" data-wp="tr" aria-label="Misol tarjimasi">${WI.tr}</button>`:''}</div>`;
 const wpExHTML=w=>w.misol?wpSentHTML(w):`<button class="wdaddex" data-sp="wex" data-id="${esc(w.id)}">+ Misol gap qo'shish</button>`;
@@ -6042,22 +6155,22 @@ function dlGetUnlockedWordItems(onlyLessonId){
  return out;
 }
 function dlCardHTML(w,i){
- const word=wpFull(w),st=wpSt(w),id=esc(w.id);
+ const word=wpFull(w),st=wpSt(w),id=esc(w.id),isSel=SELECTED_IDS.has(w.id);
  const lad=WP_LBL.map((n,k)=>`<i class="${k===3?'d30 ':''}${st>k?'on':st===k?'next':''}">${n}</i>`).join('');
  const d=wpDueIn(w);
- return `<div class="wdrow"><div class="ftcard wdcard" style="--i:${Math.min(i,12)}"><div class="wdtop"><div class="wdw"><span class="wpflag de"></span><div class="ftde">${esc(word)}</div><button class="wdsp" data-sp="dlwsay" data-id="${id}" data-word="${esc(word)}" aria-label="${esc(word)} talaffuzi">${WI.spk}</button></div><div class="wdsteps" aria-label="Takrorlash bosqichlari: ${st} / 4">${lad}</div></div>
+ return `<div class="wdrow ${SELECT_MODE?'sel-mode':''} ${isSel?'selected':''}" data-selid="${id}"><div class="ftcard wdcard" style="--i:${Math.min(i,12)}"><div class="wdtop"><div class="wdw"><span class="wdsel-chk">${isSel?'✓':''}</span><span class="wpflag de"></span><div class="ftde">${esc(word)}</div><button class="wdsp" data-sp="dlwsay" data-id="${id}" data-word="${esc(word)}" aria-label="${esc(word)} talaffuzi">${WI.spk}</button></div><div class="wdsteps" aria-label="Takrorlash bosqichlari: ${st} / 4">${lad}</div></div>
  ${w.ozbekcha?`<div class="wdtr"><span class="wpflag uz"></span>${esc(w.ozbekcha)}</div>`:''}
- <div class="wdbot"><span></span><div class="wdchips"><span class="wdchip ${d===Infinity?'done':d<=0?'due':''}">${d===Infinity?"✓ Tayyor":d<=0?'Bugun':d+' kundan keyin'}</span></div></div></div></div>`;
+ <div class="wdbot"><span></span><div class="wdchips">${isMistakeWord(w)?`<span class="wdchip err">${WI.warn} ${getMistakeInfo(w.id).okStreak|0}/3</span>`:''}<span class="wdchip ${d===Infinity?'done':d<=0?'due':''}">${d===Infinity?"✓ Tayyor":d<=0?'Bugun':d+' kundan keyin'}</span></div></div></div></div>`;
 }
 
 function wpCardHTML(w,i){
- const word=wpFull(w),st=wpSt(w),id=esc(w.id);
+ const word=wpFull(w),st=wpSt(w),id=esc(w.id),isSel=SELECTED_IDS.has(w.id);
  const lad=WP_LBL.map((n,k)=>`<i class="${k===3?'d30 ':''}${st>k?'on':st===k?'next':''}">${n}</i>`).join('');
  const d=wpDueIn(w);
- return `<div class="wdrow"><div class="wdacts"><button data-sp="wedit" data-id="${id}" aria-label="Tahrirlash">${WI.edit}</button><button data-sp="wdel" data-id="${id}" aria-label="O'chirish">${WI.no}</button></div><div class="ftcard wdcard" tabindex="0" data-wid="${id}" style="--i:${Math.min(i,12)}"><div class="wdtop"><div class="wdw"><span class="wpflag de"></span><div class="ftde">${esc(word)}</div><button class="wdsp" data-sp="wsay" data-id="${id}" aria-label="${esc(word)} talaffuzi">${WI.spk}</button></div><div class="wdsteps" aria-label="Takrorlash bosqichlari: ${st} / 4">${lad}</div></div>
+ return `<div class="wdrow ${SELECT_MODE?'sel-mode':''} ${isSel?'selected':''}" data-selid="${id}"><div class="wdacts"><button data-sp="wedit" data-id="${id}" aria-label="Tahrirlash">${WI.edit}</button><button data-sp="wdel" data-id="${id}" aria-label="O'chirish">${WI.no}</button></div><div class="ftcard wdcard" tabindex="0" data-wid="${id}" style="--i:${Math.min(i,12)}"><div class="wdtop"><div class="wdw"><span class="wdsel-chk">${isSel?'✓':''}</span><span class="wpflag de"></span><div class="ftde">${esc(word)}</div><button class="wdsp" data-sp="wsay" data-id="${id}" aria-label="${esc(word)} talaffuzi">${WI.spk}</button></div><div class="wdsteps" aria-label="Takrorlash bosqichlari: ${st} / 4">${lad}</div></div>
  ${w.ozbekcha?`<div class="wdtr"><span class="wpflag uz"></span>${esc(w.ozbekcha)}</div>`:''}
  <div class="wdexslot">${wpExHTML(w)}</div>
- <div class="wdbot">${w.koplik?`<div class="wdex">Ko'plik: ${esc(w.koplik)}</div>`:'<span></span>'}<div class="wdchips"><span class="wdchip ${d===Infinity?'done':d<=0?'due':''}">${d===Infinity?"✓ Tayyor":d<=0?'Bugun':d+' kundan keyin'}</span></div></div></div></div>`}
+ <div class="wdbot">${w.koplik?`<div class="wdex">Ko'plik: ${esc(w.koplik)}</div>`:'<span></span>'}<div class="wdchips">${isMistakeWord(w)?`<span class="wdchip err">${WI.warn} ${getMistakeInfo(w.id).okStreak|0}/3</span>`:''}<span class="wdchip ${d===Infinity?'done':d<=0?'due':''}">${d===Infinity?"✓ Tayyor":d<=0?'Bugun':d+' kundan keyin'}</span></div></div></div></div>`}
 
 /* kun almashsa sanoq o'zi yangilanadi (2 kun → 1 kun → Bugun) */
 let wpDay='';
@@ -6138,6 +6251,7 @@ function wpOpenRow(r){wpClose(r);r.classList.add('open');snd.pop();if(navigator.
  const clean=()=>{if(!g)return;clearTimeout(g.t);g.row.classList.remove('hold','drag');g.card.style.transform='';
   const a=g.row.querySelector('.wdacts');a.style.width='';a.querySelectorAll('button').forEach(b=>{b.style.opacity='';b.style.transform=''});g=null};
  root.addEventListener('pointerdown',e=>{
+  if(SELECT_MODE)return;
   eat=false;clean();
   const row=e.target.closest('.wdrow');
   if(!e.target.closest('.wdacts'))wpClose(row);
@@ -6164,17 +6278,170 @@ function wpOpenRow(r){wpClose(r);r.classList.add('open');snd.pop();if(navigator.
  root.addEventListener('keydown',e=>{if(e.key==='Escape')wpClose();else if(e.key==='Enter'&&e.target.classList.contains('wdcard'))wpOpenRow(e.target.closest('.wdrow'))});
 })();
 
+
+const K_BOLT_HIST='telc_vocab_bolt_24h_v1';
+const K_BOLT_COUNT='telc_vocab_bolt_daily_v1';
+const K_MISTAKES='telc_vocab_mistakes_v1';
+const K_MISTAKES_24H='telc_vocab_mistakes_24h_v1';
+const BOLT_TTL=24*60*60*1000;
+const MAX_BOLT_WORDS=8;
+let SELECT_MODE=false,SELECTED_IDS=new Set();
+function lsGet(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let BOLT_HIST=lsGet(K_BOLT_HIST,{});if(!BOLT_HIST||typeof BOLT_HIST!=='object'||Array.isArray(BOLT_HIST))BOLT_HIST={};
+let MISTAKES=lsGet(K_MISTAKES,{});if(!MISTAKES||typeof MISTAKES!=='object'||Array.isArray(MISTAKES))MISTAKES={};
+let MISTAKES_24H=lsGet(K_MISTAKES_24H,{});if(!MISTAKES_24H||typeof MISTAKES_24H!=='object'||Array.isArray(MISTAKES_24H))MISTAKES_24H={};
+let BOLT_DAILY=lsGet(K_BOLT_COUNT,null);
+if(!BOLT_DAILY||typeof BOLT_DAILY!=='object'||Array.isArray(BOLT_DAILY)){BOLT_DAILY={day:wpToday(),count:0};lsSet(K_BOLT_COUNT,BOLT_DAILY)}
+function syncBoltDay(){
+ const t=wpToday();
+ if(!BOLT_DAILY||BOLT_DAILY.day!==t){BOLT_DAILY={day:t,count:0};lsSet(K_BOLT_COUNT,BOLT_DAILY)}
+ return Math.max(0,BOLT_DAILY.count|0);
+}
+function incrementBoltCount(){
+ syncBoltDay();
+ BOLT_DAILY.count=Math.max(0,BOLT_DAILY.count|0)+1;
+ lsSet(K_BOLT_COUNT,BOLT_DAILY);
+ syncCloudSave();
+}
+function pruneBoltHist(now=Date.now()){
+ let changed=false;
+ for(const k of Object.keys(BOLT_HIST)){const ts=Number(BOLT_HIST[k]);if(!Number.isFinite(ts)||(now-ts)>=BOLT_TTL){delete BOLT_HIST[k];changed=true}}
+ if(changed)lsSet(K_BOLT_HIST,BOLT_HIST);
+}
+function isBoltAvailable(w,now=Date.now()){const ts=Number(BOLT_HIST[w.id]);return !Number.isFinite(ts)||(now-ts)>=BOLT_TTL}
+function saveBoltShown(words,now=Date.now()){
+ pruneBoltHist(now);
+ words.forEach(w=>{BOLT_HIST[w.id]=now});
+ lsSet(K_BOLT_HIST,BOLT_HIST);
+ syncCloudSave();
+}
+function formatBoltWait(ms){
+ const m=Math.max(1,Math.ceil(ms/60000));
+ const h=Math.floor(m/60),rem=m%60;
+ if(h&&rem)return `${h} soat ${rem} daqiqadan`;
+ if(h)return `${h} soatdan`;
+ return `${rem} daqiqadan`;
+}
+function getMistakeInfo(id){const m=MISTAKES[id];return m&&typeof m==='object'?m:{errStreak:0,active:false,okStreak:0}}
+function isMistakeWord(w){return Boolean(MISTAKES[w.id]&&MISTAKES[w.id].active)}
+function pruneMistake24h(now=Date.now()){
+ let changed=false;
+ for(const k of Object.keys(MISTAKES_24H)){const ts=Number(MISTAKES_24H[k]);if(!Number.isFinite(ts)||(now-ts)>=BOLT_TTL){delete MISTAKES_24H[k];changed=true}}
+ if(changed)lsSet(K_MISTAKES_24H,MISTAKES_24H);
+}
+function isMistake24hAvail(w,now=Date.now()){const ts=Number(MISTAKES_24H[w.id]);return !Number.isFinite(ts)||(now-ts)>=BOLT_TTL}
+function saveMistake24hShown(words,now=Date.now()){
+ pruneMistake24h(now);
+ words.forEach(w=>{MISTAKES_24H[w.id]=now});
+ lsSet(K_MISTAKES_24H,MISTAKES_24H);
+ syncCloudSave();
+}
+function recordWordAttempt(w,r){
+ const perfect=Boolean(r.c.ok===true&&r.c.n===1&&r.w.ok===true&&r.w.n===1);
+ const completedBoth=Boolean(r.c.ok===true&&r.w.ok===true);
+ const m=Object.assign({errStreak:0,active:false,okStreak:0},MISTAKES[w.id]||{});
+ if(WP&&WP.mistakes){
+  if(completedBoth){
+   m.okStreak=(m.okStreak|0)+1;
+   if(m.okStreak>=3){m.active=false;m.okStreak=0;m.errStreak=0}
+  }else{m.okStreak=0}
+ }else{
+  if(perfect){m.errStreak=0}
+  else{
+   m.errStreak=(m.errStreak|0)+1;
+   if(m.errStreak>=2){m.active=true;m.okStreak=0}
+  }
+ }
+ MISTAKES[w.id]=m;
+ lsSet(K_MISTAKES,MISTAKES);
+ syncCloudSave();
+}
+function startRandom8(skipLearn,source='mine'){
+ const isDl=source==='darslik';
+ const all=isDl?dlGetUnlockedWordItems():DB.words;
+ if(!all.length)return false;
+ const now=Date.now();
+ pruneBoltHist(now);
+ let avail=all.filter(w=>isBoltAvailable(w,now));
+ if(!avail.length){
+  all.forEach(w=>{delete BOLT_HIST[w.id]});
+  lsSet(K_BOLT_HIST,BOLT_HIST);
+  avail=all;
+ }
+ const chosen=wpShuf(avail).slice(0,MAX_BOLT_WORDS);
+ SELECT_MODE=false;SELECTED_IDS.clear();
+ if(wpOpen(source,null,{customList:chosen,custom:true,skipLearn:Boolean(skipLearn),bolt:true})){
+  saveBoltShown(chosen,now);
+  return true;
+ }
+ return false;
+}
+function startMistakesPractice(skipLearn){
+ const list=DB.words.filter(isMistakeWord);
+ if(!list.length){const n=document.getElementById('wdNote');if(n)n.textContent="Xatolarim bo'limida so'z yo'q.";snd.err();return false}
+ const now=Date.now();
+ pruneMistake24h(now);
+ let avail=list.filter(w=>isMistake24hAvail(w,now));
+ if(!avail.length){
+  list.forEach(w=>{delete MISTAKES_24H[w.id]});
+  lsSet(K_MISTAKES_24H,MISTAKES_24H);
+  avail=list;
+ }
+ SELECT_MODE=false;SELECTED_IDS.clear();
+ if(wpOpen('mine',null,{customList:avail,custom:true,mistakes:true,skipLearn:Boolean(skipLearn)})){
+  saveMistake24hShown(avail,now);
+  return true;
+ }
+ return false;
+}
+function startMistakesBolt(skipLearn){
+ const list=DB.words.filter(isMistakeWord);
+ if(!list.length){const n=document.getElementById('wdNote');if(n)n.textContent="Xatolarim bo'limida so'z yo'q.";snd.err();return false}
+ const now=Date.now();
+ pruneMistake24h(now);
+ const avail=list.filter(w=>isMistake24hAvail(w,now));
+ const chosen=avail.length?wpShuf(avail).slice(0,MAX_BOLT_WORDS):wpShuf(list).sort((a,b)=>(Number(MISTAKES_24H[a.id])||0)-(Number(MISTAKES_24H[b.id])||0)).slice(0,MAX_BOLT_WORDS);
+ if(wpOpen('mine',null,{customList:chosen,custom:true,mistakes:true,skipLearn:Boolean(skipLearn)})){
+  saveMistake24hShown(chosen,now);
+  return true;
+ }
+ return false;
+}
+let randTimer=null,randLongFired=false,dlRandTimer=null,dlRandLongFired=false,wpHoldTimer=null,wpLongFired=false,dlWpHoldTimer=null,dlWpLongFired=false,mistakeHoldTimer=null,mistakeLongFired=false,mistakeBoltTimer=null,mistakeBoltLongFired=false;
+(()=>{
+ const root=$('#s-speak');if(!root)return;
+ const bindHold=(sel,getT,setT,setFired,onFire)=>{
+  const clr=()=>{clearTimeout(getT());setT(null);root.querySelectorAll(sel).forEach(el=>el.classList.remove('hold'))};
+  root.addEventListener('pointerdown',e=>{
+   const b=e.target.closest(sel);if(!b||e.button)return;
+   setFired(false);b.classList.add('hold');clearTimeout(getT());
+   setT(setTimeout(()=>{setFired(true);clr();if(navigator.vibrate)try{navigator.vibrate(20)}catch(_){}if(onFire())snd.ok()},480));
+  });
+  root.addEventListener('pointerup',clr);
+  root.addEventListener('pointercancel',clr);
+  root.addEventListener('pointerleave',e=>{if(e.target.closest&&e.target.closest(sel))clr()},true);
+  root.addEventListener('contextmenu',e=>{if(e.target.closest(sel))e.preventDefault()});
+ };
+ bindHold('[data-sp="rand8"]',()=>randTimer,v=>{randTimer=v},v=>{randLongFired=v},()=>startRandom8(true,'mine'));
+ bindHold('[data-sp="dlrand8"]',()=>dlRandTimer,v=>{dlRandTimer=v},v=>{dlRandLongFired=v},()=>startRandom8(true,'darslik'));
+ bindHold('[data-sp="wpstart"]',()=>wpHoldTimer,v=>{wpHoldTimer=v},v=>{wpLongFired=v},()=>wpOpen('mine',null,{skipLearn:true}));
+ bindHold('[data-sp="dlwpstart"]',()=>dlWpHoldTimer,v=>{dlWpHoldTimer=v},v=>{dlWpLongFired=v},()=>wpOpen('darslik',null,{skipLearn:true}));
+ bindHold('[data-sp="startmistakes"]',()=>mistakeHoldTimer,v=>{mistakeHoldTimer=v},v=>{mistakeLongFired=v},()=>startMistakesPractice(true));
+ bindHold('[data-sp="mistakesbolt"]',()=>mistakeBoltTimer,v=>{mistakeBoltTimer=v},v=>{mistakeBoltLongFired=v},()=>startMistakesBolt(true));
+})();
+
 let WP=null,wpLock=false;
-function wpOpen(source,lessonId){
+function wpOpen(source,lessonId,opts={}){
  const isDl=source==='darslik';
  const pool=isDl?dlGetUnlockedWordItems(lessonId):DB.words;
- const list=pool.filter(wpDue);
+ const list=Array.isArray(opts.customList)&&opts.customList.length?opts.customList:pool.filter(wpDue);
  if(!list.length){
   const rest=pool.map(wpDueIn).filter(x=>x!==Infinity&&x>0);
   const n=document.getElementById('wdNote');
   if(n)n.textContent=rest.length?"Hozir mashq qilinadigan so'z yo'q. Keyingisi "+Math.min(...rest)+" kundan keyin.":"Hamma so'zlar o'zlashtirilgan!";
   snd.err();return false}
- WP={list:wpShuf(list),phase:'learn',i:0,res:{},cur:null,source:isDl?'darslik':'mine'};
+ WP={list:wpShuf(list),phase:opts.skipLearn?'construct':'learn',i:0,res:{},cur:null,source:isDl?'darslik':'mine',custom:Boolean(opts.custom),bolt:Boolean(opts.bolt),mistakes:Boolean(opts.mistakes)};
  list.forEach(w=>WP.res[w.id]={c:{n:0,ok:null},w:{n:0,ok:null},pass:false});
  wpLock=false;go('wp');wpRender();return true}
 function wpExit(){const bk=()=>{WP=null;wpLock=false;SP.view='words';renderSpeak();go('speak')};
@@ -6212,7 +6479,7 @@ function wpRender(){
   head=wpHead('Natijalar',pass+' / '+n);
   const row=(lbl,x)=>`<div class="wprx"><div>${lbl}${x.ok===false?`<small>O'tkazildi</small>`:x.n>1?`<small>${x.n}-urinish</small>`:''}</div><span class="wpbd ${x.ok?'':'bad'}">${x.ok?WI.ok:WI.no}</span></div>`;
   main=`<div class="wpsum">${pass===n?"Ajoyib! Hamma so'z to'g'ri bajarildi":pass+" ta so'z to'liq bajarildi"}</div>`+rs.map((x,i)=>`<div class="wprc" style="--i:${Math.min(i,10)}"><div class="wprh" data-wp="tgl"><span class="wpchev">${WI.chev}</span><b>${esc(wpFull(x.w))}</b><span class="wpbd ${x.r.pass?'':'bad'}">${x.r.pass?WI.ok:WI.no}</span></div>
-   <div class="wprdet"><div class="wprt">${esc(x.w.ozbekcha||'')}</div><div class="wprn">${x.r.pass?'Keyingi mashq: '+wpNextTxt(x.w):"Bu so'z keyingi mashqda yana chiqadi"}</div>${row("SO'Z TERISH",x.r.c)}${row("SO'Z YOZISH",x.r.w)}</div></div>`).join('');
+   <div class="wprdet"><div class="wprt">${esc(x.w.ozbekcha||'')}</div><div class="wprn">${WP.mistakes?(isMistakeWord(x.w)?`Xatolarim: ${getMistakeInfo(x.w.id).okStreak|0} / 3 ketma-ket to'g'ri`:"✓ Xatolarim bo'limidan chiqdi!"):(x.r.pass?'Keyingi mashq: '+wpNextTxt(x.w):"Bu so'z keyingi mashqda yana chiqadi")}</div>${row("SO'Z TERISH",x.r.c)}${row("SO'Z YOZISH",x.r.w)}</div></div>`).join('');
   foot=`<button class="wpbig" data-wp="exit">So'zlarga qaytish</button>`}
  root.innerHTML=`${head}<div class="wpmain" id="wpMain">${main}</div>${foot?`<div class="wpfoot">${foot}</div>`:''}`;
  const m=$('#wpMain');if(m)m.scrollTop=0;
@@ -6252,18 +6519,21 @@ function wpWriteCheck(){
   setTimeout(()=>{el.classList.remove('shake');el.focus();try{el.select()}catch(_){}} ,500)}}
 function wpWriteDone(w){
  if(!WP||WP.phase!=='write')return;const r=WP.res[w.id];
+ recordWordAttempt(w,r);
  if(r.c.ok&&r.w.ok){r.pass=true;wpAdvanceStage(w)}
- WP.i++;if(WP.i>=WP.list.length)WP.phase='result';wpRender()}
+ WP.i++;if(WP.i>=WP.list.length){WP.phase='result';if(WP.bolt)incrementBoltCount()}wpRender()}
 function wpAdvanceStage(w){
  const t=wpToday();
  if(WP&&WP.source==='darslik'){
   if(!DB.dlWords||typeof DB.dlWords!=='object')DB.dlWords={};
-  w.st=wpSt(w)+1;if(!w.base)w.base=t;w.last=t;w.tries=(w.tries||0)+1;
+  if(!WP.custom||wpDue(w)){w.st=wpSt(w)+1;if(!w.base)w.base=t;w.last=t}
+  w.tries=(w.tries||0)+1;
   DB.dlWords[w.id]={st:w.st,base:w.base,last:w.last,tries:w.tries};
   saveDB();return;
  }
  const x=DB.words.find(y=>y.id===w.id);if(!x)return;
- x.st=wpSt(x)+1;if(!x.base)x.base=t;x.last=t;x.tries=(x.tries||0)+1;saveDB()}
+ if(!WP.custom||wpDue(x)){x.st=wpSt(x)+1;if(!x.base)x.base=t;x.last=t}
+ x.tries=(x.tries||0)+1;saveDB()}
 document.addEventListener('click',e=>{
  const root=$('#s-wp');if(!root||!root.contains(e.target))return;
  const a=e.target.closest('[data-wp]');if(!a||!WP&&a.dataset.wp!=='exit')return;ctx();const act=a.dataset.wp;
