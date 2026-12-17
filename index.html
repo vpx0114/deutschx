@@ -5637,6 +5637,49 @@ html body #s-home .hmcard-team .go svg:not(#z){
   .ts-intro-actions{flex-direction:column;align-items:stretch}
   .ts-lesen-shell{padding:8px;border-radius:14px}
 }
+
+/* ============ FULL-SCREEN ADMIN PANEL & USER LIST ============ */
+#s-admin{background:var(--bg,#f4f6fb);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 40px}
+.adm-screen{max-width:960px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--card,#fff);box-shadow:0 8px 40px rgba(15,23,42,.08)}
+.adm-screen .rhead{border-radius:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:linear-gradient(95deg,#15233a,#4b3b86);color:#fff;position:sticky;top:0;z-index:20}
+.adm-screen .rhead-left{display:flex;align-items:center;gap:12px;min-width:0}
+.adm-back{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;flex-shrink:0}
+.adm-back:active{transform:scale(.94)}
+.adm-subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:6px;background:rgba(15,23,42,.05);border-radius:14px}
+.adm-subtab{flex:1;min-width:120px;padding:10px 14px;border-radius:10px;border:0;background:transparent;color:var(--ink,#1e293b);font-weight:700;font-size:13.5px;cursor:pointer;transition:all .2s}
+.adm-subtab.on{background:#fff;color:#3b2a9c;box-shadow:0 4px 12px rgba(15,23,42,.1)}
+.adm-deny{padding:48px 24px;text-align:center;color:var(--ink,#1e293b)}
+.adm-deny h3{margin:0 0 10px;font-size:20px}
+.adm-deny p{margin:0 auto 20px;max-width:440px;color:var(--muted,#64748b);line-height:1.5}
+.u-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.u-card{border:1px solid var(--line,#e2e8f0);border-radius:14px;background:var(--card,#fff);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.u-card.open{border-color:#6366f1;box-shadow:0 6px 20px rgba(99,102,241,.12)}
+.u-card-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.u-card-main{min-width:0;display:flex;align-items:center;gap:12px;flex:1}
+.u-idx{min-width:26px;height:26px;border-radius:8px;background:rgba(99,102,241,.1);color:#4338ca;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.u-idtext{min-width:0;flex:1}
+.u-name{font-weight:700;font-size:14.5px;color:var(--ink,#0f172a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-email{font-size:12.5px;color:var(--muted,#64748b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.u-chev{font-size:13px;color:var(--muted,#64748b);transition:transform .2s;flex-shrink:0}
+.u-card.open .u-chev{transform:rotate(90deg);color:#4f46e5}
+.u-details{display:none;border-top:1px solid var(--line,#e2e8f0);background:rgba(15,23,42,.02);padding:6px 15px 12px}
+.u-card.open .u-details{display:block}
+.u-drow{display:flex;flex-direction:column;gap:2px;padding:9px 0;border-bottom:1px dashed var(--line,#e2e8f0)}
+.u-drow:last-child{border-bottom:0;padding-bottom:2px}
+.u-dlabel{font-size:11.5px;font-weight:700;color:var(--muted,#64748b);text-transform:uppercase;letter-spacing:.03em}
+.u-dval{font-size:13.5px;font-weight:600;color:var(--ink,#0f172a);word-break:break-word}
+.u-dsub{font-size:12px;color:var(--muted,#64748b);margin-top:2px;font-weight:500}
+[data-theme="dark"] .adm-subtabs{background:rgba(255,255,255,.07)}
+[data-theme="dark"] .adm-subtab{color:#e2e8f0}
+[data-theme="dark"] .adm-subtab.on{background:#1e293b;color:#a5b4fc}
+[data-theme="dark"] .u-card{background:#212b42;border-color:rgba(255,255,255,.15)}
+[data-theme="dark"] .u-card.open{border-color:#818cf8;box-shadow:0 8px 24px rgba(99,102,241,.2)}
+[data-theme="dark"] .u-name,[data-theme="dark"] .u-dval{color:#f8fafc}
+[data-theme="dark"] .u-email{color:#cbd5e1}
+[data-theme="dark"] .u-dlabel{color:#a8b5cf}
+[data-theme="dark"] .u-details{background:#1b2438;border-top-color:rgba(255,255,255,.12)}
+[data-theme="dark"] .u-drow{border-bottom-color:rgba(255,255,255,.11)}
+[data-theme="dark"] .u-idx{background:rgba(129,140,248,.24);color:#e0e7ff}
 </style>
 
 </head>
@@ -5665,6 +5708,7 @@ html body #s-home .hmcard-team .go svg:not(#z){
   <section class="screen" id="s-exam"></section>
   <section class="screen" id="s-telc"></section>
   <section class="screen" id="s-stats"></section>
+  <section class="screen" id="s-admin"></section>
 </div>
 
 <button id="menuBtn" aria-label="Menü"></button>
@@ -6240,7 +6284,7 @@ function syncHmNav(n,instant){
 const _SCR_ANIM=['leaving','anim-in-r','anim-out-l','anim-in-l','anim-out-r','anim-push-in','anim-push-out','anim-pop-in','anim-pop-out'];
 const _TAB_ORD={home:0,lessons:1,kerakli:2,more:3};
 let LAST_TAB='home';
-const _SCR_DEPTH={home:0,lessons:0,kerakli:0,more:0,level:1,speak:1,ai:1,chat:1,team:1,sprechen:1,notif:1,intro:2,wp:2,exam:3,stats:4,telc:1};
+const _SCR_DEPTH={home:0,lessons:0,kerakli:0,more:0,level:1,speak:1,ai:1,chat:1,team:1,sprechen:1,notif:1,admin:1,intro:2,wp:2,exam:3,stats:4,telc:1};
 function go(n){
  if(n===cur)return;
  const prev=cur;
@@ -6258,6 +6302,8 @@ function go(n){
  if(n==='more')didRender=!!renderMoreScreen();
  if(n==='notif'){renderNotifScreen();didRender=true;}
  if(n==='posts'){renderPostsScreen();didRender=true;}
+ if(n==='admin'){didRender=!!renderAdminScreen();}
+ if(typeof usageSwitchScreen==='function')usageSwitchScreen(n);
  /* PERF-FIX: ovoz generatsiyasi birinchi kadrdan keyin (animatsiya boshlanishini to'smaydi) */
  {const _tt=prev in _TAB_ORD && n in _TAB_ORD;setTimeout(()=>{try{_tt?snd.pop():snd.whoosh()}catch(_){}},40)}
  const isTabSw=(prev in _TAB_ORD && n in _TAB_ORD);
@@ -8051,27 +8097,108 @@ ft('.ftcam').addEventListener('change',ftHandle);
 ft('.ftgal').addEventListener('change',ftHandle);
 ftNode.addEventListener('click',e=>{const a=e.target.closest('[data-ft]');if(!a)return;if(a.dataset.ft==='cam')ftOpenCamera();else ft('.ftgal').click()});
 
-/* ============ admin ============ */
+/* ============ admin (faqat admin Gmail, alohida oyna) ============ */
+const T3=false;
+let _admPrev='home';
+let admTab='content';
+let admContentSub='posts';
+
+function isAdminUser(){
+ try{
+  if(!IS_ADMIN)return false;
+  if(typeof FB==='undefined'||!FB||!FB.db||!FB.auth||!FB.auth.currentUser)return false;
+  const em=FB.auth.currentUser.email||'';
+  if(typeof isGmail==='function'&&!isGmail(em))return false;
+  return true;
+ }catch(e){return false}
+}
+function syncAdminButtons(){
+ const b1=document.getElementById('admOpen');if(b1)b1.hidden=false;
+ const b2=document.getElementById('mAdm');if(b2)b2.hidden=false;
+}
+async function verifyAdminAccess(){
+ try{
+  if(typeof FB==='undefined'||!FB||!FB.db||!FB.auth||!FB.auth.currentUser){
+   IS_ADMIN=false;syncAdminButtons();return false;
+  }
+  const u=FB.auth.currentUser;
+  if(typeof isGmail==='function'&&!isGmail(u.email||'')){
+   IS_ADMIN=false;syncAdminButtons();return false;
+  }
+  const sp=await FB.db.ref('admins/'+u.uid).once('value');
+  IS_ADMIN=(sp.val()===true);
+  syncAdminButtons();
+  return IS_ADMIN;
+ }catch(e){
+  IS_ADMIN=false;syncAdminButtons();return false;
+ }
+}
 const ADM={u:'vpx',p:'vpxx'};
-const T3=false; /* Teil 3 ist vorübergehend deaktiviert – auf true setzen, um ihn wieder einzuschalten */
 function adminLogin(){
- const w=modal(`<h3>Admin Panel</h3><p>Bitte melden Sie sich an.</p><input id="lu" placeholder="Login" autocomplete="off"><input id="lp" type="password" placeholder="Passwort"><div class="acts"><button class="btn ghost press" id="lc">Abbrechen</button><button class="btn go press" id="lok">Anmelden</button></div>`,{cls:'sm'});
- const go_=()=>{if(w.querySelector('#lu').value===ADM.u&&w.querySelector('#lp').value===ADM.p){IS_ADMIN=true;closeModal(w,true);adminPanel()}
-  else{snd.err();const m=w.querySelector('.modal');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');w.querySelector('#lp').value=''}};
- w.querySelector('#lok').onclick=go_;w.querySelector('#lc').onclick=()=>closeModal(w);
- w.addEventListener('keydown',e=>{if(e.key==='Enter')go_()});setTimeout(()=>w.querySelector('#lu').focus(),300)}
-let admTab='ai';
+ const w=modal(`<h3>Admin Panel</h3><p>Iltimos, login va parolni kiriting.</p><input id="lu" placeholder="Login" autocomplete="off"><input id="lp" type="password" placeholder="Parol"><div class="acts"><button class="btn ghost press" id="lc">Bekor qilish</button><button class="btn go press" id="lok">Kirish</button></div>`,{cls:'sm'});
+ const go_=async()=>{
+  if(w.querySelector('#lu').value===ADM.u&&w.querySelector('#lp').value===ADM.p){
+   closeModal(w,true);
+   await verifyAdminAccess();
+   adminPanel();
+  }else{
+   try{snd.err()}catch(_){}
+   const m=w.querySelector('.modal');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');
+   w.querySelector('#lp').value='';
+  }
+ };
+ w.querySelector('#lok').onclick=go_;
+ w.querySelector('#lc').onclick=()=>closeModal(w);
+ w.addEventListener('keydown',e=>{if(e.key==='Enter')go_()});
+ setTimeout(()=>{const inp=w.querySelector('#lu');if(inp)inp.focus()},300);
+}
 function adminPanel(){
- const w=modal(`<div class="adm"><div class="rhead"><div><div class="badge">${I.gear} Admin</div><h2 style="margin:0">Admin Panel</h2><div style="opacity:.8;font-size:14px">Teile und Prüfungen verwalten</div></div><button class="xclose press" id="aX">✕</button></div>
- <div class="atabs" id="aTabs"></div><div class="abody" id="aBody"></div></div>`,{lock:true});
- w.querySelector('#aX').onclick=()=>{closeModal(w);if(cur==='level')renderLevel()};
+ if(typeof cur!=='undefined'&&cur&&cur!=='admin')_admPrev=cur;
+ go('admin');
+}
+function renderAdminScreen(){
+ const root=$('#s-admin');if(!root)return false;
+ const goBack=()=>{const back=_admPrev&&_admPrev!=='admin'?_admPrev:'home';go(back);if(back==='level'&&typeof renderLevel==='function')renderLevel()};
+ if(!isAdminUser()){
+  root.innerHTML=`<div class="adm-screen"><div class="rhead"><div class="rhead-left"><button type="button" class="adm-back press" id="aX" aria-label="Orqaga">‹</button><div><h2 style="margin:0;font-size:18px">Admin Panel</h2></div></div></div><div class="adm-deny"><h3>Kirish cheklangan</h3><p>Bu bo‘lim faqat admin Gmail hisoblari uchun ochiq. Admin bo‘lmagan hisoblar bu yerda hech narsa ko‘ra olmaydi va hech qanday amal bajara olmaydi.</p><button type="button" class="btn go press" id="admBackHome">Orqaga qaytish</button></div></div>`;
+  root.querySelector('#aX').onclick=goBack;
+  root.querySelector('#admBackHome').onclick=goBack;
+  return true;
+ }
+ const tabs=[['content','Post · Xabar · Reklama'],['users','Foydalanuvchilar'],['complaints','Shikoyatlar'],['groups','Guruhlar']];
+ if(!tabs.some(t=>t[0]===admTab))admTab='content';
+ root.innerHTML=`<div class="adm-screen"><div class="rhead"><div class="rhead-left"><button type="button" class="adm-back press" id="aX" aria-label="Orqaga">‹</button><div><div class="badge" style="margin-bottom:4px">${I.gear} Admin</div><h2 style="margin:0;font-size:19px">Admin Panel</h2><div style="opacity:.82;font-size:12.5px">${esc((FB.auth.currentUser&&FB.auth.currentUser.email)||'')}</div></div></div><button type="button" class="xclose press" id="aClose" aria-label="Yopish">✕</button></div>
+ <div class="atabs" id="aTabs"></div><div class="abody" id="aBody"></div></div>`;
+ root.querySelector('#aX').onclick=goBack;
+ root.querySelector('#aClose').onclick=goBack;
  const paint=()=>{
-  const tabs=[['ai','Lokale KI'],['p1','Teil 1'],['p2','Teil 2'],['sp','Sprechen'],...(T3?[['p3','Teil 3']]:[]),['ex','Prüfungen'],['posts','Posts'],['notif','Bildirishnomalar'],['ads','Reklama'],['set','Einstellungen'],['users','Foydalanuvchilar'],['complaints','Shikoyatlar'],['groups','Guruhlar']];
-  w.querySelector('#aTabs').innerHTML=tabs.map(t=>`<button class="atab ${admTab===t[0]?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('');
-  w.querySelector('#aBody').innerHTML=admForm(admTab);bindAdm(w,paint);if(admTab==='users')usersPaint(w);if(admTab==='posts')postsAdmBind(w);if(admTab==='notif')genNotifAdmBind(w);if(admTab==='ads')adsAdmBind(w);if(admTab==='complaints'&&typeof complaintsAdmBind==='function')complaintsAdmBind(w);if(admTab==='groups'&&typeof groupsAdmBind==='function')groupsAdmBind(w)};
- w.querySelector('#aTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){admTab=b.dataset.t;paint()}};paint()}
-const list=(arr,key)=>`<div class="alist">${arr.length?arr.map(x=>`<div class="aitem"><span>${esc(x.name)}${x.extra?`<small>${esc(x.extra)}</small>`:''}</span><button data-del="${key}:${esc(x.id)}">Löschen</button></div>`).join(''):'<div style="color:var(--muted)">Noch nichts vorhanden.</div>'}</div>`;
+  if(!isAdminUser()){renderAdminScreen();return;}
+  root.querySelector('#aTabs').innerHTML=tabs.map(t=>`<button type="button" class="atab ${admTab===t[0]?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('');
+  const body=root.querySelector('#aBody');
+  if(admTab==='content'){
+   const subs=[['posts','Posts'],['notif','Bildirishnomalar'],['ads','Reklama']];
+   if(!subs.some(s=>s[0]===admContentSub))admContentSub='posts';
+   body.innerHTML=`<div class="adm-subtabs" id="aSubTabs">${subs.map(s=>`<button type="button" class="adm-subtab ${admContentSub===s[0]?'on':''}" data-st="${s[0]}">${s[1]}</button>`).join('')}</div><div id="aSubBody">${admForm(admContentSub)}</div>`;
+   body.querySelector('#aSubTabs').onclick=e=>{const b=e.target.closest('[data-st]');if(b){admContentSub=b.dataset.st;paint()}};
+   const subW=body.querySelector('#aSubBody');
+   bindAdm(subW,paint);
+   if(admContentSub==='posts'&&typeof postsAdmBind==='function')postsAdmBind(subW);
+   if(admContentSub==='notif'&&typeof genNotifAdmBind==='function')genNotifAdmBind(subW);
+   if(admContentSub==='ads'&&typeof adsAdmBind==='function')adsAdmBind(subW);
+  }else{
+   body.innerHTML=admForm(admTab);
+   bindAdm(body,paint);
+   if(admTab==='users')usersPaint(body);
+   if(admTab==='complaints'&&typeof complaintsAdmBind==='function')complaintsAdmBind(body);
+   if(admTab==='groups'&&typeof groupsAdmBind==='function')groupsAdmBind(body);
+  }
+ };
+ root.querySelector('#aTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){admTab=b.dataset.t;paint()}};
+ paint();
+ return true;
+}
 function admForm(t){
+ if(!isAdminUser())return '<div class="adm-deny"><p>Faqat admin Gmail uchun ruxsat etilgan.</p></div>';
  if(t==='users')return '<div id="uBox">Yuklanmoqda…</div>';
  if(t==='complaints')return '<div id="admCompBox">Yuklanmoqda…</div>';
  if(t==='groups')return '<div id="admGrpBox">Yuklanmoqda…</div>';
@@ -8129,69 +8256,14 @@ function admForm(t){
   <div class="amsg" id="gn_msg"></div>
   <h4 style="margin-top:22px">Yuborilgan bildirishnomalar</h4>
   <div id="gn_list" class="notiflist"><div style="color:var(--muted)">Yuklanmoqda…</div></div></div>`;
- if(t==='ai')return aiForm();
- if(t==='sp')return spAdminForm();
- if(t==='p1')return list(DB.p1.map(x=>({id:x.id,name:x.name,extra:x.texts.length+' Texte'})),'p1')+`<div class="afrm"><h4>Neues Teil-1-Set</h4>
-  <label>Name (z.B. Annika)</label><input id="f_n">
-  <label>Überschriften (eine pro Zeile, Buchstaben a, b, c … werden automatisch vergeben)</label><textarea id="f_h" placeholder="Finanzielle Unterstützung für Kunstprojekte&#10;Winterveranstaltung auf dem Eis"></textarea>
-  <label>Texte (durch eine Leerzeile getrennt)</label><textarea id="f_t" style="min-height:160px"></textarea>
-  <label>Lösungen (Buchstaben, mit Komma: j,b,f,a,g)</label><input id="f_a"><button class="btn go press" style="margin-top:16px" data-save="p1">Hinzufügen</button><div class="amsg" id="amsg"></div></div>`;
- if(t==='p2')return list(DB.p2.map(x=>({id:x.id,name:x.name,extra:x.qs.length+' Fragen'})),'p2')+`<div class="afrm"><h4>Neues Teil-2-Set</h4>
-  <label>Name (z.B. Philipp)</label><input id="f_n"><label>Titel des Textes</label><input id="f_ti"><label>Untertitel (optional)</label><input id="f_su">
-  <label>Text (Absätze durch eine Leerzeile getrennt)</label><textarea id="f_t" style="min-height:160px"></textarea>
-  <label>Fragen (Blöcke durch Leerzeile getrennt: 1. Zeile Frage, dann 3 Optionen; die richtige Option beginnt mit *)</label>
-  <textarea id="f_q" style="min-height:160px" placeholder="Der Autor schreibt, dass ...&#10;*richtige Antwort&#10;falsche Antwort&#10;falsche Antwort"></textarea>
-  <button class="btn go press" style="margin-top:16px" data-save="p2">Hinzufügen</button><div class="amsg" id="amsg"></div></div>`;
- if(t==='p3')return list(DB.p3.map(x=>({id:x.id,name:x.name,extra:x.sits.length+' Situationen, '+x.ads.length+' Anzeigen'})),'p3')+`<div class="afrm"><h4>Neues Teil-3-Set</h4>
-  <label>Name (z.B. Eisenbahn)</label><input id="f_n">
-  <label>Situationen (eine pro Zeile)</label><textarea id="f_s" style="min-height:140px"></textarea>
-  <label>Anzeigen (Blöcke durch Leerzeile getrennt: 1. Zeile Titel, danach Text; Buchstaben a, b, c … automatisch)</label><textarea id="f_ad" style="min-height:160px"></textarea>
-  <label>Lösungen (mit Komma, x = keine passende Anzeige: k,x,f,e,d,g,l,x,h,a)</label><input id="f_a">
-  <button class="btn go press" style="margin-top:16px" data-save="p3">Hinzufügen</button><div class="amsg" id="amsg"></div></div>`;
- if(t==='ex'){const opt=(a,sel)=>`<option value="">— kein Teil —</option>`+a.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
-  return list(DB.exams.map(x=>({id:x.id,name:x.name})),'ex')+`<div class="afrm"><h4>Neue Prüfung</h4><label>Name (z.B. Annika)</label><input id="f_n">
-  <label>Teil 1</label><select id="f_1">${opt(DB.p1)}</select><label>Teil 2</label><select id="f_2">${opt(DB.p2)}</select>${T3?`<label>Teil 3</label><select id="f_3">${opt(DB.p3)}</select>`:''}
-  <button class="btn go press" style="margin-top:16px" data-save="ex">Hinzufügen</button><div class="amsg" id="amsg"></div></div>`}
- return `<div class="afrm"><h4>Zeitlimit</h4><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="f_sh" style="width:auto" ${DB.shuffle!==false?'checked':''}> Reihenfolge von Aufgaben und Antworten bei jedem Start mischen</label><label>Minuten für „Lesen“ (Prüfung)</label><input id="f_m" type="number" min="5" max="180" value="${DB.minutes}">
-  <div class="hn">Bitte prüfen Sie die offizielle telc-Zeit für den Lesen-Teil und tragen Sie sie hier ein.</div><button class="btn go press" style="margin-top:12px" data-save="set">Speichern</button>
-  <h4 style="margin-top:26px">Daten sichern / übertragen (JSON)</h4><textarea id="f_j" style="min-height:120px" placeholder="JSON hier einfügen zum Importieren"></textarea>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn ghost press" data-save="exp">Exportieren</button><button class="btn ghost press" data-save="imp">Importieren</button><button class="btn red press" data-save="reset">Zurücksetzen</button></div><div class="amsg" id="amsg"></div></div>`}
+ return '';
+}
 function bindAdm(w,paint){
+ if(!isAdminUser())return;
  const msg=(t,ok)=>{const m=w.querySelector('#amsg');if(m){m.textContent=t;m.className='amsg '+(ok?'s':'e')}ok?snd.ok():snd.err()};
- const v=id=>(w.querySelector('#'+id)||{}).value||'';
- const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean);
- const blocks=s=>s.replace(/\r/g,'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
- const letters=s=>s.split(/[,\s;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean);
- const uid=p=>p+'-'+Date.now().toString(36);
- w.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const[k,id]=b.dataset.del.split(':');
-  ask('Löschen','Möchten Sie diesen Eintrag wirklich löschen?',()=>{if(k==='ex')DB.exams=DB.exams.filter(x=>x.id!==id);else DB[k]=DB[k].filter(x=>x.id!==id);saveDB();paint()},{red:true})});
- w.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const t=b.dataset.save;
-  if(t==='p1'){const name=v('f_n').trim(),heads=lines(v('f_h')).map(h=>h.replace(/^[a-zA-Z]\)\s*/,'')),texts=blocks(v('f_t')),ans=letters(v('f_a'));
-   if(!name||!heads.length||!texts.length)return msg('Name, Überschriften und Texte ausfüllen.');
-   if(texts.length!==ans.length)return msg('Anzahl der Texte ('+texts.length+') und Lösungen ('+ans.length+') stimmt nicht überein.');
-   if(ans.some(a=>a.charCodeAt(0)-97<0||a.charCodeAt(0)-97>=heads.length))return msg('Eine Lösung passt zu keiner Überschrift.');
-   DB.p1.push({id:uid('p1'),name,heads,texts,answers:ans});saveDB();snd.ok();paint()}
-  else if(t==='p2'){const name=v('f_n').trim(),title=v('f_ti').trim(),paras=blocks(v('f_t'));const qs=[];
-   for(const bl of blocks(v('f_q'))){const ls=lines(bl);const q=ls[0],os=ls.slice(1);const ci=os.findIndex(o=>o.startsWith('*'));
-    if(os.length<2||ci<0)return msg('Jede Frage braucht ≥2 Optionen und eine mit * markierte richtige.');
-    qs.push({q,o:os.map(o=>o.replace(/^\*\s*/,'').replace(/^[a-cA-C]\)\s*/,'')),a:ci})}
-   if(!name||!title||!paras.length||!qs.length)return msg('Name, Titel, Text und Fragen ausfüllen.');
-   DB.p2.push({id:uid('p2'),name,title,sub:v('f_su').trim(),paras,qs});saveDB();snd.ok();paint()}
-  else if(t==='p3'){const name=v('f_n').trim(),sits=lines(v('f_s')).map(s=>s.replace(/^\d+\.\s*/,'')),ans=letters(v('f_a'));
-   const ads=blocks(v('f_ad')).map(bk=>{const ls=lines(bk);return {t:ls[0].replace(/^[a-zA-Z]\)\s*/,''),x:ls.slice(1).join(' ')}});
-   if(!name||!sits.length||!ads.length)return msg('Name, Situationen und Anzeigen ausfüllen.');
-   if(sits.length!==ans.length)return msg('Anzahl der Situationen ('+sits.length+') und Lösungen ('+ans.length+') stimmt nicht überein.');
-   if(ans.some(a=>a!=='x'&&(a.charCodeAt(0)-97<0||a.charCodeAt(0)-97>=ads.length)))return msg('Eine Lösung passt zu keiner Anzeige.');
-   DB.p3.push({id:uid('p3'),name,sits,ads,answers:ans});saveDB();snd.ok();paint()}
-  else if(t==='ex'){const name=v('f_n').trim();if(!name)return msg('Bitte einen Namen eingeben.');
-   if(!v('f_1')&&!v('f_2')&&!v('f_3'))return msg('Mindestens einen Teil wählen.');
-   DB.exams.push({id:uid('e'),name,t1:v('f_1'),t2:v('f_2'),t3:v('f_3')});saveDB();snd.ok();paint()}
-  else if(t==='set'){const m=parseInt(v('f_m'),10);if(!(m>=5&&m<=180))return msg('Ungültige Minutenzahl.');DB.minutes=m;DB.shuffle=w.querySelector('#f_sh').checked;saveDB();msg('Gespeichert.',true)}
-  else if(t==='exp'){w.querySelector('#f_j').value=JSON.stringify(DB,null,1);msg('Exportiert – JSON kopieren und speichern.',true)}
-  else if(t==='imp'){try{const d=JSON.parse(v('f_j'));if(!(d.p1&&d.p2&&d.exams))throw 0;d.p3=d.p3||[];DB=d;ensureSpeak();saveDB();snd.ok();paint()}catch(e){msg('Ungültiges JSON.')}}
-  else if(t==='reset'){ask('Zurücksetzen','Alle Daten auf Standard zurücksetzen?',()=>{DB=JSON.parse(JSON.stringify(DEF));ensureSpeak();saveDB();paint()},{red:true})}
-  else if(t==='aiRun'){aiRun(w,msg,paint)}
-  else if(t==='aiApply'){aiApply(w,msg,paint)}
+ w.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{
+  if(!isAdminUser())return;
+  msg('Bu amal o‘chirilgan.');
  });
  bindAI(w,paint);bindSpAdmin(w,paint)}
 
@@ -9243,6 +9315,7 @@ async function renderPostsScreen(){
  }
 }
 function postsAdmBind(w){
+ if(!isAdminUser())return;
  const tx=w.querySelector('#nf_tx'),ti=w.querySelector('#nf_ti'),nff=w.querySelector('#nf_file'),nfi=w.querySelector('#nf_img'),pv=w.querySelector('#nf_pv'),ms=w.querySelector('#nf_msg'),ls=w.querySelector('#nf_list');
  let nfFileData='';
  nff.onchange=async()=>{const f=nff.files&&nff.files[0];if(!f)return;try{nfFileData=await shrinkImageFile(f,960,720,0.82);nfi.value='';showMsg('Rasm tayyorlandi.',true)}catch(e){showMsg('Rasmni yuklab bo‘lmadi.')}};
@@ -9318,6 +9391,7 @@ function postsAdmBind(w){
  };
 }
 function genNotifAdmBind(w){
+ if(!isAdminUser())return;
  const cat=w.querySelector('#gn_cat'),ti=w.querySelector('#gn_ti'),gnf=w.querySelector('#gn_file'),gni=w.querySelector('#gn_img'),tx=w.querySelector('#gn_tx'),tgt=w.querySelector('#gn_tgt'),ms=w.querySelector('#gn_msg'),ls=w.querySelector('#gn_list');
  let gnFileData='';
  const showMsg=(t,ok)=>{if(ms){ms.textContent=t;ms.className='amsg '+(ok?'s':'e')}ok?snd.ok():snd.err()};
@@ -9841,6 +9915,7 @@ function startAdsWatcher(){
  }
 }
 function adsAdmBind(w){
+ if(!isAdminUser())return;
  const fi=w.querySelector('#ad_file'),im=w.querySelector('#ad_img'),ti=w.querySelector('#ad_ti'),ln=w.querySelector('#ad_lnk'),ms=w.querySelector('#ad_msg'),ls=w.querySelector('#ad_list');
  let fileData='';
  const showMsg=(t,ok)=>{if(ms){ms.textContent=t;ms.className='amsg '+(ok?'s':'e')}ok?snd.ok():snd.err()};
@@ -10934,7 +11009,7 @@ function renderMoreScreen(){
  root.querySelector('#mCont').onclick=()=>contactModal();
  root.querySelector('#mAdm').onclick=()=>adminLogin();
  root.querySelector('#mProf').onclick=()=>profileModal();
- root._syncAll=()=>{syncS();syncM();syncNf();syncTh();const g=root.querySelector('#mGemSt');if(g)g.textContent=ftKey()?'Ulangan':'Kiritish';const nm=(ME&&ME.name)||'Mehmon',em=(ME&&ME.email)||'DeutschX talabasi',ph=ME&&ME.photo,av=root.querySelector('.mr-av'),ui=root.querySelector('.mr-uinfo');if(av)av.innerHTML=ph?`<img decoding="async" src="${esc(ph)}" alt="">`:esc(nm.trim().charAt(0).toUpperCase());if(ui)ui.innerHTML=`<b>${esc(nm)}</b><small>${esc(em)}</small>`};
+ root._syncAll=()=>{syncS();syncM();syncNf();syncTh();if(typeof syncAdminButtons==='function')syncAdminButtons();const g=root.querySelector('#mGemSt');if(g)g.textContent=ftKey()?'Ulangan':'Kiritish';const nm=(ME&&ME.name)||'Mehmon',em=(ME&&ME.email)||'DeutschX talabasi',ph=ME&&ME.photo,av=root.querySelector('.mr-av'),ui=root.querySelector('.mr-uinfo');if(av)av.innerHTML=ph?`<img decoding="async" src="${esc(ph)}" alt="">`:esc(nm.trim().charAt(0).toUpperCase());if(ui)ui.innerHTML=`<b>${esc(nm)}</b><small>${esc(em)}</small>`};
  return true;
 }
 
@@ -11568,7 +11643,7 @@ async function enter(u){
  openApp({uid:u.uid,name,email:u.email,photo:(saved&&saved.photo)||u.photoURL||''});
  if(failed)modal(`<h3>Ma’lumot saqlanmadi</h3><p>Kirdingiz, lekin bazaga yozib bo‘lmadi. Internetni va Firebase «Rules» sozlamasini tekshiring.</p>`,{cls:'sm'});
 }
-function openApp(me){try{const lp=JSON.parse(localStorage.getItem('telc_prof_'+me.uid)||'null');if(lp){if(!me.photo&&lp.photo)me.photo=lp.photo;if(lp.name)me.name=lp.name}}catch(e){}ME=me;IS_ADMIN=false;if(FB&&FB.db&&FB.auth&&FB.auth.currentUser&&me.uid!=='demo'){FB.db.ref('admins/'+me.uid).once('value').then(sp=>{if(sp.val()===true)IS_ADMIN=true}).catch(()=>{})}swapProgress(me.uid);paintHome();if(typeof renderMoreScreen==='function')renderMoreScreen();startNotifWatcher();startChatWatcher();startAdsWatcher();startCloudSyncWatcher();auth$.hidden=true;$('#app').inert=false;box.innerHTML=''}
+function openApp(me){try{const lp=JSON.parse(localStorage.getItem('telc_prof_'+me.uid)||'null');if(lp){if(!me.photo&&lp.photo)me.photo=lp.photo;if(lp.name)me.name=lp.name}}catch(e){}ME=me;IS_ADMIN=false;if(typeof syncAdminButtons==='function')syncAdminButtons();if(FB&&FB.db&&FB.auth&&FB.auth.currentUser&&me.uid!=='demo'){FB.db.ref('admins/'+me.uid).once('value').then(sp=>{IS_ADMIN=(sp.val()===true);if(typeof syncAdminButtons==='function')syncAdminButtons();if(typeof cur!=='undefined'&&cur==='admin'&&typeof renderAdminScreen==='function')renderAdminScreen()}).catch(()=>{IS_ADMIN=false;if(typeof syncAdminButtons==='function')syncAdminButtons()})}swapProgress(me.uid);paintHome();if(typeof renderMoreScreen==='function')renderMoreScreen();startNotifWatcher();startChatWatcher();startAdsWatcher();startCloudSyncWatcher();if(typeof startUsageTracker==='function')startUsageTracker();auth$.hidden=true;$('#app').inert=false;box.innerHTML=''}
 function logout(){closeMenu();stopWatchers();if(typeof ft==='function'&&ft('.ftkey')){ft('.ftkey').value='';ftModels=null;ftKeyPaint()}if(FB)FB.auth.signOut();else{ME=null;auStart()}}
 function auStart(){
  if(!FIREBASE_CONFIG.apiKey||!FIREBASE_CONFIG.appId){
@@ -11598,7 +11673,7 @@ function auStart(){
   resolved=true;clearTimeout(authWait);
   if(!u){
    if(tgAuthInFlight)return;
-   const was=ME;ME=null;if(was){closeAllModals();if(typeof spStop==='function')spStop();endSession();if(typeof renderMoreScreen==='function')renderMoreScreen();go('home')}
+   const was=ME;ME=null;IS_ADMIN=false;if(typeof syncAdminButtons==='function')syncAdminButtons();if(typeof stopUsageTracker==='function')stopUsageTracker();if(was){closeAllModals();if(typeof spStop==='function')spStop();endSession();if(typeof renderMoreScreen==='function')renderMoreScreen();go('home')}
    if(tgGoogleFlow&&!isTgMiniApp())tgGooglePromptScreen();
    else auForm();
    return;
@@ -11617,22 +11692,290 @@ function auStart(){
   enter(u).catch(e=>{console.error(e);auForm();auMsg(errText(e))});
  });
 }
+/* ============ foydalanish vaqtini kuzatish (usage tracker) ============ */
+const _SCR_LABELS={
+ home:'Bosh sahifa',
+ lessons:'Darslar',
+ kerakli:'Kerakli',
+ ai:'Herr Klaus (AI)',
+ chat:'Umumiy chat',
+ team:'DeutschX Team',
+ sprechen:'Sprechen Club',
+ speak:'Lug‘at / Speaking',
+ wp:'So‘z mashqi',
+ level:'Daraja / Lesen',
+ intro:'Imtihon kirish',
+ exam:'Imtihon',
+ telc:'Telc simulyator',
+ stats:'Statistika',
+ posts:'Posts',
+ notif:'Bildirishnomalar',
+ more:'Boshqa'
+};
+let _usageTimer=null,_usageTickTs=0,_usageCurScreen='home',_usagePendingSec=0,_usageScreenMap={};
+function _usageMonthKey(d){
+ const dt=d?new Date(d):new Date();
+ return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0');
+}
+function _usageStorageKey(){
+ return 'telc_usage@'+((typeof ME!=='undefined'&&ME&&ME.uid)?ME.uid:'anon');
+}
+function _loadLocalUsage(){
+ try{const o=JSON.parse(localStorage.getItem(_usageStorageKey())||'{}');if(o&&typeof o==='object')return o}catch(e){}
+ return {};
+}
+function _saveLocalUsage(obj){
+ try{localStorage.setItem(_usageStorageKey(),JSON.stringify(obj))}catch(e){}
+}
+function usageSwitchScreen(n){
+ _usageFlushLocalOnly();
+ if(n==='admin'){_usageFlushCloud();}
+ if(n&&n!=='admin')_usageCurScreen=n;
+ _usageTickTs=Date.now();
+}
+function _usageFlushLocalOnly(){
+ if(!_usageTickTs)return;
+ const now=Date.now();
+ if(document.visibilityState==='hidden'){_usageTickTs=now;return;}
+ const delta=Math.floor((now-_usageTickTs)/1000);
+ if(delta<=0||delta>600){_usageTickTs=now;return;}
+ _usageTickTs=now;
+ if(_usageCurScreen==='admin')return;
+ _usagePendingSec+=delta;
+ _usageScreenMap[_usageCurScreen]=(_usageScreenMap[_usageCurScreen]||0)+delta;
+}
+async function _usageFlushCloud(){
+ _usageFlushLocalOnly();
+ if(_usagePendingSec<=0)return;
+ if(typeof ME==='undefined'||!ME||!ME.uid||ME.uid==='demo')return;
+ if(typeof FB==='undefined'||!FB||!FB.db||!FB.auth||!FB.auth.currentUser)return;
+ const addSec=_usagePendingSec;
+ const addScreens=Object.assign({},_usageScreenMap);
+ _usagePendingSec=0;_usageScreenMap={};
+ const ym=_usageMonthKey();
+ try{
+  const uRef=FB.db.ref('users/'+ME.uid+'/usage');
+  const loc=_loadLocalUsage();
+  const snap=await uRef.once('value');
+  const curVal=snap.val()||{};
+  const baseTotal=Math.max(Number(curVal.totalSec)||0,Number(loc.totalSec)||0);
+  const curMonthly=Object.assign({},loc.monthly||{},curVal.monthly||{});
+  const curScreens=Object.assign({},loc.screens||{},curVal.screens||{});
+  const nextMonthly=Object.assign({},curMonthly);
+  nextMonthly[ym]=(Number(nextMonthly[ym])||0)+addSec;
+  const nextScreens=Object.assign({},curScreens);
+  Object.keys(addScreens).forEach(k=>{nextScreens[k]=(Number(nextScreens[k])||0)+(Number(addScreens[k])||0)});
+  const nextObj={
+   totalSec:baseTotal+addSec,
+   monthly:nextMonthly,
+   screens:nextScreens,
+   lastActive:firebase.database.ServerValue.TIMESTAMP
+  };
+  await uRef.set(nextObj);
+  _saveLocalUsage({totalSec:baseTotal+addSec,monthly:nextMonthly,screens:nextScreens,lastActive:Date.now()});
+ }catch(e){
+  _usagePendingSec+=addSec;
+  Object.keys(addScreens).forEach(k=>{_usageScreenMap[k]=(_usageScreenMap[k]||0)+addScreens[k]});
+ }
+}
+function startUsageTracker(){
+ stopUsageTracker();
+ _usageCurScreen=(typeof cur!=='undefined'&&cur&&cur!=='admin')?cur:'home';
+ _usageTickTs=Date.now();
+ setTimeout(()=>{_usageFlushCloud()},5000);
+ _usageTimer=setInterval(()=>{_usageFlushCloud()},15000);
+}
+function stopUsageTracker(){
+ if(_usageTimer){clearInterval(_usageTimer);_usageTimer=null;}
+ _usageTickTs=0;
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden')_usageFlushCloud();
+ else _usageTickTs=Date.now();
+});
+window.addEventListener('pagehide',()=>{_usageFlushCloud()});
+
 /* ============ admin: foydalanuvchilar ============ */
 const csvCell=v=>{let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
 const when=t=>t?new Date(t).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}):'—';
+function fmtDuration(sec){
+ const s=Math.max(0,Math.floor(Number(sec)||0));
+ if(s===0)return '0 daq';
+ const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;
+ if(h>0)return h+' soat '+m+' daq';
+ if(m>0)return m+' daq';
+ return r+' son';
+}
+function getUserLessonInfo(r){
+ const p=r&&r.appState&&r.appState.dlProgress;
+ if(!p||typeof p!=='object')return {label:'1-dars (boshlanmagan)',completedCount:0};
+ const comp=Array.isArray(p.completedLessons)?p.completedLessons.map(Number).filter(n=>n>=1&&n<=150):[];
+ const doneSet=new Set(comp);
+ const secObj=(p.lessonSectionsDone&&typeof p.lessonSectionsDone==='object')?p.lessonSectionsDone:{};
+ let maxActive=0;
+ Object.keys(secObj).forEach(k=>{
+  const n=Number(k);
+  if(n>=1&&n<=150&&Array.isArray(secObj[k])&&secObj[k].length>0&&n>maxActive)maxActive=n;
+ });
+ const maxComp=comp.length?Math.max(...comp):0;
+ const curLesson=Math.min(150,Math.max(1,maxComp>0?maxComp+1:1,maxActive));
+ const cnt=doneSet.size;
+ if(cnt===0&&maxActive===0)return {label:'1-dars (boshlanmagan)',completedCount:0};
+ if(cnt>=150)return {label:'150-dars (barchasi tugallangan)',completedCount:cnt};
+ return {label:curLesson+'-dars ('+cnt+' tugallangan)',completedCount:cnt};
+}
+function getUserTopScreen(r){
+ const sc=(r&&r.usage&&r.usage.screens&&typeof r.usage.screens==='object')?r.usage.screens:{};
+ const arr=Object.keys(sc).map(k=>({key:k,label:_SCR_LABELS[k]||k,sec:Number(sc[k])||0})).filter(x=>x.sec>0).sort((a,b)=>b.sec-a.sec);
+ if(arr.length){
+  const top=arr[0];
+  const breakdown=arr.slice(0,3).map(x=>x.label+': '+fmtDuration(x.sec)).join(' · ');
+  return {label:top.label,sec:top.sec,topText:top.label+' ('+fmtDuration(top.sec)+')',breakdown};
+ }
+ const app=r&&r.appState;
+ if(app&&typeof app==='object'){
+  const lInfo=getUserLessonInfo(r);
+  const wCount=Array.isArray(app.words)?app.words.length:0;
+  const hCount=(app.hist&&typeof app.hist==='object')?Object.keys(app.hist).length:0;
+  const acts=[];
+  if(lInfo.completedCount>0)acts.push({label:'Darslar',score:lInfo.completedCount*5,text:'Darslar ('+lInfo.completedCount+' dars tugallangan)'});
+  if(wCount>0)acts.push({label:'Lug‘at / Speaking',score:wCount,text:'Lug‘at / Speaking ('+wCount+' so‘z)'});
+  if(hCount>0)acts.push({label:'Imtihon / Mashqlar',score:hCount*3,text:'Imtihon / Mashqlar ('+hCount+' mashq)'});
+  if(acts.length){
+   acts.sort((a,b)=>b.score-a.score);
+   return {label:acts[0].label,sec:0,topText:acts[0].text,breakdown:'Vaqt taymeri yangi versiyadan boshlab yig‘ilmoqda'};
+  }
+ }
+ return {label:'Hali yig‘ilmoqda',sec:0,topText:'Hali yig‘ilmoqda',breakdown:'Foydalanuvchi ilovadan foydalanganda avtomatik to‘ldiriladi'};
+}
+function downloadCsvFile(filename,csvStr){
+ const bom='\uFEFF'+csvStr;
+ try{
+  const blob=new Blob([bom],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.style.display='none';
+  a.href=url;
+  a.setAttribute('download',filename);
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{try{document.body.removeChild(a)}catch(e){}try{URL.revokeObjectURL(url)}catch(e){}},15000);
+  return true;
+ }catch(e){
+  try{
+   const a=document.createElement('a');
+   a.style.display='none';
+   a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(bom);
+   a.setAttribute('download',filename);
+   document.body.appendChild(a);
+   a.click();
+   setTimeout(()=>{try{document.body.removeChild(a)}catch(_){}},2000);
+   return true;
+  }catch(_){return false}
+ }
+}
 async function usersPaint(w){
  const el=w.querySelector('#uBox');if(!el)return;
- if(!FB||!FB.auth.currentUser){el.innerHTML='<p>Foydalanuvchilarni ko‘rish uchun Firebase sozlangan bo‘lishi va o‘z hisobingiz bilan kirgan bo‘lishingiz kerak.</p>';return}
+ if(!isAdminUser()){el.innerHTML='<p><b>Ruxsat yo‘q.</b> Bu bo‘lim faqat admin Gmail hisoblari uchun mavjud.</p>';return}
+ if(typeof _usageFlushCloud==='function'){try{await _usageFlushCloud()}catch(e){}}
  let data;
  try{data=(await FB.db.ref('users').once('value')).val()||{}}
  catch(e){console.error(e);el.innerHTML=`<p><b>Ruxsat yo‘q.</b> Hisobingizni admin qiling: Firebase Console → Realtime Database → <b>admins</b> ostiga quyidagi UID’ni qiymati <b>true</b> qilib qo‘shing (Rules ham qo‘yilgan bo‘lsin), so‘ng shu bo‘limni qayta oching.</p><span class="ucode">${esc(FB.auth.currentUser.uid)}</span>`;return}
+ const ym=_usageMonthKey();
  const rows=Object.keys(data).map(id=>Object.assign({id},data[id])).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
- el.innerHTML=`<div class="utools"><b>Jami: ${rows.length}</b><input id="uQ" placeholder="Ism yoki pochta bo‘yicha qidirish"><button class="btn ghost press" id="uCsv">CSV yuklash</button></div>
- <div class="utable"><table><thead><tr><th>#</th><th>Ism</th><th>Pochta</th><th>Ro‘yxatdan o‘tgan</th><th>Oxirgi kirish</th></tr></thead><tbody id="uT"></tbody></table></div>`;
- const draw=q=>{el.querySelector('#uT').innerHTML=rows.filter(r=>[r.name,r.email].join(' ').toLowerCase().includes(q)).map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.email||'—')}</td><td>${esc(when(r.createdAt))}</td><td>${esc(when(r.lastLogin))}</td></tr>`).join('')||'<tr><td colspan="5">Hech kim topilmadi</td></tr>'};
- draw('');el.querySelector('#uQ').oninput=e=>draw(e.target.value.trim().toLowerCase());
- el.querySelector('#uCsv').onclick=()=>{const csv='﻿'+[['Ism','Pochta',"Ro'yxatdan o'tgan",'Oxirgi kirish','UID'],...rows.map(r=>[r.name,r.email,when(r.createdAt),when(r.lastLogin),r.id])].map(x=>x.map(csvCell).join(';')).join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='foydalanuvchilar.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+ el.innerHTML=`<div class="utools"><b>Jami: ${rows.length}</b><input id="uQ" placeholder="Ism yoki pochta bo‘yicha qidirish"><button type="button" class="btn ghost press" id="uCsv">CSV yuklash</button></div><div class="amsg" id="uCsvMsg"></div>
+ <div class="u-list" id="uList"></div>`;
+ const listEl=el.querySelector('#uList');
+ const draw=q=>{
+  const filtered=rows.filter(r=>[r.name,r.email].join(' ').toLowerCase().includes(q));
+  if(!filtered.length){listEl.innerHTML='<div style="color:var(--muted);padding:16px;text-align:center">Hech kim topilmadi</div>';return}
+  listEl.innerHTML=filtered.map((r,i)=>{
+   const totalSec=(r.usage&&Number(r.usage.totalSec))||0;
+   const monthSec=(r.usage&&r.usage.monthly&&Number(r.usage.monthly[ym]))||0;
+   const lastSeen=(r.usage&&r.usage.lastActive)||r.lastLogin||0;
+   const lInfo=getUserLessonInfo(r);
+   const topSc=getUserTopScreen(r);
+   return `<div class="u-card" data-uid="${esc(r.id)}">
+    <button type="button" class="u-card-head" aria-expanded="false">
+     <div class="u-card-main">
+      <span class="u-idx">${i+1}</span>
+      <div class="u-idtext">
+       <div class="u-name">${esc(r.name||'Nomsiz')}</div>
+       <div class="u-email">${esc(r.email||'—')}</div>
+      </div>
+     </div>
+     <span class="u-chev">▸</span>
+    </button>
+    <div class="u-details">
+     <div class="u-drow"><span class="u-dlabel">Ro‘yxatdan o‘tgan payti</span><span class="u-dval">${esc(when(r.createdAt))}</span></div>
+     <div class="u-drow"><span class="u-dlabel">Oxirgi kirishi</span><span class="u-dval">${esc(when(lastSeen))}</span></div>
+     <div class="u-drow"><span class="u-dlabel">Umumiy qancha vaqt o‘tkazgani</span><span class="u-dval">${esc(fmtDuration(totalSec))}</span></div>
+     <div class="u-drow"><span class="u-dlabel">Shu oyda qancha vaqt o‘tkazgani (${esc(ym)})</span><span class="u-dval">${esc(fmtDuration(monthSec))}</span></div>
+     <div class="u-drow"><span class="u-dlabel">Nechinchi darsga kelgani</span><span class="u-dval">${esc(lInfo.label)}</span></div>
+     <div class="u-drow"><span class="u-dlabel">Eng ko‘p qayerda vaqt o‘tkazayotgani</span><span class="u-dval">${esc(topSc.topText)}</span>${topSc.breakdown?`<span class="u-dsub">${esc(topSc.breakdown)}</span>`:''}</div>
+    </div>
+   </div>`;
+  }).join('');
+ };
+ listEl.onclick=e=>{
+  const head=e.target.closest('.u-card-head');if(!head)return;
+  const card=head.closest('.u-card');if(!card)return;
+  const open=card.classList.toggle('open');
+  head.setAttribute('aria-expanded',open?'true':'false');
+ };
+ draw('');
+ el.querySelector('#uQ').oninput=e=>draw(e.target.value.trim().toLowerCase());
+ el.querySelector('#uCsv').onclick=()=>{
+  if(!isAdminUser())return;
+  const headers=[
+   '#',
+   'Ism',
+   'Pochta (Gmail)',
+   'Kirish usuli',
+   "Ro'yxatdan o'tgan payti",
+   'Oxirgi kirishi',
+   'Umumiy vaqt',
+   'Umumiy vaqt (soniya)',
+   'Shu oyda o‘tkazgan vaqt ('+ym+')',
+   'Shu oydagi vaqt (soniya)',
+   'Nechinchi darsga kelgani',
+   'Tugallangan darslar soni',
+   "Eng ko'p vaqt o'tkazgan bo'lim",
+   "Eng ko'p bo'lim vaqti (soniya)",
+   'UID'
+  ];
+  const bodyRows=rows.map((r,i)=>{
+   const totalSec=(r.usage&&Number(r.usage.totalSec))||0;
+   const monthSec=(r.usage&&r.usage.monthly&&Number(r.usage.monthly[ym]))||0;
+   const lastSeen=(r.usage&&r.usage.lastActive)||r.lastLogin||0;
+   const lInfo=getUserLessonInfo(r);
+   const topSc=getUserTopScreen(r);
+   return [
+    i+1,
+    r.name||'',
+    r.email||'',
+    r.method||'',
+    when(r.createdAt),
+    when(lastSeen),
+    fmtDuration(totalSec),
+    totalSec,
+    fmtDuration(monthSec),
+    monthSec,
+    lInfo.label,
+    lInfo.completedCount,
+    topSc.label,
+    topSc.sec,
+    r.id
+   ];
+  });
+  const csv=[headers,...bodyRows].map(row=>row.map(csvCell).join(',')).join('\r\n');
+  const ok=downloadCsvFile('foydalanuvchilar_'+ym+'.csv',csv);
+  const msgEl=el.querySelector('#uCsvMsg');
+  if(msgEl){
+   msgEl.textContent=ok?`CSV yuklandi (${rows.length} ta foydalanuvchi).`:'CSV faylni yuklab bo‘lmadi.';
+   msgEl.className='amsg '+(ok?'s':'e');
+  }
+ };
 }
 paintHome();
 auStart();
@@ -13074,6 +13417,7 @@ window.openTeamChatRoom=function(initialRoomId){const initialMode='room';
 
 /* ---- ADMIN PANEL: TEAM SHIKOYATLAR + ALOHIDA BILDIRISHNOMA ---- */
 window.complaintsAdmBind=async function(w){
+ if(!isAdminUser())return;
  const box=w.querySelector('#admCompBox');
  if(!box)return;
  let list=[];
@@ -13148,6 +13492,7 @@ setTimeout(()=>{
 
 /* ---- ADMIN PANEL: BARCHA GURUHLARNI MAXFIY KUZATISH (A'ZOLAR VA KO'RGANLAR QATORIDA CHIQMAYDI) ---- */
 window.groupsAdmBind=async function(w){
+ if(!isAdminUser())return;
  const box=w.querySelector('#admGrpBox');
  if(!box)return;
  const isFb=!!(typeof FB!=='undefined'&&FB&&FB.db&&FB.auth&&FB.auth.currentUser);
