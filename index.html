@@ -5390,13 +5390,12 @@ html body #s-home .hmcard-team .go svg:not(#z){
 
 <style id="telc-simulator-css">
 /* ============ TELC B1 SIMULATOR (refined glass aesthetic, zero emoji, mobile-first) ============ */
-#s-telc{padding:14px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
-#s-telc .lcard{width:100%;max-width:1200px;margin:0 auto;min-height:calc(100vh - 28px);padding:20px 20px 96px;border-radius:28px;
-  background:rgba(16,15,38,.78);border:1px solid rgba(255,255,255,.11);
-  -webkit-backdrop-filter:saturate(150%) blur(28px);backdrop-filter:saturate(150%) blur(28px);
-  box-shadow:0 28px 70px -24px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.09);color:#f4f5f9;overflow:hidden}
-#s-telc.ts-in-exam .lcard{display:flex;flex-direction:column;height:calc(100vh - 28px);min-height:0;padding-bottom:14px;overflow:hidden}
-#s-telc .ts-exam-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#s-telc{padding:0;background:#0c0b24;color:#f4f5f9;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#s-telc .lcard{width:100%;max-width:none;margin:0;min-height:100%;padding:16px max(14px,calc((100% - 1200px)/2)) 96px;border:0;border-radius:0;
+  background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:none;color:#f4f5f9;overflow:visible}
+#s-telc.ts-in-exam .lcard{display:flex;flex-direction:column;height:100%;min-height:0;padding:0;overflow:hidden}
+#s-telc .ts-exam-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 14px}
 #s-telc .ts-exam-body.is-lesen{overflow:hidden}
 
 .ts-ico-svg{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0}
@@ -5467,8 +5466,20 @@ html body #s-home .hmcard-team .go svg:not(#z){
 .ts-cheat-banner{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:rgba(239,68,68,.16);border:1px solid rgba(248,113,113,.45);color:#fecaca;font-size:13.5px;line-height:1.5;display:flex;align-items:flex-start;gap:10px;text-align:left}
 .ts-cheat-banner .ts-ico-svg{width:18px;height:18px;flex:none;color:#f87171;margin-top:2px}
 @media print{#s-telc.ts-in-exam{display:none!important}}
-.ts-topbar{flex:none;margin:-20px -20px 12px;padding:12px 16px 10px;
-  background:rgba(15,14,34,.92);border-bottom:1px solid rgba(255,255,255,.1);border-radius:28px 28px 0 0}
+.ts-topbar{flex:none;margin:0;padding:10px 14px 4px;
+  background:rgba(15,14,34,.96);border-bottom:1px solid rgba(255,255,255,.1);border-radius:0;
+  transition:padding .26s cubic-bezier(.22,1,.36,1)}
+.ts-topbar-inner{overflow:hidden;max-height:220px;opacity:1;
+  transition:max-height .32s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+.ts-topbar.is-collapsed{padding:4px 14px}
+.ts-topbar.is-collapsed .ts-topbar-inner{max-height:0;opacity:0;pointer-events:none}
+.ts-topbar-toggle{display:flex;align-items:center;justify-content:center;width:100%;max-width:110px;height:24px;margin:2px auto 0;padding:0;
+  border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.88);
+  cursor:pointer;transition:background .18s,transform .15s}
+.ts-topbar-toggle:hover{background:rgba(255,255,255,.14)}
+.ts-topbar-toggle:active{transform:scale(.94)}
+.ts-topbar-toggle .ts-ico-svg{font-size:15px}
+.ts-topbar.is-collapsed .ts-topbar-toggle{margin:0 auto}
 .ts-topbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
 .ts-topbar-left{display:flex;align-items:center;gap:8px;min-width:0}
 .ts-brand{font-size:14.5px;font-weight:700;color:#fff;white-space:nowrap}
@@ -5615,10 +5626,12 @@ html body #s-home .hmcard-team .go svg:not(#z){
   .ts-res-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:540px){
-  #s-telc{padding:8px}
-  #s-telc .lcard{padding:14px 12px 92px;border-radius:22px;min-height:calc(100vh - 16px)}
-  #s-telc.ts-in-exam .lcard{height:calc(100vh - 16px);padding-bottom:10px}
-  .ts-topbar{margin:-14px -12px 10px;padding:10px 10px 8px;border-radius:22px 22px 0 0}
+  #s-telc{padding:0}
+  #s-telc .lcard{padding:14px 12px 92px;border-radius:0;min-height:100%}
+  #s-telc.ts-in-exam .lcard{height:100%;padding:0}
+  #s-telc .ts-exam-body{padding:8px 8px 12px}
+  .ts-topbar{margin:0;padding:10px 10px 4px;border-radius:0}
+  .ts-topbar.is-collapsed{padding:4px 10px}
   .ts-order-grid{grid-template-columns:1fr}
   .ts-start-btn{width:100%}
   .ts-intro-actions{flex-direction:column;align-items:stretch}
@@ -10968,7 +10981,8 @@ function paintHome(force){
  const postsList=NOTIF_CACHE||[];
  const postImgs=postsList.filter(p=>p&&p.img);
  const postSlidesData=postImgs.length?postImgs:(postsList.length?postsList.slice(0,4):[{id:'def',title:'Yangi postlar va foydali maqolalar'}]);
- const _hSig=`${ME&&ME.name}|${ME&&ME.photo}|${done(DB.p1)}|${done(DB.p2)}|${done(DB.exams)}|${passed}|${tried.length}|${learnedWords}|${words.length}|${streak.count}|${streak.todayDone}|${dayKey()}|`+ads.map(a=>a.id||a.img||a.title).join('|')+'|'+postsList.map(p=>p.id+(p.img?'1':'0')).join('|');
+ const tsSt=(window.getTelcSimStats?window.getTelcSimStats():{total:0,passed:0,failed:0});
+ const _hSig=`${ME&&ME.name}|${ME&&ME.photo}|${done(DB.p1)}|${done(DB.p2)}|${done(DB.exams)}|${passed}|${tried.length}|${tsSt.total}|${tsSt.passed}|${tsSt.failed}|${learnedWords}|${words.length}|${streak.count}|${streak.todayDone}|${dayKey()}|`+ads.map(a=>a.id||a.img||a.title).join('|')+'|'+postsList.map(p=>p.id+(p.img?'1':'0')).join('|');
  if(!force&&_hSig===_lastHomeSig&&$('#hm').children.length){
   refreshNotifBadge();refreshChatBadge();
   if(ads.length&&$('#hmCar')&&$('#hmCar')._resumeTimer)$('#hmCar')._resumeTimer();
@@ -10992,7 +11006,7 @@ function paintHome(force){
  <div class="hmsheet"><i class="hmgrip"></i>
   <div class="hmgrid">${tile('level',I.book,'Lesen')}${tile('speak',I.mic,'Speaking')}${tile('foto',HI.cam,'Foto-Wörter')}</div>
   <button class="hmbig" data-hm="prufung"><span class="deco"><img decoding="async" src="${KR_ICONS.trophy}" alt="" class="hm-deco3d"></span><span class="go">${I.right}</span><b class="t">telc simulator</b>
-   <span class="row"><span>Testlar:<em>${all.length}</em></span><span>O‘tildi:<em>${passed}</em></span><span>O‘tilmadi:<em>${tried.length-passed}</em></span></span></button>
+   <span class="row"><span>Testlar:<em>${tsSt.total}</em></span><span>O‘tildi:<em>${tsSt.passed}</em></span><span>O‘tilmadi:<em>${tsSt.failed}</em></span></span></button>
   <button class="hmcard hmcard-team" data-hm="team" style="background:linear-gradient(135deg,#17171B,#212127);color:#F5F1E8;margin-bottom:10px"><span class="go">${I.right}</span><b class="t" style="color:#C8FF3D">DeutschX Team</b>
     <span class="pillstat">Maqsadingizga mos hamkor va guruh toping</span></button>
    <button class="hmcard hmcard-dict" data-hm="words"><span class="go">${I.right}</span><b class="t">Mening lug‘atim</b>
@@ -151474,6 +151488,22 @@ window.openSprechenClub = function() { if (typeof go === 'function') go('spreche
   const TS_TOTAL_MIN = 120;
   const TS_DRAFT_KEY = 'dx_telc_sim_b1_v2';
   const TS_USED_KEY  = 'dx_telc_used_skills_v1';
+  const TS_STATS_KEY = 'dx_telc_sim_stats_v1';
+
+  function tsLoadStats(){
+    try{
+      const o = JSON.parse(localStorage.getItem(TS_STATS_KEY)||'{}');
+      return {
+        total: Math.max(0, Number(o.total)||0),
+        passed: Math.max(0, Number(o.passed)||0),
+        failed: Math.max(0, Number(o.failed)||0)
+      };
+    }catch(_){ return { total:0, passed:0, failed:0 }; }
+  }
+  function tsSaveStats(st){
+    try{ localStorage.setItem(TS_STATS_KEY, JSON.stringify(st)); }catch(_){}
+  }
+  window.getTelcSimStats = tsLoadStats;
 
   /* Crisp inline SVG icons — zero emojis */
   const IC = {
@@ -151501,7 +151531,9 @@ window.openSprechenClub = function() { if (typeof go === 'function') go('spreche
     swap:      '<span class="ts-ico-svg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>',
     shield:    '<span class="ts-ico-svg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>',
     loader:    '<span class="ts-ico-svg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>',
-    volume:    '<span class="ts-ico-svg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>'
+    volume:    '<span class="ts-ico-svg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>',
+    chevDown:  '<span class="ts-ico-svg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>',
+    chevUp:    '<span class="ts-ico-svg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span>'
   };
 
   const TS_TABS = [
@@ -153141,6 +153173,11 @@ Antworte AUSSCHLIESSLICH mit gültigem JSON (ohne Markdown-Codeblöcke):
         corrected_text: p.corrected_text || ''
       };
       TS.aiError = '';
+      if(TS.submitted && !TS.cheated){
+        const _sc = tsCalcScores();
+        const _tot = _sc.l1.pts + _sc.l2.pts + _sc.l3.pts + _sc.s1.pts + _sc.s2.pts + _sc.h1.pts + _sc.h2.pts + _sc.h3.pts + _sc.sc.pts;
+        tsRecordAttempt(Math.round((_tot/225)*100) >= 60);
+      }
       tsToast('AI examiner tekshiruvni yakunladi.');
     }catch(err){
       TS.aiError = 'AI tekshiruvda xatolik: ' + (err && err.message ? err.message : 'Internet yoki API kalitni tekshiring.');
@@ -153392,9 +153429,66 @@ Antworte AUSSCHLIESSLICH mit gültigem JSON (ohne Markdown-Codeblöcke):
     renderTelcSim();
   }
 
+  function tsRecordAttempt(passed){
+    const st = tsLoadStats();
+    const isPass = !!passed;
+    if(!TS.attemptRecorded){
+      st.total += 1;
+      if(isPass) st.passed += 1;
+      else st.failed += 1;
+      TS.attemptRecorded = true;
+      TS.attemptPassed = isPass;
+      tsSaveStats(st);
+    } else if(TS.attemptPassed !== isPass){
+      if(isPass){
+        st.failed = Math.max(0, st.failed - 1);
+        st.passed += 1;
+      } else {
+        st.passed = Math.max(0, st.passed - 1);
+        st.failed += 1;
+      }
+      TS.attemptPassed = isPass;
+      tsSaveStats(st);
+    }
+    if(typeof paintHome === 'function'){
+      try{ paintHome(true); }catch(_){}
+    }
+  }
+
+  function tsClearTopTimer(){
+    if(TS.topAutoTimer){
+      clearTimeout(TS.topAutoTimer);
+      TS.topAutoTimer = null;
+    }
+  }
+
+  function tsSetTopCollapsed(collapsed){
+    TS.topCollapsed = !!collapsed;
+    const tb = document.querySelector('#s-telc .ts-topbar');
+    const tg = document.getElementById('tsTopToggle');
+    if(tb) tb.classList.toggle('is-collapsed', TS.topCollapsed);
+    if(tg){
+      tg.innerHTML = TS.topCollapsed ? IC.chevDown : IC.chevUp;
+      const lbl = TS.topCollapsed ? 'Panelni ochish' : 'Panelni yopish';
+      tg.setAttribute('aria-label', lbl);
+      tg.setAttribute('title', lbl);
+    }
+  }
+
+  function tsScheduleTopAutoCollapse(){
+    tsClearTopTimer();
+    TS.topAutoTimer = setTimeout(()=>{
+      TS.topAutoTimer = null;
+      if(TS.view === 'exam' && document.body.dataset.screen === 'telc' && !TS.topCollapsed){
+        tsSetTopCollapsed(true);
+      }
+    }, 1000);
+  }
+
   function tsAbortCheat(reason){
     if(!tsIsExamActive()) return;
     tsClearTimer();
+    tsClearTopTimer();
     tsAudioHardStop(true);
     try{
       document.querySelectorAll('.modal-wrap.show').forEach(m=>{
@@ -153414,12 +153508,14 @@ Antworte AUSSCHLIESSLICH mit gültigem JSON (ohne Markdown-Codeblöcke):
     TS.ans = { s1:{}, s2:{}, h1:{}, h2:{}, h3:{} };
     TS.schBody = '';
     TS.view = 'result';
+    tsRecordAttempt(false);
     renderTelcSim();
     const sc = document.getElementById('s-telc');
     if(sc) sc.scrollTop = 0;
   }
 
   window.tsForceStopAudioIfAway = function(){
+    tsClearTopTimer();
     if(TSA.playing || TSA.mode !== 'idle' || TSA.ytPlayer){
       tsAudioHardStop(!!TSA.playing);
     }
@@ -153480,9 +153576,16 @@ Antworte AUSSCHLIESSLICH mit gültigem JSON (ohne Markdown-Codeblöcke):
 
   function tsSubmitExam(auto){
     tsClearTimer();
+    tsClearTopTimer();
     tsAudioHardStop(true);
     TS.submitted = true;
     TS.view = 'result';
+    {
+      const _sc = tsCalcScores();
+      const _tot = _sc.l1.pts + _sc.l2.pts + _sc.l3.pts + _sc.s1.pts + _sc.s2.pts + _sc.h1.pts + _sc.h2.pts + _sc.h3.pts + _sc.sc.pts;
+      const _pass = !TS.cheated && Math.round((_tot/225)*100) >= 60;
+      tsRecordAttempt(_pass);
+    }
     renderTelcSim();
     const sc = document.getElementById('s-telc');
     if(sc) sc.scrollTop = 0;
@@ -153550,6 +153653,9 @@ Antworte AUSSCHLIESSLICH mit gültigem JSON (ohne Markdown-Codeblöcke):
     TS.aiResult = null;
     TS.aiError = '';
     TS.submitted = false;
+    TS.attemptRecorded = false;
+    TS.attemptPassed = null;
+    TS.topCollapsed = false;
     TS.cheated = false;
     TS.cheatReason = '';
     TS.tab = 'l1';
@@ -153564,6 +153670,7 @@ Antworte AUSSCHLIESSLICH mit gültigem JSON (ohne Markdown-Codeblöcke):
     TS.timerId = setInterval(tsTick, 1000);
     renderTelcSim();
     tsTick();
+    tsScheduleTopAutoCollapse();
   }
 
   window.openTelcSimulator = function(){
@@ -153689,32 +153796,30 @@ Antworte AUSSCHLIESSLICH mit gültigem JSON (ohne Markdown-Codeblöcke):
     }).join('');
 
     root.innerHTML = `<div class="lcard">
-      <div class="ts-topbar">
-        <div class="ts-topbar-row">
-          <div class="ts-topbar-left">
-            <button type="button" class="pill-ico back press" id="tsExitBtn" aria-label="Chiqish" style="width:36px;height:36px">${typeof UI!=='undefined'?UI.back:IC.arrowL}</button>
-            <span class="ts-brand">${tsEsc(TS.examName)}</span>
-            <span class="ts-prog-pill">${doneCnt}/${totalCnt}</span>
+      <div class="ts-topbar ${TS.topCollapsed?'is-collapsed':''}">
+        <div class="ts-topbar-inner">
+          <div class="ts-topbar-row">
+            <div class="ts-topbar-left">
+              <button type="button" class="pill-ico back press" id="tsExitBtn" aria-label="Chiqish" style="width:36px;height:36px">${typeof UI!=='undefined'?UI.back:IC.arrowL}</button>
+              <span class="ts-brand">${tsEsc(TS.examName)}</span>
+              <span class="ts-prog-pill">${doneCnt}/${totalCnt}</span>
+            </div>
+            <div class="ts-topbar-right">
+              <div class="ts-timer" id="tsTimerBox">${IC.clock} <span id="tsTimerVal">120:00</span></div>
+              <button type="button" class="ts-sub-btn" id="tsSubmitBtn">${IC.check} Topshirish</button>
+            </div>
           </div>
-          <div class="ts-topbar-right">
-            <div class="ts-timer" id="tsTimerBox">${IC.clock} <span id="tsTimerVal">120:00</span></div>
-            <button type="button" class="ts-sub-btn" id="tsSubmitBtn">${IC.check} Topshirish</button>
-          </div>
-        </div>
 
-        <div class="ts-tabs" id="tsTabsBar">${tabsHtml}</div>
+          <div class="ts-tabs" id="tsTabsBar">${tabsHtml}</div>
+        </div>
+        <button type="button" class="ts-topbar-toggle" id="tsTopToggle" aria-label="${TS.topCollapsed?'Panelni ochish':'Panelni yopish'}" title="${TS.topCollapsed?'Panelni ochish':'Panelni yopish'}">${TS.topCollapsed?IC.chevDown:IC.chevUp}</button>
       </div>
       <div class="ts-exam-body ${isLesen?'is-lesen':''}" id="tsExamBody">${tsRenderTabContent()}</div>
-      <div class="ts-nav-foot">
-        <button type="button" id="tsPrevTab" ${curIdx<=0?'disabled':''}>${IC.arrowL} Oldingi</button>
-        <button type="button" class="pri" id="tsNextTab">${curIdx>=TS_TABS.length-1?`${IC.check} Topshirish`:`Keyingi ${IC.arrowR}`}</button>
-      </div>
     </div>`;
 
-    root.querySelector('#tsExitBtn').onclick = ()=>{ tsClearTimer(); tsAudioHardStop(true); TS.view = 'hub'; renderTelcSim(); };
+    root.querySelector('#tsExitBtn').onclick = ()=>{ tsClearTimer(); tsClearTopTimer(); tsAudioHardStop(true); TS.view = 'hub'; renderTelcSim(); };
     root.querySelector('#tsSubmitBtn').onclick = tsConfirmSubmitModal;
-    root.querySelector('#tsPrevTab').onclick = ()=>{ if(curIdx>0) tsSwitchTab(TS_TABS[curIdx-1].id); };
-    root.querySelector('#tsNextTab').onclick = ()=>{ if(curIdx<TS_TABS.length-1) tsSwitchTab(TS_TABS[curIdx+1].id); else tsConfirmSubmitModal(); };
+    root.querySelector('#tsTopToggle').onclick = ()=>{ tsClearTopTimer(); tsSetTopCollapsed(!TS.topCollapsed); };
 
     root.querySelectorAll('[data-ts-tab]').forEach(b=>b.onclick=()=>{
       tsSwitchTab(b.dataset.tsTab);
