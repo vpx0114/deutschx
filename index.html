@@ -5113,6 +5113,20 @@ body:has(.sc-modal-backdrop) #scBnav{display:none!important}
 }
 
 </style>
+<style id="dl-jitter-fix-v1">
+/* Dars qismidagi qaltirashni yo'qotish: dizayn o'zgarmagan */
+#s-lessons #dlApp .overflow-y-auto{scrollbar-width:none;-ms-overflow-style:none;overflow-anchor:none}
+#s-lessons #dlApp .overflow-y-auto::-webkit-scrollbar{display:none;width:0;height:0}
+#s-lessons #dlApp{touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow-anchor:none}
+#s-lessons #dlApp button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* tugma bosilganda siljish (scale) o'rniga faqat rang o'zgaradi -> qayta chizishda "sakrash" bo'lmaydi */
+#s-lessons .mcq-option:active:not(:disabled),#s-lessons .vocab-pill:active{transform:none!important}
+/* animatsiya faqat shaffoflik: joy almashmaydi (translate/scale yo'q) */
+@keyframes popIn{0%{opacity:0}100%{opacity:1}}
+#s-lessons #dlApp.dl-no-pop .animate-pop{animation:none!important;opacity:1}
+/* gapirayotgan dinamik tugma: o'lcham o'zgarmaydi, faqat halqa */
+@keyframes speakPulse{0%,100%{box-shadow:0 0 0 0 rgba(200,255,61,.45)}50%{box-shadow:0 0 0 8px rgba(200,255,61,0)}}
+</style>
 <style id="perf-fix-v1">
 /* ===== PERF-FIX v1 — dizayn va animatsiya o'zgarmagan; faqat qayta chizish (repaint) xarajati olib tashlandi =====
    Sabab: pastki menyu (#hmNav) tab almashganda color/background/box-shadow/border "transition"lari tufayli
@@ -148443,17 +148457,31 @@ window.openSprechenClub = function() { if (typeof go === 'function') go('spreche
     // =========================================================================
     // EXERCISE PHASES
     // =========================================================================
+    // Variantlar matni bo'yicha takrorlanmasligi uchun (turli nemis so'zlari bir xil o'zbekcha tarjimaga ega bo'lishi mumkin)
+    function dlPickMcqOptions(target, sameOthers, globalOthers, direction) {
+      const txt = w => String(direction === "uz_to_de" ? w.de : w.uz).trim().toLowerCase();
+      const seen = new Set([txt(target)]);
+      const distractors = [];
+      for (const w of shuffleArray([...sameOthers, ...globalOthers])) {
+        const t = txt(w);
+        if (!t || seen.has(t)) continue;
+        seen.add(t);
+        distractors.push(w);
+        if (distractors.length === 3) break;
+      }
+      return shuffleArray([target, ...distractors]).map(opt => ({
+        text: direction === "uz_to_de" ? opt.de : opt.uz,
+        isCorrect: opt === target
+      }));
+    }
+
     function buildMcqItems(lesson, direction) {
       const allWords = lesson.vocabChunks.flat();
       const globalWords = LESSONS.flatMap(l => l.vocabChunks.flat());
       return shuffleArray(allWords).map(target => {
         const sameLessonOthers = allWords.filter(w => w.de !== target.de);
         const extraOthers = globalWords.filter(w => w.de !== target.de && !sameLessonOthers.some(s => s.de === w.de));
-        const distractors = shuffleArray([...sameLessonOthers, ...extraOthers]).slice(0, 3);
-        const options = shuffleArray([target, ...distractors]).map(opt => ({
-          text: direction === "uz_to_de" ? opt.de : opt.uz,
-          isCorrect: opt.de === target.de
-        }));
+        const options = dlPickMcqOptions(target, sameLessonOthers, extraOthers, direction);
         return {
           mode: direction === "uz_to_de" ? "mcq_uz_to_de" : "mcq_de_to_uz",
           prompt: direction === "uz_to_de" ? target.uz : target.de,
@@ -148871,6 +148899,12 @@ window.openSprechenClub = function() { if (typeof go === 'function') go('spreche
       if (!app) return;
       syncBodyClass();
       _dlDirty = false;
+      // Qaltirashni oldini olish: qayta chizishdan oldin scroll joyini eslab qolamiz
+      const _scEl = app.querySelector(".overflow-y-auto");
+      const _scTop = _scEl ? _scEl.scrollTop : 0;
+      const _scKey = state.screen + "|" + state.phase + "|" + state.currentIndex;
+      const _sameView = app.dataset.dlView === _scKey;
+      app.dataset.dlView = _scKey;
       if (state.screen === "home") {
         app.innerHTML = renderHome();
       } else if (state.screen === "lesson_hub") {
@@ -148892,6 +148926,12 @@ window.openSprechenClub = function() { if (typeof go === 'function') go('spreche
       } else if (state.screen === "unit_recipe") {
         app.innerHTML = renderUnitRecipe();
       }
+      if (_sameView && _scTop) {
+        const _n = app.querySelector(".overflow-y-auto");
+        if (_n) _n.scrollTop = _scTop;
+      }
+      // Bir xil savolda qayta chizilganda "pop" animatsiyasi qayta o'ynamasin
+      if (_sameView) app.classList.add("dl-no-pop"); else app.classList.remove("dl-no-pop");
     }
 
     function renderHome() {
@@ -150160,11 +150200,7 @@ window.openSprechenClub = function() { if (typeof go === 'function') go('spreche
       function makeJumpMcq(item, direction) {
         const sameOthers = item.lessonWords.filter(w => w.de !== item.de);
         const extraOthers = allGlobalWords.filter(w => w.de !== item.de && !sameOthers.some(s => s.de === w.de));
-        const distractors = shuffleArray([...sameOthers, ...extraOthers]).slice(0, 3);
-        const options = shuffleArray([item, ...distractors]).map(opt => ({
-          text: direction === "uz_to_de" ? opt.de : opt.uz,
-          isCorrect: opt.de === item.de
-        }));
+        const options = dlPickMcqOptions(item, sameOthers, extraOthers, direction);
         return {
           mode: direction === "uz_to_de" ? "mcq_uz_to_de" : "mcq_de_to_uz",
           prompt: direction === "uz_to_de" ? item.uz : item.de,
@@ -151492,7 +151528,8 @@ window.openSprechenClub = function() { if (typeof go === 'function') go('spreche
       if (!qItem) return;
       const wInfo = getWbWrongWord(qItem);
       const extras = (qItem.distractors || []).filter(d => d !== wInfo.correct).slice(0, 2);
-      const opts = shuffleArray(Array.from(new Set([wInfo.correct, wInfo.wrong, ...extras]))).slice(0, 3);
+      const _wbRest = Array.from(new Set([wInfo.wrong, ...extras])).filter(t => t && t.toLowerCase() !== String(wInfo.correct).toLowerCase());
+      const opts = shuffleArray([wInfo.correct, ..._wbRest.slice(0, 2)]);
       state.wbQuizOptions = opts.map(t => ({ text: t, isCorrect: t === wInfo.correct }));
       state.wbQuizSelected = null;
       state.wbQuizCorrect = null;
